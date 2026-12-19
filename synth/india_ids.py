@@ -161,11 +161,44 @@ def masked_aadhaar(rng: random.Random) -> str:
     return f"XXXX XXXX {aadhaar(rng)[-4:]}"
 
 
+# ---------- names, addresses, emails (random combinations; no real person is meant) ----------
+FIRST = [("Aarav", "आरव"), ("Vihaan", "विहान"), ("Ishita", "इशिता"), ("Meera", "मीरा"), ("Kabir", "कबीर"),
+         ("Ananya", "अनन्या"), ("Rohan", "रोहन"), ("Sneha", "स्नेहा"), ("Arjun", "अर्जुन"), ("Pooja", "पूजा"),
+         ("Farhan", "फ़रहान"), ("Zoya", "ज़ोया"), ("Harpreet", "हरप्रीत"), ("Lakshmi", "लक्ष्मी"), ("Devika", "देविका"),
+         ("Nikhil", "निखिल"), ("Sana", "सना"), ("Tanvi", "तन्वी"), ("Yash", "यश"), ("Gaurav", "गौरव")]
+LAST = [("Sharma", "शर्मा"), ("Verma", "वर्मा"), ("Iyer", "अय्यर"), ("Reddy", "रेड्डी"), ("Khan", "ख़ान"),
+        ("Patel", "पटेल"), ("Gill", "गिल"), ("Nair", "नायर"), ("Mishra", "मिश्रा"), ("Das", "दास"),
+        ("Joshi", "जोशी"), ("Kulkarni", "कुलकर्णी"), ("Bose", "बोस"), ("Yadav", "यादव"), ("Siddiqui", "सिद्दीक़ी")]
+CITIES = [("Pune", "पुणे", "411"), ("Lucknow", "लखनऊ", "226"), ("Jaipur", "जयपुर", "302"),
+          ("Indore", "इंदौर", "452"), ("Patna", "पटना", "800"), ("Nagpur", "नागपुर", "440"),
+          ("Bhopal", "भोपाल", "462"), ("Kanpur", "कानपुर", "208")]
+
+
+def person(rng: random.Random, script: str = "latin") -> str:
+    i = 1 if script == "devanagari" else 0
+    return f"{rng.choice(FIRST)[i]} {rng.choice(LAST)[i]}"
+
+
+def address(rng: random.Random, script: str = "latin") -> str:
+    city = rng.choice(CITIES)
+    pin = city[2] + f"{rng.randint(0, 999):03d}"
+    if script == "devanagari":
+        return f"मकान नं. {rng.randint(1, 400)}, गली {rng.randint(1, 30)}, {city[1]} {pin}"
+    return rng.choice([f"Flat {rng.randint(101, 1204)}, Lotus Residency, Sector {rng.randint(1, 60)}, {city[0]} {pin}",
+                       f"H.No. {rng.randint(1, 400)}, Gali {rng.randint(1, 30)}, {city[0]} - {pin}"])
+
+
+def email(rng: random.Random) -> str:
+    f, l = rng.choice(FIRST)[0].lower(), rng.choice(LAST)[0].lower()
+    return f"{rng.choice([f + '.' + l, f + l[:1], f + str(rng.randint(1, 99))])}@{rng.choice(['example.com', 'example.org', 'example.net'])}"
+
+
 GENERATORS = {
     "AADHAAR": lambda r: spaced(aadhaar(r), r),
     "PAN": pan, "GSTIN": gstin, "IFSC": ifsc, "UPI_ID": upi_id, "PHONE": mobile,
     "VEHICLE_REG": vehicle_reg, "VOTER_ID": voter_id, "BANK_ACCOUNT": bank_account,
-    "DATE_OF_BIRTH": date_of_birth,
+    "DATE_OF_BIRTH": date_of_birth, "PERSON": person, "ADDRESS": address,
+    "EMAIL": lambda r: email(r),
 }
 NEAR_MISSES = {
     "AADHAAR": lambda r: spaced(aadhaar(r, valid=False), r),

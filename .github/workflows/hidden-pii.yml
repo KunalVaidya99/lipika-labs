@@ -1,0 +1,62 @@
+# [P] protected. PII hidden test Part A from Kunal's contexts (gate-1 decision P3).
+# Kunal uploads pii_contexts.csv (columns: context, lang, notes) to the private dataset
+# lipika-labs/pii-hidden on huggingface.co. This builds suite_a.jsonl there.
+# Never prints text; only counts and hashes reach the repo.
+name: hidden-pii
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if suite_a.jsonl exists (invalidates earlier gates)"
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HIDDEN_REPO: lipika-labs/pii-hidden
+      FORCE: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install huggingface_hub pyyaml
+      - name: Build Part A (files stay in the runner's temp folder)
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo, tmp = os.environ["HIDDEN_REPO"], os.environ["RUNNER_TEMP"]
+          api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
+          assert api.repo_info(repo, repo_type="dataset").private, "hidden repo must be private"
+          files = api.list_repo_files(repo, repo_type="dataset")
+          if "pii_contexts.csv" not in files:
+              sys.exit("Upload pii_contexts.csv to the private dataset lipika-labs/pii-hidden first.")
+          if "suite_a.jsonl" in files and os.environ["FORCE"] != "true":
+              sys.exit("Part A already exists; re-run with force=true only if Kunal decided to rebuild it.")
+          sheet = hf_hub_download(repo, "pii_contexts.csv", repo_type="dataset", local_dir=tmp)
+          out = os.path.join(tmp, "a")
+          subprocess.run([sys.executable, "eval/pii/hidden.py", "--sheet", sheet, "--out", out], check=True)
+          api.upload_file(path_or_fileobj=os.path.join(out, "suite_a.jsonl"), path_in_repo="suite_a.jsonl",
+                          repo_id=repo, repo_type="dataset", commit_message="PII hidden Part A")
+          os.makedirs("eval/manifests", exist_ok=True)
+          os.replace(os.path.join(out, "manifest_a.json"), "eval/manifests/pii_hidden_a.json")
+          PY
+          rm -rf "$RUNNER_TEMP"/*
+      - name: Commit the manifest (counts and hashes only)
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add eval/manifests/pii_hidden_a.json
+          git commit -m "CI: PII hidden Part A manifest" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
