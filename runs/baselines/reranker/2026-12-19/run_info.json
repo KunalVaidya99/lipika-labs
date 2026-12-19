@@ -1,0 +1,57 @@
+{
+ "started": "2026-12-19T16:05:19Z",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "sentence_transformers": "6.3.0",
+ "datasets": "5.2.0",
+ "gpu": "Tesla T4",
+ "models": {
+  "first-stage": {
+   "rc": 0,
+   "seconds": 3
+  },
+  "cross-encoder/ms-marco-MiniLM-L6-v2": {
+   "rc": 0,
+   "seconds": 327
+  },
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+   "rc": 0,
+   "seconds": 467
+  },
+  "Horizon-Labs/multilingual-reranker-small": {
+   "rc": 0,
+   "seconds": 1067
+  },
+  "Horizon-Labs/multilingual-reranker-base": {
+   "rc": 0,
+   "seconds": 2004
+  },
+  "altslate/indic-rerank-small": {
+   "rc": 0,
+   "seconds": 1071
+  },
+  "quanfire-ai/rerank-gov-indic": {
+   "rc": 0,
+   "seconds": 476
+  },
+  "Alibaba-NLP/gte-multilingual-reranker-base": {
+   "rc": 0,
+   "seconds": 1343
+  },
+  "jinaai/jina-reranker-v2-base-multilingual": {
+   "rc": 1,
+   "seconds": 39
+  },
+  "BAAI/bge-reranker-v2-m3": {
+   "rc": 0,
+   "seconds": 2578
+  },
+  "tomaarsen/Qwen3-Reranker-0.6B-seq-cls": {
+   "rc": 0,
+   "seconds": 10750
+  }
+ },
+ "suite_sha256": "f9c7d581ae3d225fb602459844b8d2a5ff42c68447858f4771aba6adf5dfb28f",
+ "suite_matches_committed_manifest": true,
+ "finished": "2026-12-19T21:43:08Z"
+}
