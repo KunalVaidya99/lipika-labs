@@ -56,3 +56,20 @@ def test_score_tasks_and_summary_split_native_and_romanised():
     assert s["ndcg10_macro"] == 1.0 and s["ndcg10_romanised_macro"] == 1.0
     first = sc.summarise(sc.score_tasks(tasks, lambda q, docs: [-i for i in range(len(docs))]))
     assert first["by_group"]["s/hi/native"] < 1.0 and first["by_group"]["s/hi-Latn/romanised"] == 1.0
+
+
+def test_hidden_holdout_is_about_15_percent_and_key_dependent():
+    import hidden
+    qids = [f"q{i}" for i in range(4000)]
+    a, b = hidden.held_out(qids, "key-a"), hidden.held_out(qids, "key-b")
+    assert 450 < len(a) < 750 and a != b and hidden.held_out(qids, "key-a") == a
+
+
+def test_hidden_tasks_use_judged_pool_and_keep_positives():
+    import hidden
+    topics = {"q1": "आधार सुधार", "q2": "पैन"}
+    qrels = {"q1": {"d1": 1, "d2": 0}, "q2": {"d2": 0}}
+    docs = {"d1": "आधार कार्ड सुधार", "d2": "पैन कार्ड", "d3": "मौसम"}
+    t = hidden.tasks_for("hi", topics, qrels, docs, {"q1", "q2"})
+    assert [x["qid"] for x in t] == ["q1"]  # q2 has no positive
+    assert ["d1", "आधार कार्ड सुधार", 1] in t[0]["cands"] and t[0]["set"] == "miracl_hidden"

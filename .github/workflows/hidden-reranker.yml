@@ -1,0 +1,69 @@
+# [P] protected. Builds the reranker hidden split ONCE and stores it in a private HF dataset.
+# Only counts and hashes reach the repo (eval/manifests/reranker_hidden.json). Never prints text.
+name: hidden-reranker
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if the private split exists (invalidates earlier gates)"
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HIDDEN_REPO: lipika-labs/reranker-hidden
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install huggingface_hub
+      - name: Refuse to overwrite an existing split
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          python - <<'EOF'
+          import os, sys
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          try:
+              files = api.list_repo_files(os.environ["HIDDEN_REPO"], repo_type="dataset")
+          except Exception:
+              files = []
+          if "suite.jsonl" in files and os.environ["FORCE"] != "true":
+              sys.exit("Hidden split already exists; re-run with force=true only if Kunal decided to rebuild it.")
+          EOF
+      - name: Build (output stays in the runner's temp folder)
+        run: python eval/reranker/hidden.py --out "$RUNNER_TEMP/hidden"
+      - name: Upload to the private dataset
+        run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo = os.environ["HIDDEN_REPO"]
+          api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
+          assert api.repo_info(repo, repo_type="dataset").private, "hidden repo must be private"
+          api.upload_folder(repo_id=repo, repo_type="dataset",
+                            folder_path=os.path.join(os.environ["RUNNER_TEMP"], "hidden"),
+                            commit_message="hidden split v1")
+          EOF
+      - name: Commit the manifest (counts and hashes only)
+        run: |
+          mkdir -p eval/manifests
+          cp "$RUNNER_TEMP/hidden/manifest.json" eval/manifests/reranker_hidden.json
+          rm -rf "$RUNNER_TEMP/hidden"
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add eval/manifests/reranker_hidden.json
+          git commit -m "CI: reranker hidden split manifest" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
