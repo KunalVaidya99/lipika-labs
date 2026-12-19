@@ -4,7 +4,7 @@ Downloads = Hugging Face 30-day count (noisy; see brief section 3).
 
 ## reranker: Small reranker for Hindi / Indic / Hinglish search
 
-- Global leaders: max 48,310,512/month, total 67,844,046/month
+- Global leaders: max 48,310,512/month, total 68,012,684/month
 - Indian-language models found: 5; best 309/month; 0 over 1,000/month
 
 | Model | Group | Params | Licence | 30d downloads | Likes | Modified |
@@ -16,6 +16,8 @@ Downloads = Hugging Face 30-day count (noisy; see brief section 3).
 | `jinaai/jina-reranker-v2-base-multilingual` | leader | 278M | cc-by-nc-4.0 | 725,981 | 360 | 2025-10-21 |
 | `Alibaba-NLP/gte-multilingual-reranker-base` | leader | 306M | apache-2.0 | 1,710,498 | 199 | 2026-11-21 |
 | `Qwen/Qwen3-Reranker-0.6B` | leader | 596M | apache-2.0 | 1,058,723 | 444 | 2026-04-16 |
+| `Horizon-Labs/multilingual-reranker-small` | leader | 141M | apache-2.0 | 167,324 | 3 | 2026-11-30 |
+| `Horizon-Labs/multilingual-reranker-base` | leader | 308M | apache-2.0 | 1,314 | 3 | 2026-11-30 |
 | `altslate/indic-rerank-small-GGUF` | indic | ? | apache-2.0 | 309 | 0 | 2026-12-16 |
 | `quanfire-ai/rerank-gov-indic` | indic | 118M | apache-2.0 | 136 | 0 | 2026-08-25 |
 | `altslate/indic-rerank-small` | indic | 141M | apache-2.0 | 74 | 0 | 2026-11-26 |

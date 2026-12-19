@@ -110,11 +110,15 @@ Improvement.
 
 ## What this changes (for Kunal)
 
-1. **The lane is still open on adoption, not on existence.** Small Indic rerankers and PII
+1. **Correction (2026-12-19, Phase 1):** the "< 400/month" point holds only for models built
+   *only* for Indian languages. `Horizon-Labs/multilingual-reranker-small` (141M, mmBERT-small,
+   Apache-2.0, covers hi/mr/bn/ta/te/ur) has 167,324 downloads/month (3 likes) and is the real
+   incumbent at our size. See `discovery/reranker.md` §4.
+2. **The lane is still open on adoption, not on existence.** Small Indic rerankers and PII
    models exist, but none has > 400 downloads/month. Success now depends on beating them on a
    public test *and* better packaging/distribution, not on being first. Phase 1 discovery
    cards must score these models, especially `altslate/indic-rerank-small`.
-2. **Kaggle's non-commercial / third-party wording** is ambiguous for public releases.
+3. **Kaggle's non-commercial / third-party wording** is ambiguous for public releases.
    Default to Modal / HF Jobs unless you decide otherwise.
-3. **Branch protection is required** (the scheduled-task proxy does not limit pushes to
+4. **Branch protection is required** (the scheduled-task proxy does not limit pushes to
    `claude/` branches). On a free org that means a public repo.

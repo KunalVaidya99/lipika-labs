@@ -2,46 +2,75 @@
   "updated": "2026-12-19",
   "scored_by": "build session (Claude Code with Kunal); to be approved at Gate 1",
   "rubric": "Each 1-5: demand, improvement, feasibility, reuse, distribution. Start an area only if total >= 18 and inside the lane (brief 6.4). Max 2 active.",
-  "evidence_common": ["metrics/market_scan.json", "metrics/market_scan.md", "docs/day_one_checks.md"],
+  "evidence_common": [
+    "metrics/market_scan.json",
+    "metrics/market_scan.md",
+    "docs/day_one_checks.md"
+  ],
   "areas": [
     {
       "id": "reranker",
       "title": "Small reranker for Hindi / Indic / Hinglish search",
       "status": "discovery",
       "scored": "2026-12-19",
-      "scores": {"demand": 5, "improvement": 3, "feasibility": 4, "reuse": 4, "distribution": 5},
+      "scores": {
+        "demand": 5,
+        "improvement": 3,
+        "feasibility": 4,
+        "reuse": 4,
+        "distribution": 5
+      },
       "total": 21,
       "why": {
         "demand": "Global leaders: bge-reranker-v2-m3 12.8M/month, ms-marco-MiniLM-L6 48.3M/month, gte-multilingual-reranker 1.7M/month (scan 2026-12-19).",
-        "improvement": "Five Indian-language rerankers exist, best 309/month (altslate GGUF); none publishes scores on Hindi-BEIR or IndicMSMARCO that we have verified. altslate/indic-rerank-small is close to our plan (mmBERT-small, bge teacher, MIRACL), so the gap is measured quality, Hinglish, more languages and packaging, not novelty.",
+        "improvement": "Horizon-Labs/multilingual-reranker-small (141M, mmBERT-small, Apache-2.0) covers 6 Indian languages and gets 167k downloads/month (3 likes, possibly automated pulls): the real incumbent at our size. Indian-only rerankers (altslate, quanfire) have < 400/month. Published numbers show the gap is romanised queries (bge-reranker-v2-m3 drops from 0.857 to 0.560 nDCG@10 on altslate's romanised MIRACL) and languages beyond hi/bn/te; Horizon publishes no romanised result.",
         "feasibility": "MIRACL train (apache-2.0) and a licence-compatible teacher (bge-reranker-v2-m3) exist; public test sets exist for evaluation only; 150M model fits a Kaggle T4. Minus one: hidden split needs a decision.",
         "reuse": "Shares the mmBERT encoder, data pipeline and Kaggle runner with the PII area.",
         "distribution": "Drop-in CrossEncoder for sentence-transformers, LangChain, LlamaIndex, Haystack; ONNX and transformers.js."
       },
-      "evidence": ["discovery/reranker.md", "metrics/market_scan.json#areas.reranker"]
+      "evidence": [
+        "discovery/reranker.md",
+        "metrics/market_scan.json#areas.reranker"
+      ]
     },
     {
       "id": "pii",
       "title": "Personal-data (PII) detection for Indian text",
       "status": "discovery",
       "scored": "2026-12-19",
-      "scores": {"demand": 4, "improvement": 3, "feasibility": 4, "reuse": 4, "distribution": 4},
-      "total": 19,
+      "scores": {
+        "demand": 4,
+        "improvement": 2,
+        "feasibility": 4,
+        "reuse": 4,
+        "distribution": 4
+      },
+      "total": 18,
       "why": {
         "demand": "Global leaders: fastino gliner2-privacy 224k/month, piiranha 148k/month, gliner_multi_pii 106k/month (scan 2026-12-19). Lower than rerankers, rising with India's DPDP rules.",
-        "improvement": "39 Indian-language PII token classifiers found, best 368/month; none measured on a shared public Indian-ID test. A public, checked Indian PII dev set is itself a gap we can fill.",
+        "improvement": "Crowded: at least 8 Indic PII models appeared in 2026, four <= 150M updated in the last 3 weeks, two on mmBERT-small. They report 0.92-0.93 typed F1 on IndicPIIDetX (built by one of them). None has adoption (best 368/month) and every public Indic PII test is synthetic. Our edge would be an independent hidden test, Devanagari quality and Presidio packaging, not novelty.",
         "feasibility": "Personal values can be fully synthetic with valid checksums; hidden set needs about 300 examples hand-checked by Kunal.",
         "reuse": "Same encoder, runner and synthetic-data pipeline as the reranker.",
         "distribution": "transformers token classification; Presidio recognizer plugin; ONNX."
       },
-      "evidence": ["discovery/pii.md", "metrics/market_scan.json#areas.pii"]
+      "evidence": [
+        "discovery/pii.md",
+        "metrics/market_scan.json#areas.pii"
+      ],
+      "note": "Total 18 = exactly the threshold. Kept in discovery so Phase 1 baselines can show whether real headroom exists (drop condition 1 in discovery/pii.md)."
     },
     {
       "id": "hinglish_classifiers",
       "title": "Small Hinglish / code-mixed classifiers (intent, safety, sentiment)",
       "status": "candidate",
       "scored": "2026-12-19",
-      "scores": {"demand": 4, "improvement": 4, "feasibility": 2, "reuse": 3, "distribution": 3},
+      "scores": {
+        "demand": 4,
+        "improvement": 4,
+        "feasibility": 2,
+        "reuse": 3,
+        "distribution": 3
+      },
       "total": 16,
       "why": {
         "demand": "Global sentiment and prompt-guard classifiers 0.3M-1.9M/month (scan).",
@@ -57,7 +86,13 @@
       "title": "Language ID for romanised Indian text",
       "status": "candidate",
       "scored": "2026-12-19",
-      "scores": {"demand": 3, "improvement": 2, "feasibility": 4, "reuse": 3, "distribution": 3},
+      "scores": {
+        "demand": 3,
+        "improvement": 2,
+        "feasibility": 4,
+        "reuse": 3,
+        "distribution": 3
+      },
       "total": 15,
       "why": {
         "demand": "fastText LID 353k/month, glotlid and xlm-roberta LID lower (scan).",

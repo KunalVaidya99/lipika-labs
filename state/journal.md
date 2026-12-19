@@ -25,3 +25,9 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: 4 secrets in GitHub Actions; HF org lipika-labs exists; main protected; repo public.
 - Did: Gate 0 passed. Scheduled-task environment moved to Phase 4 (nothing runs in it before then).
 - Next: Phase 1 discovery (market scan, discovery cards for reranker and PII, dev/hidden split plans).
+
+## 2026-12-19 — build session (Phase 1 start)
+- Saw: global demand large in all 4 areas; Indian-only models all < 400 downloads/month. But Horizon-Labs/multilingual-reranker-small (141M, covers 6 Indian languages) has 167k/month (3 likes). 8+ Indic PII models claim ~0.93 F1 on a competitor-built test.
+- Think: reranker's edge is romanised/Hinglish queries and more languages (bge drops 0.857 → 0.560 on romanised MIRACL); PII's edge is an independent hidden test, Devanagari and Presidio packaging.
+- Did: ci/market_scan.py + metrics; portfolio (reranker 21, PII 18, Hinglish 16, LID 15); discovery cards drafted; docs/gate1_decisions.md.
+- Next: Kunal answers G1, R1–R4, P1–P6; then dev suites, hidden-split builders, baseline scoring.

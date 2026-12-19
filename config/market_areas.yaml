@@ -18,6 +18,8 @@ areas:
       - jinaai/jina-reranker-v2-base-multilingual
       - Alibaba-NLP/gte-multilingual-reranker-base
       - Qwen/Qwen3-Reranker-0.6B
+      - Horizon-Labs/multilingual-reranker-small   # small mmBERT reranker covering 6 Indian languages
+      - Horizon-Labs/multilingual-reranker-base
     indic_queries:
       - {search: rerank, language: hi}
       - {search: indic-rerank}
