@@ -25,6 +25,8 @@ jobs:
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      # New-style Kaggle API tokens use this variable; kaggle tries it first, then the legacy key.
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
       SLUG: lipika-reranker-baselines
     steps:
       - uses: actions/checkout@v4
