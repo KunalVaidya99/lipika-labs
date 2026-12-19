@@ -1,0 +1,24 @@
+{
+ "suite": "reranker_hidden",
+ "version": 1,
+ "option": "A (held-out MIRACL train)",
+ "fraction": 0.15,
+ "topk": 30,
+ "sha256": "a9add60765afa46392a62501c4c375f960d5660d5d7eacd744d206870efa087f",
+ "exclusions_sha256": "10003e4683cedb2cab78d8429e20f87081f3006991f52a32a06fa3e32b53b567",
+ "by_lang": {
+  "hi": {
+   "queries": 178,
+   "pairs": 5340
+  },
+  "bn": {
+   "queries": 260,
+   "pairs": 7800
+  },
+  "te": {
+   "queries": 524,
+   "pairs": 15656
+  }
+ },
+ "tasks": 962
+}
