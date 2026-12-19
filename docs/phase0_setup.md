@@ -1,7 +1,7 @@
 # Phase 0 — accounts and access (Kunal's steps)
 
-Prepared 2026-12-19 by Claude Code in the build session. Phase 0 is Kunal's; nothing here was
-created or changed by the agent. Gate 0: all secrets in GitHub Actions, none in the agent
+Prepared 2026-12-19 by Claude Code in the build session. Phase 0 is Kunal's. The only thing the agent
+created is the private GitHub repo, on Kunal's instruction (2026-12-19). Gate 0: all secrets in GitHub Actions, none in the agent
 environment.
 
 ## What exists today (checked 2026-12-19)
@@ -9,27 +9,29 @@ environment.
 | Item | State |
 | --- | --- |
 | GitHub org `lipika-labs` | Free (no org or user by that name) |
-| GitHub org `lipikalabs` | **Exists**: display name "Lipika Labs", created 2025-11-29, 0 public repos. The GitHub account the `gh` CLI on this laptop uses is not a member. Is it yours (from another account)? |
+| GitHub org `lipikalabs` | **Exists**: display name "Lipika Labs", created 2025-11-29, 0 public repos. Neither your personal nor your work account is a member, so treat the name as taken. |
 | Hugging Face org `lipika-labs` / `lipikalabs` | Both free. Claim one soon. |
-| Local repo | `~/Downloads/lipika-labs`, branch `main`, one commit (starter files). No remote yet. |
-| Git identity in this repo | `KunalVaidya99` (personal) |
+| Local repo | `~/Downloads/lipika-labs`, branch `main` |
+| GitHub repo | **`KunalVaidya99/lipika-labs`**, private, under your personal account (created 2026-12-19). Not in an org yet. |
+| Git identity and pushes | Commits as `KunalVaidya99`. This repo's git config fetches the `KunalVaidya99` token from the `gh` CLI at push time, so pushes use the personal account even while the CLI's active account is the work one. |
 
-**Identity warning.** The `gh` CLI on this laptop is signed in to your *work* GitHub account,
-which belongs to your employer's org. Lipika Labs must stay separate (brief 2.1). Use your
-personal GitHub account (`KunalVaidya99`) to own the org, and sign the CLI in to it before any
-`gh` command touches Lipika Labs: `gh auth login` (add a second account), then
-`gh auth switch -u KunalVaidya99`.
+**Identity rule.** The `gh` CLI on this laptop defaults to your work account. For any `gh`
+command on Lipika Labs, pass `GH_TOKEN="$(gh auth token -u KunalVaidya99)"` or run
+`gh auth switch -u KunalVaidya99` first and switch back after.
 
 ## Steps
 
 ### 1. GitHub
-1. Create (or recover) the org: `lipika-labs`, fallback `lipikalabs`.
-2. Create the repo `lipika-labs`, then push this local repo to it.
-3. **Decide public vs private** (see "Blocker" below).
+1. ~~Create the repo and push~~ done: `KunalVaidya99/lipika-labs` (private).
+2. Optional later: create the org `lipika-labs` (`lipikalabs` is taken by someone else's or an
+   old account) and transfer the repo into it. A personal-account repo works for now.
+3. **Decide public vs private** (see "Blocker" below). The same limit applies to a personal
+   account on GitHub Free: no branch protection on private repos (GitHub Pro, about
+   USD 4/month, adds it).
 4. Protect `main`: require the `gatekeeper` status check; block force pushes and deletion;
    only the gatekeeper's merge path may write to `main`.
 5. CODEOWNERS for every `[P]` path, owner = you. (File itself is written in Phase 2.)
-6. Install the Claude GitHub App on the org, limited to this one repo (needed by scheduled tasks).
+6. Install the Claude GitHub App on your personal account, limited to this one repo (needed by scheduled tasks).
 
 **Blocker: branch protection on a private repo.** GitHub only offers branch protection,
 rulesets and enforced CODEOWNERS on *private* repos with a paid plan (Team, about USD 4 per
@@ -40,7 +42,7 @@ needed:
 | Option | Cost | Trade-off |
 | --- | --- | --- |
 | A. Public repo (recommended) | Free; unlimited Actions minutes on standard runners | Journal, specs and dev metrics are public from day one. Fits an open lab; hidden splits are never in the repo anyway. |
-| B. Private repo + GitHub Team | ≈ USD 4/month (a new paid service, section 9.1) | Stays private until launch; 3,000 Actions min/month. |
+| B. Private repo + GitHub Pro (or Team in an org) | ≈ USD 4/month (a new paid service, section 9.1) | Stays private until launch; 3,000 Actions min/month. |
 | C. Private repo, free | Free | No enforced protection; gatekeeper is advisory only. Not acceptable under rule 2.4. |
 
 **Auto-merge note.** The gatekeeper merges clean `claude/*` branches into protected `main`.
@@ -71,7 +73,7 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 ## Gate 0 check
 
 When the steps are done, tell Claude Code. It will check, without reading any secret value:
-- `gh secret list -R <org>/lipika-labs` shows `HF_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`,
+- `gh secret list -R KunalVaidya99/lipika-labs` shows `HF_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`,
   `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `ANTHROPIC_API_KEY`;
 - branch protection or a ruleset is active on `main`;
 - you confirm the scheduled-task environment holds no variables.
