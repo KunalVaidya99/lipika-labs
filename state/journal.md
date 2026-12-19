@@ -16,3 +16,7 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 ## 2026-12-19 — build session (public)
 - Did: rewrote the 3 commits to the GitHub no-reply email, made the repo public, blocked force pushes and deletion on main.
 - Next: rest of Phase 0 (HF org and token, Kaggle, Modal, API key, scheduled-task environment), then Gate 0.
+
+## 2026-12-19 — build session (compute)
+- Did: recorded D1 (Kaggle only, no card anywhere) in docs/decisions.md; Phase 0 steps updated.
+- Next: Kunal checks whether the Anthropic API key is possible without a card.

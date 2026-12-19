@@ -52,15 +52,19 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 1. Create org `lipika-labs` (fallback `lipikalabs`) from your personal HF account.
 2. Create a **fine-grained write token scoped to that org only**. Store it only as the GitHub
    Actions secret `HF_TOKEN`. Never paste it in chat or in the scheduled-task environment.
-3. Add a billing card for HF Jobs overflow, with the lowest spend alert HF allows.
+3. ~~Billing card for HF Jobs~~ dropped: no card anywhere (decision D1).
 
-### 3. Compute
-1. Kaggle: account, phone-verified, API token → secrets `KAGGLE_USERNAME`, `KAGGLE_KEY`.
-2. Modal: account → secrets `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`.
+### 3. Compute: Kaggle only (decision D1)
+1. Kaggle: one personal account, phone-verified (Settings → Phone verification).
+2. Settings → API → Create New Token → downloads `kaggle.json`. Copy `username` → secret
+   `KAGGLE_USERNAME`, `key` → secret `KAGGLE_KEY`. Delete the file.
+3. ~~Modal~~ and ~~HF Jobs~~ dropped: both need a card.
 
 ### 4. Anthropic API
-1. API key in a dedicated Console workspace with a monthly spend limit of USD 60 (brief 12).
-2. Store only as secret `ANTHROPIC_API_KEY`.
+1. Only if your personal Console organisation already has credits and does **not** ask for a
+   card: API key in a dedicated `lipika-labs` workspace with a monthly spend limit of
+   USD 60 (brief 12). Store only as secret `ANTHROPIC_API_KEY`.
+2. If it asks for a card: skip it. See open question in `docs/decisions.md` (D1).
 
 ### 5. Scheduled task environment
 1. Confirm scheduled tasks (routines) are on your Max plan.
@@ -71,8 +75,8 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 ## Gate 0 check
 
 When the steps are done, tell Claude Code. It will check, without reading any secret value:
-- `gh secret list -R KunalVaidya99/lipika-labs` shows `HF_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`,
-  `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `ANTHROPIC_API_KEY`;
+- `gh secret list -R KunalVaidya99/lipika-labs` shows `HF_TOKEN`, `KAGGLE_USERNAME`,
+  `KAGGLE_KEY` (and `ANTHROPIC_API_KEY` if step 4 applied);
 - branch protection or a ruleset is active on `main`;
 - you confirm the scheduled-task environment holds no variables.
 
