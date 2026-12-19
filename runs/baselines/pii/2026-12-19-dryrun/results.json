@@ -1,0 +1,2893 @@
+{
+ "suite_sha256": "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef",
+ "suite_version": 1,
+ "cap_per_set": 1500,
+ "metric": "entity-level typed micro F1, exact character spans (primary); see eval/scorers/pii.py",
+ "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
+ "models": {
+  "CobuildX-AI/cbx-indic-pii-extractor-17M": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 16696887,
+   "adapter": "repo",
+   "device": "cpu",
+   "revision": "1cc93784684bd6f93dab330487796f459f98f7ad",
+   "threshold": null,
+   "aggregation": null,
+   "model_note": "ModernBERT backbone + custom head: needs the card's own pii.py loader (public, in the model repo).",
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 50.0,
+   "f1_exact": 0.8286,
+   "p_exact": 0.8354,
+   "r_exact": 0.8219,
+   "f1_overlap": 0.9388,
+   "p_overlap": 0.9465,
+   "r_overlap": 0.9312,
+   "high_risk_recall_exact": 0.9241,
+   "high_risk_recall_overlap": 0.9367,
+   "char_redaction_recall": 0.9548,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_any_label": 0.5,
+   "hard_negative_flag_rate": 0.1111,
+   "gold_spans": 247,
+   "pred_spans_counted": 243,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 3,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.7631,
+     0.8934
+    ],
+    "f1_overlap": [
+     0.9103,
+     0.965
+    ],
+    "high_risk_recall_exact": [
+     0.8437,
+     0.9853
+    ],
+    "char_redaction_recall": [
+     0.9214,
+     0.9826
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.7686,
+     "f1_overlap": 0.8908,
+     "high_risk_recall_exact": 0.9792,
+     "char_redaction_recall": 0.9635,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.8642,
+     "f1_overlap": 0.9877,
+     "high_risk_recall_exact": 0.8182,
+     "char_redaction_recall": 0.9303,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.9091,
+     "f1_overlap": 0.9697,
+     "high_risk_recall_exact": 0.85,
+     "char_redaction_recall": 0.9763,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.832,
+     "f1_overlap": 0.96,
+     "high_risk_recall_exact": 0.9615,
+     "char_redaction_recall": 0.948,
+     "false_alarm_rate": 0.0,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.7407,
+     "f1_overlap": 0.8148,
+     "high_risk_recall_exact": 0.8095,
+     "char_redaction_recall": 0.9712,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.8252,
+     "p_exact": 0.7798,
+     "r_exact": 0.8763,
+     "f1_overlap": 0.9417,
+     "r_overlap": 1.0,
+     "n_gold": 97,
+     "n_pred": 109
+    },
+    "ADDRESS": {
+     "f1_exact": 0.2353,
+     "p_exact": 0.3,
+     "r_exact": 0.1935,
+     "f1_overlap": 0.7843,
+     "r_overlap": 0.6452,
+     "n_gold": 31,
+     "n_pred": 20
+    },
+    "PHONE": {
+     "f1_exact": 0.9412,
+     "p_exact": 1.0,
+     "r_exact": 0.8889,
+     "f1_overlap": 0.9412,
+     "r_overlap": 0.8889,
+     "n_gold": 27,
+     "n_pred": 24
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 0.9474,
+     "p_exact": 0.9474,
+     "r_exact": 0.9474,
+     "f1_overlap": 0.9474,
+     "r_overlap": 0.9474,
+     "n_gold": 19,
+     "n_pred": 19
+    },
+    "PAN": {
+     "f1_exact": 0.9744,
+     "p_exact": 1.0,
+     "r_exact": 0.95,
+     "f1_overlap": 0.9744,
+     "r_overlap": 0.95,
+     "n_gold": 20,
+     "n_pred": 19
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 15
+    },
+    "UPI_ID": {
+     "f1_exact": 0.8889,
+     "p_exact": 0.8889,
+     "r_exact": 0.8889,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 9,
+     "n_pred": 9
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 1,
+     "n_pred": 0
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 15
+    },
+    "VOTER_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 3
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.9474,
+    "PAN": 0.95,
+    "UPI_ID": 0.8889,
+    "PHONE": 0.8889,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 1.0
+   },
+   "unmapped_pred_labels": {
+    "DATE": 36,
+    "AMOUNT": 14,
+    "CUSTOMER_ID": 12,
+    "NATIONAL_ID": 4,
+    "PASSPORT": 4,
+    "IP_ADDRESS": 3,
+    "DRIVERS_LICENSE": 2,
+    "PATIENT_ID": 1,
+    "EMPLOYEE_ID": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "CobuildX-AI/cbx-indic-pii-extractor-58M": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 57570871,
+   "adapter": "repo",
+   "device": "cpu",
+   "revision": "9669ae64bd4756da46b8c6220979914d1d025cca",
+   "threshold": null,
+   "aggregation": null,
+   "model_note": "ModernBERT backbone + custom head: needs the card's own pii.py loader (public, in the model repo).",
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 13.95,
+   "f1_exact": 0.888,
+   "p_exact": 0.8775,
+   "r_exact": 0.8988,
+   "f1_overlap": 0.944,
+   "p_overlap": 0.9328,
+   "r_overlap": 0.9555,
+   "high_risk_recall_exact": 0.9494,
+   "high_risk_recall_overlap": 0.9494,
+   "char_redaction_recall": 0.9948,
+   "false_alarm_rate": 0.1667,
+   "false_alarm_rate_any_label": 0.5,
+   "hard_negative_flag_rate": 0.1111,
+   "gold_spans": 247,
+   "pred_spans_counted": 253,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 4,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.8481,
+     0.9269
+    ],
+    "f1_overlap": [
+     0.912,
+     0.9694
+    ],
+    "high_risk_recall_exact": [
+     0.8799,
+     1.0
+    ],
+    "char_redaction_recall": [
+     0.9879,
+     1.0
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.575
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.8017,
+     "f1_overlap": 0.9114,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.9888,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.9816,
+     "f1_overlap": 0.9816,
+     "high_risk_recall_exact": 0.9091,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.94,
+     "f1_overlap": 0.96,
+     "high_risk_recall_exact": 0.85,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.3333,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.9034,
+     "f1_overlap": 0.9713,
+     "high_risk_recall_exact": 0.9808,
+     "char_redaction_recall": 0.9935,
+     "false_alarm_rate": 0.2,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.7711,
+     "f1_overlap": 0.7952,
+     "high_risk_recall_exact": 0.8571,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.9231,
+     "p_exact": 0.8649,
+     "r_exact": 0.9897,
+     "f1_overlap": 0.9327,
+     "r_overlap": 1.0,
+     "n_gold": 97,
+     "n_pred": 111
+    },
+    "ADDRESS": {
+     "f1_exact": 0.4286,
+     "p_exact": 0.48,
+     "r_exact": 0.3871,
+     "f1_overlap": 0.8929,
+     "r_overlap": 0.8065,
+     "n_gold": 31,
+     "n_pred": 25
+    },
+    "PHONE": {
+     "f1_exact": 0.9434,
+     "p_exact": 0.9615,
+     "r_exact": 0.9259,
+     "f1_overlap": 0.9434,
+     "r_overlap": 0.9259,
+     "n_gold": 27,
+     "n_pred": 26
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 0.9231,
+     "p_exact": 0.9,
+     "r_exact": 0.9474,
+     "f1_overlap": 0.9231,
+     "r_overlap": 0.9474,
+     "n_gold": 19,
+     "n_pred": 20
+    },
+    "PAN": {
+     "f1_exact": 0.9744,
+     "p_exact": 1.0,
+     "r_exact": 0.95,
+     "f1_overlap": 0.9744,
+     "r_overlap": 0.95,
+     "n_gold": 20,
+     "n_pred": 19
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 15
+    },
+    "UPI_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 9,
+     "n_pred": 9
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 1
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.9655,
+     "p_exact": 1.0,
+     "r_exact": 0.9333,
+     "f1_overlap": 0.9655,
+     "r_overlap": 0.9333,
+     "n_gold": 15,
+     "n_pred": 14
+    },
+    "VOTER_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 3
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.9474,
+    "PAN": 0.95,
+    "UPI_ID": 1.0,
+    "PHONE": 0.9259,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 1.0
+   },
+   "unmapped_pred_labels": {
+    "DATE": 14,
+    "AMOUNT": 14,
+    "CUSTOMER_ID": 11,
+    "NATIONAL_ID": 4,
+    "PASSPORT": 4,
+    "IP_ADDRESS": 3,
+    "DRIVERS_LICENSE": 2,
+    "EMPLOYEE_ID": 1,
+    "PATIENT_ID": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "Horizon-Labs/pii-redactor-small": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 140664251,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "d68e6d89698de9bd91c1dadc49d16479024b7213",
+   "threshold": 0.0,
+   "aggregation": "simple",
+   "model_note": null,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 8.22,
+   "f1_exact": 0.6385,
+   "p_exact": 0.6681,
+   "r_exact": 0.6113,
+   "f1_overlap": 0.6554,
+   "p_overlap": 0.6858,
+   "r_overlap": 0.6275,
+   "high_risk_recall_exact": 0.3165,
+   "high_risk_recall_overlap": 0.3291,
+   "char_redaction_recall": 0.9786,
+   "false_alarm_rate": 0.5,
+   "false_alarm_rate_any_label": 0.8333,
+   "hard_negative_flag_rate": 0.0,
+   "gold_spans": 247,
+   "pred_spans_counted": 226,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 9,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.5353,
+     0.73
+    ],
+    "f1_overlap": [
+     0.5537,
+     0.7482
+    ],
+    "high_risk_recall_exact": [
+     0.25,
+     0.3803
+    ],
+    "char_redaction_recall": [
+     0.9589,
+     0.9929
+    ],
+    "false_alarm_rate": [
+     0.0,
+     1.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.5,
+     "f1_overlap": 0.5196,
+     "high_risk_recall_exact": 0.3542,
+     "char_redaction_recall": 0.9594,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.8765,
+     "f1_overlap": 0.8889,
+     "high_risk_recall_exact": 0.4545,
+     "char_redaction_recall": 0.9935,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.5421,
+     "f1_overlap": 0.5607,
+     "high_risk_recall_exact": 0.15,
+     "char_redaction_recall": 0.9986,
+     "false_alarm_rate": 1.0,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.5,
+     "f1_overlap": 0.5,
+     "high_risk_recall_exact": 0.2,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 1.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.7072,
+     "f1_overlap": 0.7238,
+     "high_risk_recall_exact": 0.3462,
+     "char_redaction_recall": 0.9938,
+     "false_alarm_rate": 0.4,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.3467,
+     "f1_overlap": 0.3733,
+     "high_risk_recall_exact": 0.2857,
+     "char_redaction_recall": 0.8765,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.75,
+     "f1_overlap": 0.75,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.9151,
+     "p_exact": 0.8435,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9151,
+     "r_overlap": 1.0,
+     "n_gold": 97,
+     "n_pred": 115
+    },
+    "ADDRESS": {
+     "f1_exact": 0.7018,
+     "p_exact": 0.7692,
+     "r_exact": 0.6452,
+     "f1_overlap": 0.7018,
+     "r_overlap": 0.6452,
+     "n_gold": 31,
+     "n_pred": 26
+    },
+    "PHONE": {
+     "f1_exact": 0.6579,
+     "p_exact": 0.5102,
+     "r_exact": 0.9259,
+     "f1_overlap": 0.6842,
+     "r_overlap": 0.963,
+     "n_gold": 27,
+     "n_pred": 49
+    },
+    "EMAIL": {
+     "f1_exact": 0.6,
+     "p_exact": 0.4286,
+     "r_exact": 1.0,
+     "f1_overlap": 0.6,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 14
+    },
+    "AADHAAR": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 19,
+     "n_pred": 0
+    },
+    "PAN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 20,
+     "n_pred": 0
+    },
+    "GSTIN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "IFSC": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "UPI_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 9,
+     "n_pred": 0
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.5,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 3
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.1765,
+     "p_exact": 0.1579,
+     "r_exact": 0.2,
+     "f1_overlap": 0.2941,
+     "r_overlap": 0.3333,
+     "n_gold": 15,
+     "n_pred": 19
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 3,
+     "n_pred": 0
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.0,
+    "PAN": 0.0,
+    "UPI_ID": 0.0,
+    "PHONE": 0.9259,
+    "GSTIN": 0.0,
+    "DATE_OF_BIRTH": 0.0
+   },
+   "unmapped_pred_labels": {
+    "NATIONAL_ID": 67,
+    "DRIVER_LICENSE": 32,
+    "CREDIT_CARD": 21,
+    "DATE": 19,
+    "TAX_ID": 15,
+    "PASSWORD": 15,
+    "LOCATION": 6,
+    "PASSPORT": 5,
+    "ACCOUNT_ID": 4,
+    "DEVICE_ID": 4,
+    "IP_ADDRESS": 3,
+    "AGE": 1,
+    "MEDICAL_ID": 1,
+    "SECRET": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "LatentAILabs/chitragupta-pii-indic": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 558878757,
+   "adapter": "repo",
+   "device": "cpu",
+   "revision": "ad42bdadf9f4ec9884c4bdbf3c1b710ee52aa795",
+   "threshold": null,
+   "aggregation": null,
+   "model_note": "Scored with the card's own Chitragupta class (tagger + rules), not the bare pipeline.",
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 1.94,
+   "f1_exact": 0.9297,
+   "p_exact": 0.8981,
+   "r_exact": 0.9636,
+   "f1_overlap": 0.957,
+   "p_overlap": 0.9245,
+   "r_overlap": 0.9919,
+   "high_risk_recall_exact": 0.962,
+   "high_risk_recall_overlap": 0.9747,
+   "char_redaction_recall": 0.9688,
+   "false_alarm_rate": 0.0,
+   "false_alarm_rate_any_label": 0.3333,
+   "hard_negative_flag_rate": 0.3333,
+   "gold_spans": 247,
+   "pred_spans_counted": 265,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 21,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.8879,
+     0.9654
+    ],
+    "f1_overlap": [
+     0.9193,
+     0.9885
+    ],
+    "high_risk_recall_exact": [
+     0.9166,
+     1.0
+    ],
+    "char_redaction_recall": [
+     0.9398,
+     0.9906
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.9143,
+     "f1_overlap": 0.9143,
+     "high_risk_recall_exact": 0.9583,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.9697,
+     "f1_overlap": 0.9939,
+     "high_risk_recall_exact": 0.9091,
+     "char_redaction_recall": 0.9919,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.902,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.855,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.8462,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.7569,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.9694,
+     "f1_overlap": 0.9898,
+     "high_risk_recall_exact": 0.9808,
+     "char_redaction_recall": 0.9835,
+     "false_alarm_rate": 0.0,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.7907,
+     "f1_overlap": 0.7907,
+     "high_risk_recall_exact": 0.9048,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.75,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.725,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.9327,
+     "p_exact": 0.8739,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9327,
+     "r_overlap": 1.0,
+     "n_gold": 97,
+     "n_pred": 111
+    },
+    "ADDRESS": {
+     "f1_exact": 0.7937,
+     "p_exact": 0.7812,
+     "r_exact": 0.8065,
+     "f1_overlap": 0.9841,
+     "r_overlap": 1.0,
+     "n_gold": 31,
+     "n_pred": 32
+    },
+    "PHONE": {
+     "f1_exact": 0.963,
+     "p_exact": 0.963,
+     "r_exact": 0.963,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 27,
+     "n_pred": 27
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 19,
+     "n_pred": 19
+    },
+    "PAN": {
+     "f1_exact": 0.9756,
+     "p_exact": 0.9524,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9756,
+     "r_overlap": 1.0,
+     "n_gold": 20,
+     "n_pred": 21
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 0.9375,
+     "p_exact": 0.8824,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9375,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 17
+    },
+    "UPI_ID": {
+     "f1_exact": 0.875,
+     "p_exact": 1.0,
+     "r_exact": 0.7778,
+     "f1_overlap": 0.875,
+     "r_overlap": 0.7778,
+     "n_gold": 9,
+     "n_pred": 7
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 1
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.9375,
+     "p_exact": 0.8824,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9375,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 17
+    },
+    "VOTER_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 3
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 1.0,
+    "PAN": 1.0,
+    "UPI_ID": 0.7778,
+    "PHONE": 0.963,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 1.0
+   },
+   "unmapped_pred_labels": {
+    "DRIVING_LICENCE": 10,
+    "PASSPORT": 4,
+    "IP_ADDRESS": 3
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 149635624,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "83ef30d5e7c9d113ad80ce745b564cdd2320c5d5",
+   "threshold": 0.0,
+   "aggregation": "simple",
+   "model_note": null,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 3.16,
+   "f1_exact": 0.1056,
+   "p_exact": 0.1915,
+   "r_exact": 0.0729,
+   "f1_overlap": 0.3754,
+   "p_overlap": 0.6809,
+   "r_overlap": 0.2591,
+   "high_risk_recall_exact": 0.2152,
+   "high_risk_recall_overlap": 0.3291,
+   "char_redaction_recall": 0.3163,
+   "false_alarm_rate": 0.6667,
+   "false_alarm_rate_any_label": 1.0,
+   "hard_negative_flag_rate": 0.2222,
+   "gold_spans": 247,
+   "pred_spans_counted": 94,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 34,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.0641,
+     0.1555
+    ],
+    "f1_overlap": [
+     0.3008,
+     0.4445
+    ],
+    "high_risk_recall_exact": [
+     0.1412,
+     0.2955
+    ],
+    "char_redaction_recall": [
+     0.2381,
+     0.3889
+    ],
+    "false_alarm_rate": [
+     0.2,
+     1.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.1509,
+     "f1_overlap": 0.4403,
+     "high_risk_recall_exact": 0.2292,
+     "char_redaction_recall": 0.4187,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.0727,
+     "f1_overlap": 0.3455,
+     "high_risk_recall_exact": 0.3636,
+     "char_redaction_recall": 0.1799,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.0556,
+     "f1_overlap": 0.2778,
+     "high_risk_recall_exact": 0.1,
+     "char_redaction_recall": 0.3082,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.0,
+     "f1_overlap": 0.3,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.4144,
+     "false_alarm_rate": 1.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.0886,
+     "f1_overlap": 0.3985,
+     "high_risk_recall_exact": 0.2115,
+     "char_redaction_recall": 0.3112,
+     "false_alarm_rate": 0.6,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.2609,
+     "f1_overlap": 0.3043,
+     "high_risk_recall_exact": 0.2857,
+     "char_redaction_recall": 0.3313,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.0,
+     "f1_overlap": 0.0,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.1875,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.2162,
+     "r_overlap": 0.1237,
+     "n_gold": 97,
+     "n_pred": 14
+    },
+    "ADDRESS": {
+     "f1_exact": 0.0282,
+     "p_exact": 0.025,
+     "r_exact": 0.0323,
+     "f1_overlap": 0.6479,
+     "r_overlap": 0.7419,
+     "n_gold": 31,
+     "n_pred": 40
+    },
+    "PHONE": {
+     "f1_exact": 0.5397,
+     "p_exact": 0.4722,
+     "r_exact": 0.6296,
+     "f1_overlap": 0.8254,
+     "r_overlap": 0.963,
+     "n_gold": 27,
+     "n_pred": 36
+    },
+    "EMAIL": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.6,
+     "r_overlap": 0.5,
+     "n_gold": 6,
+     "n_pred": 4
+    },
+    "AADHAAR": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 19,
+     "n_pred": 0
+    },
+    "PAN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 20,
+     "n_pred": 0
+    },
+    "GSTIN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "IFSC": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "UPI_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 9,
+     "n_pred": 0
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 1,
+     "n_pred": 0
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 3,
+     "n_pred": 0
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.0,
+    "PAN": 0.0,
+    "UPI_ID": 0.0,
+    "PHONE": 0.6296,
+    "GSTIN": 0.0,
+    "DATE_OF_BIRTH": 0.0
+   },
+   "unmapped_pred_labels": {
+    "SOCIALNUM": 84,
+    "AGE": 61,
+    "TAXNUM": 26,
+    "DRIVERLICENSENUM": 9,
+    "TIME": 9,
+    "DATE": 7,
+    "SEX": 6,
+    "CITY": 2,
+    "IDCARDNUM": 2,
+    "PASSPORTNUM": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "altslate/indic-pii-redactor-base": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 307555617,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "0e5f989513a33c72856a0aa874cd762bba98999a",
+   "threshold": 0.0,
+   "aggregation": "simple",
+   "model_note": null,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 3.53,
+   "f1_exact": 0.8735,
+   "p_exact": 0.8807,
+   "r_exact": 0.8664,
+   "f1_overlap": 0.9224,
+   "p_overlap": 0.93,
+   "r_overlap": 0.915,
+   "high_risk_recall_exact": 0.9367,
+   "high_risk_recall_overlap": 0.9873,
+   "char_redaction_recall": 0.903,
+   "false_alarm_rate": 0.3333,
+   "false_alarm_rate_any_label": 0.3333,
+   "hard_negative_flag_rate": 0.3333,
+   "gold_spans": 247,
+   "pred_spans_counted": 243,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 35,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.7925,
+     0.9374
+    ],
+    "f1_overlap": [
+     0.8642,
+     0.969
+    ],
+    "high_risk_recall_exact": [
+     0.878,
+     0.9863
+    ],
+    "char_redaction_recall": [
+     0.7721,
+     0.9945
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.75
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.9573,
+     "f1_overlap": 0.9658,
+     "high_risk_recall_exact": 0.9792,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.7285,
+     "f1_overlap": 0.8212,
+     "high_risk_recall_exact": 0.8182,
+     "char_redaction_recall": 0.7131,
+     "false_alarm_rate": 0.3333,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.8952,
+     "f1_overlap": 0.9714,
+     "high_risk_recall_exact": 0.9,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.3333,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.849,
+     "f1_overlap": 0.9062,
+     "high_risk_recall_exact": 0.9423,
+     "char_redaction_recall": 0.878,
+     "false_alarm_rate": 0.4,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.9444,
+     "f1_overlap": 0.9722,
+     "high_risk_recall_exact": 0.9048,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.8295,
+     "p_exact": 0.9241,
+     "r_exact": 0.7526,
+     "f1_overlap": 0.8864,
+     "r_overlap": 0.8041,
+     "n_gold": 97,
+     "n_pred": 79
+    },
+    "ADDRESS": {
+     "f1_exact": 0.9355,
+     "p_exact": 0.9355,
+     "r_exact": 0.9355,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 31,
+     "n_pred": 31
+    },
+    "PHONE": {
+     "f1_exact": 0.8929,
+     "p_exact": 0.8621,
+     "r_exact": 0.9259,
+     "f1_overlap": 0.9643,
+     "r_overlap": 1.0,
+     "n_gold": 27,
+     "n_pred": 29
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 0.9474,
+     "p_exact": 0.9474,
+     "r_exact": 0.9474,
+     "f1_overlap": 0.9474,
+     "r_overlap": 0.9474,
+     "n_gold": 19,
+     "n_pred": 19
+    },
+    "PAN": {
+     "f1_exact": 0.8837,
+     "p_exact": 0.8261,
+     "r_exact": 0.95,
+     "f1_overlap": 0.9302,
+     "r_overlap": 1.0,
+     "n_gold": 20,
+     "n_pred": 23
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 0.9032,
+     "p_exact": 0.875,
+     "r_exact": 0.9333,
+     "f1_overlap": 0.9677,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 16
+    },
+    "UPI_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 9,
+     "n_pred": 9
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.5,
+     "p_exact": 0.3333,
+     "r_exact": 1.0,
+     "f1_overlap": 0.5,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 3
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.5,
+     "p_exact": 0.5,
+     "r_exact": 0.5,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.875,
+     "p_exact": 0.8235,
+     "r_exact": 0.9333,
+     "f1_overlap": 0.875,
+     "r_overlap": 0.9333,
+     "n_gold": 15,
+     "n_pred": 17
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.6,
+     "p_exact": 0.4286,
+     "r_exact": 1.0,
+     "f1_overlap": 0.6,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 7
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.9474,
+    "PAN": 0.95,
+    "UPI_ID": 1.0,
+    "PHONE": 0.9259,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 0.5
+   },
+   "unmapped_pred_labels": {
+    "DRIVING_LICENCE": 10,
+    "PASSPORT": 4
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "altslate/indic-pii-redactor-small": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 140654241,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "d67f521b4cdeae722d580ed0a7d64bcaba94185d",
+   "threshold": 0.0,
+   "aggregation": "simple",
+   "model_note": null,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 9.09,
+   "f1_exact": 0.8414,
+   "p_exact": 0.9227,
+   "r_exact": 0.7733,
+   "f1_overlap": 0.8722,
+   "p_overlap": 0.9565,
+   "r_overlap": 0.8016,
+   "high_risk_recall_exact": 0.9494,
+   "high_risk_recall_overlap": 0.9747,
+   "char_redaction_recall": 0.795,
+   "false_alarm_rate": 0.1667,
+   "false_alarm_rate_any_label": 0.1667,
+   "hard_negative_flag_rate": 0.2222,
+   "gold_spans": 247,
+   "pred_spans_counted": 207,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 19,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.7353,
+     0.9214
+    ],
+    "f1_overlap": [
+     0.7686,
+     0.9449
+    ],
+    "high_risk_recall_exact": [
+     0.8939,
+     0.9898
+    ],
+    "char_redaction_recall": [
+     0.6188,
+     0.9354
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.575
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.9697,
+     "f1_overlap": 0.9697,
+     "high_risk_recall_exact": 0.9792,
+     "char_redaction_recall": 0.9888,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.5289,
+     "f1_overlap": 0.6116,
+     "high_risk_recall_exact": 0.8182,
+     "char_redaction_recall": 0.4335,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.9216,
+     "f1_overlap": 0.9608,
+     "high_risk_recall_exact": 0.95,
+     "char_redaction_recall": 0.9582,
+     "false_alarm_rate": 0.3333,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.8,
+     "f1_overlap": 0.88,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.8343,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.8252,
+     "f1_overlap": 0.8539,
+     "high_risk_recall_exact": 0.9615,
+     "char_redaction_recall": 0.7591,
+     "false_alarm_rate": 0.2,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.9167,
+     "f1_overlap": 0.9444,
+     "high_risk_recall_exact": 0.9048,
+     "char_redaction_recall": 0.9609,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.6443,
+     "p_exact": 0.9231,
+     "r_exact": 0.4948,
+     "f1_overlap": 0.6846,
+     "r_overlap": 0.5258,
+     "n_gold": 97,
+     "n_pred": 52
+    },
+    "ADDRESS": {
+     "f1_exact": 0.9841,
+     "p_exact": 0.9688,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9841,
+     "r_overlap": 1.0,
+     "n_gold": 31,
+     "n_pred": 32
+    },
+    "PHONE": {
+     "f1_exact": 0.9259,
+     "p_exact": 0.9259,
+     "r_exact": 0.9259,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 27,
+     "n_pred": 27
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 0.9474,
+     "p_exact": 0.9474,
+     "r_exact": 0.9474,
+     "f1_overlap": 0.9474,
+     "r_overlap": 0.9474,
+     "n_gold": 19,
+     "n_pred": 19
+    },
+    "PAN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 20,
+     "n_pred": 20
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 15
+    },
+    "UPI_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 9,
+     "n_pred": 9
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 1
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.6667,
+     "p_exact": 1.0,
+     "r_exact": 0.5,
+     "f1_overlap": 0.6667,
+     "r_overlap": 0.5,
+     "n_gold": 2,
+     "n_pred": 1
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.7879,
+     "p_exact": 0.7222,
+     "r_exact": 0.8667,
+     "f1_overlap": 0.8485,
+     "r_overlap": 0.9333,
+     "n_gold": 15,
+     "n_pred": 18
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.5,
+     "p_exact": 0.4,
+     "r_exact": 0.6667,
+     "f1_overlap": 0.75,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 5
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.9474,
+    "PAN": 1.0,
+    "UPI_ID": 1.0,
+    "PHONE": 0.9259,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 0.5
+   },
+   "unmapped_pred_labels": {
+    "DRIVING_LICENCE": 9,
+    "PASSPORT": 6
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "fastino/gliner2-privacy-filter-PII-multi": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 307098645,
+   "adapter": "gliner2",
+   "device": "cpu",
+   "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+   "threshold": 0.5,
+   "aggregation": null,
+   "model_note": null,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 2.53,
+   "f1_exact": 0.8408,
+   "p_exact": 0.8477,
+   "r_exact": 0.834,
+   "f1_overlap": 0.8694,
+   "p_overlap": 0.8765,
+   "r_overlap": 0.8623,
+   "high_risk_recall_exact": 0.8861,
+   "high_risk_recall_overlap": 0.9747,
+   "char_redaction_recall": 0.8008,
+   "false_alarm_rate": 0.5,
+   "false_alarm_rate_any_label": 0.5,
+   "hard_negative_flag_rate": 0.1111,
+   "gold_spans": 247,
+   "pred_spans_counted": 243,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 22,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.7682,
+     0.9
+    ],
+    "f1_overlap": [
+     0.7974,
+     0.9286
+    ],
+    "high_risk_recall_exact": [
+     0.8197,
+     0.9487
+    ],
+    "char_redaction_recall": [
+     0.7252,
+     0.8728
+    ],
+    "false_alarm_rate": [
+     0.0,
+     1.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.8195,
+     "f1_overlap": 0.8585,
+     "high_risk_recall_exact": 0.9167,
+     "char_redaction_recall": 0.6331,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.8242,
+     "f1_overlap": 0.8352,
+     "high_risk_recall_exact": 0.7273,
+     "char_redaction_recall": 0.9376,
+     "false_alarm_rate": 0.3333,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.9126,
+     "f1_overlap": 0.9515,
+     "high_risk_recall_exact": 0.9,
+     "char_redaction_recall": 0.9623,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.9231,
+     "f1_overlap": 0.9231,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.9392,
+     "false_alarm_rate": 1.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.8333,
+     "f1_overlap": 0.8438,
+     "high_risk_recall_exact": 0.9231,
+     "char_redaction_recall": 0.7688,
+     "false_alarm_rate": 0.4,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.8333,
+     "f1_overlap": 0.9722,
+     "high_risk_recall_exact": 0.7619,
+     "char_redaction_recall": 0.9074,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 1.0,
+     "f1_overlap": 1.0,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.8986,
+     "p_exact": 0.8455,
+     "r_exact": 0.9588,
+     "f1_overlap": 0.8986,
+     "r_overlap": 0.9588,
+     "n_gold": 97,
+     "n_pred": 110
+    },
+    "ADDRESS": {
+     "f1_exact": 0.3243,
+     "p_exact": 1.0,
+     "r_exact": 0.1935,
+     "f1_overlap": 0.3243,
+     "r_overlap": 0.1935,
+     "n_gold": 31,
+     "n_pred": 6
+    },
+    "PHONE": {
+     "f1_exact": 0.9811,
+     "p_exact": 1.0,
+     "r_exact": 0.963,
+     "f1_overlap": 0.9811,
+     "r_overlap": 0.963,
+     "n_gold": 27,
+     "n_pred": 26
+    },
+    "EMAIL": {
+     "f1_exact": 0.9231,
+     "p_exact": 0.8571,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9231,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 7
+    },
+    "AADHAAR": {
+     "f1_exact": 0.95,
+     "p_exact": 0.9048,
+     "r_exact": 1.0,
+     "f1_overlap": 0.95,
+     "r_overlap": 1.0,
+     "n_gold": 19,
+     "n_pred": 21
+    },
+    "PAN": {
+     "f1_exact": 0.8636,
+     "p_exact": 0.7917,
+     "r_exact": 0.95,
+     "f1_overlap": 0.8636,
+     "r_overlap": 0.95,
+     "n_gold": 20,
+     "n_pred": 24
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 0.9677,
+     "p_exact": 0.9375,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9677,
+     "r_overlap": 1.0,
+     "n_gold": 15,
+     "n_pred": 16
+    },
+    "UPI_ID": {
+     "f1_exact": 0.2222,
+     "p_exact": 0.2222,
+     "r_exact": 0.2222,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 9,
+     "n_pred": 9
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.6667,
+     "p_exact": 0.5,
+     "r_exact": 1.0,
+     "f1_overlap": 0.6667,
+     "r_overlap": 1.0,
+     "n_gold": 1,
+     "n_pred": 2
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.8,
+     "p_exact": 0.8,
+     "r_exact": 0.8,
+     "f1_overlap": 0.8,
+     "r_overlap": 0.8,
+     "n_gold": 15,
+     "n_pred": 15
+    },
+    "VOTER_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 3
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 1.0,
+    "PAN": 0.95,
+    "UPI_ID": 0.2222,
+    "PHONE": 0.963,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 1.0
+   },
+   "unmapped_pred_labels": {},
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "plingampally/meridianpii-hi-v2": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 57453347,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "ac84119732a1a1e75392fbc9b49a3a1f430e668e",
+   "threshold": 0.15,
+   "aggregation": "simple",
+   "model_note": "Card: structured IDs (Aadhaar, PAN, IFSC, GSTIN, vehicle, voter ID, +91 phones, email) come from a separate regex layer that is not on HF; scored as the HF model alone.",
+   "machine": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 25.0,
+   "f1_exact": 0.6611,
+   "p_exact": 0.684,
+   "r_exact": 0.6397,
+   "f1_overlap": 0.7029,
+   "p_overlap": 0.7273,
+   "r_overlap": 0.6802,
+   "high_risk_recall_exact": 0.3291,
+   "high_risk_recall_overlap": 0.3418,
+   "char_redaction_recall": 0.9534,
+   "false_alarm_rate": 0.8333,
+   "false_alarm_rate_any_label": 1.0,
+   "hard_negative_flag_rate": 0.2222,
+   "gold_spans": 247,
+   "pred_spans_counted": 231,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 22,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.5801,
+     0.7361
+    ],
+    "f1_overlap": [
+     0.6184,
+     0.778
+    ],
+    "high_risk_recall_exact": [
+     0.2666,
+     0.3935
+    ],
+    "char_redaction_recall": [
+     0.9288,
+     0.9734
+    ],
+    "false_alarm_rate": [
+     0.5,
+     1.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.6239,
+     "f1_overlap": 0.6422,
+     "high_risk_recall_exact": 0.3542,
+     "char_redaction_recall": 0.9647,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.7927,
+     "f1_overlap": 0.878,
+     "high_risk_recall_exact": 0.4545,
+     "char_redaction_recall": 0.9579,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.5208,
+     "f1_overlap": 0.5417,
+     "high_risk_recall_exact": 0.2,
+     "char_redaction_recall": 0.9191,
+     "false_alarm_rate": 1.0,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.56,
+     "f1_overlap": 0.56,
+     "high_risk_recall_exact": 0.2,
+     "char_redaction_recall": 1.0,
+     "false_alarm_rate": 1.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.71,
+     "f1_overlap": 0.7642,
+     "high_risk_recall_exact": 0.3462,
+     "char_redaction_recall": 0.9655,
+     "false_alarm_rate": 0.8,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.4737,
+     "f1_overlap": 0.4737,
+     "high_risk_recall_exact": 0.3333,
+     "char_redaction_recall": 0.8807,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.5,
+     "f1_overlap": 0.5,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.85,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.8053,
+     "p_exact": 0.7054,
+     "r_exact": 0.9381,
+     "f1_overlap": 0.8496,
+     "r_overlap": 0.9897,
+     "n_gold": 97,
+     "n_pred": 129
+    },
+    "ADDRESS": {
+     "f1_exact": 0.7397,
+     "p_exact": 0.6429,
+     "r_exact": 0.871,
+     "f1_overlap": 0.8493,
+     "r_overlap": 1.0,
+     "n_gold": 31,
+     "n_pred": 42
+    },
+    "PHONE": {
+     "f1_exact": 0.8,
+     "p_exact": 0.6842,
+     "r_exact": 0.963,
+     "f1_overlap": 0.8308,
+     "r_overlap": 1.0,
+     "n_gold": 27,
+     "n_pred": 38
+    },
+    "EMAIL": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 6,
+     "n_pred": 0
+    },
+    "AADHAAR": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 19,
+     "n_pred": 0
+    },
+    "PAN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 20,
+     "n_pred": 0
+    },
+    "GSTIN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "IFSC": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "UPI_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 9,
+     "n_pred": 0
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 1,
+     "n_pred": 0
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.7568,
+     "p_exact": 0.6364,
+     "r_exact": 0.9333,
+     "f1_overlap": 0.7568,
+     "r_overlap": 0.9333,
+     "n_gold": 15,
+     "n_pred": 22
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 3,
+     "n_pred": 0
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.0,
+    "PAN": 0.0,
+    "UPI_ID": 0.0,
+    "PHONE": 0.963,
+    "GSTIN": 0.0,
+    "DATE_OF_BIRTH": 0.0
+   },
+   "unmapped_pred_labels": {
+    "GOVERNMENT_ID": 70,
+    "CITY": 24,
+    "DRIVERS_LICENSE": 22,
+    "PASSPORT": 2,
+    "CITY+STATE": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "presidio-india": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": null,
+   "adapter": "presidio",
+   "device": "cpu",
+   "revision": null,
+   "threshold": null,
+   "aggregation": null,
+   "model_note": "Presidio 2.2.366 default recognizers + InAadhaar, InPan, InGstin, InVehicleRegistration, InVoter, InPassport; language en; default score threshold (0).",
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 28.57,
+   "f1_exact": 0.5873,
+   "p_exact": 0.5958,
+   "r_exact": 0.5789,
+   "f1_overlap": 0.616,
+   "p_overlap": 0.625,
+   "r_overlap": 0.6073,
+   "high_risk_recall_exact": 0.7848,
+   "high_risk_recall_overlap": 0.7848,
+   "char_redaction_recall": 0.7723,
+   "false_alarm_rate": 0.6667,
+   "false_alarm_rate_any_label": 1.0,
+   "hard_negative_flag_rate": 0.4444,
+   "gold_spans": 247,
+   "pred_spans_counted": 240,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 10,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.4851,
+     0.6934
+    ],
+    "f1_overlap": [
+     0.5207,
+     0.7171
+    ],
+    "high_risk_recall_exact": [
+     0.6757,
+     0.8902
+    ],
+    "char_redaction_recall": [
+     0.7005,
+     0.8398
+    ],
+    "false_alarm_rate": [
+     0.2,
+     1.0
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.4279,
+     "f1_overlap": 0.4454,
+     "high_risk_recall_exact": 0.7708,
+     "char_redaction_recall": 0.7373,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.7273,
+     "f1_overlap": 0.7515,
+     "high_risk_recall_exact": 0.7273,
+     "char_redaction_recall": 0.8225,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.7312,
+     "f1_overlap": 0.7957,
+     "high_risk_recall_exact": 0.85,
+     "char_redaction_recall": 0.7685,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.6957,
+     "f1_overlap": 0.7826,
+     "high_risk_recall_exact": 0.8,
+     "char_redaction_recall": 0.7845,
+     "false_alarm_rate": 0.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.6612,
+     "f1_overlap": 0.6831,
+     "high_risk_recall_exact": 0.9231,
+     "char_redaction_recall": 0.8015,
+     "false_alarm_rate": 0.8,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.2637,
+     "f1_overlap": 0.2857,
+     "high_risk_recall_exact": 0.4286,
+     "char_redaction_recall": 0.5844,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.5714,
+     "f1_overlap": 0.8571,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.825,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.6316,
+     "p_exact": 0.5496,
+     "r_exact": 0.7423,
+     "f1_overlap": 0.693,
+     "r_overlap": 0.8144,
+     "n_gold": 97,
+     "n_pred": 131
+    },
+    "ADDRESS": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 31,
+     "n_pred": 0
+    },
+    "PHONE": {
+     "f1_exact": 0.9123,
+     "p_exact": 0.8667,
+     "r_exact": 0.963,
+     "f1_overlap": 0.9123,
+     "r_overlap": 0.963,
+     "n_gold": 27,
+     "n_pred": 30
+    },
+    "EMAIL": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 6,
+     "n_pred": 6
+    },
+    "AADHAAR": {
+     "f1_exact": 0.8824,
+     "p_exact": 1.0,
+     "r_exact": 0.7895,
+     "f1_overlap": 0.8824,
+     "r_overlap": 0.7895,
+     "n_gold": 19,
+     "n_pred": 15
+    },
+    "PAN": {
+     "f1_exact": 0.5278,
+     "p_exact": 0.3654,
+     "r_exact": 0.95,
+     "f1_overlap": 0.5278,
+     "r_overlap": 0.95,
+     "n_gold": 20,
+     "n_pred": 52
+    },
+    "GSTIN": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 2
+    },
+    "IFSC": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "UPI_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 9,
+     "n_pred": 0
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 1,
+     "n_pred": 1
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "VOTER_ID": {
+     "f1_exact": 1.0,
+     "p_exact": 1.0,
+     "r_exact": 1.0,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 3,
+     "n_pred": 3
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.7895,
+    "PAN": 0.95,
+    "UPI_ID": 0.0,
+    "PHONE": 0.963,
+    "GSTIN": 1.0,
+    "DATE_OF_BIRTH": 0.0
+   },
+   "unmapped_pred_labels": {
+    "US_DRIVER_LICENSE": 76,
+    "DATE_TIME": 52,
+    "US_BANK_NUMBER": 47,
+    "LOCATION": 35,
+    "URL": 12,
+    "IP_ADDRESS": 6,
+    "US_PASSPORT": 5,
+    "US_SSN": 5,
+    "IN_PASSPORT": 4,
+    "NRP": 3,
+    "MEDICAL_LICENSE": 2,
+    "UK_NHS": 1
+   },
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  },
+  "rotalabs/sakshi-pii-in": {
+   "complete": true,
+   "missing_sets": [],
+   "limited": true,
+   "suite_sha256": [
+    "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef"
+   ],
+   "params": 236971015,
+   "adapter": "pipeline",
+   "device": "cpu",
+   "revision": "abbdbaa3a7d9e841abc9ce89c450c2f572f3d692",
+   "threshold": 0.25,
+   "aggregation": "first",
+   "model_note": "Card: IDs (Aadhaar, PAN, IFSC, mobile, account) come from an upstream regex layer that is not on HF; scored as the HF model alone (PERSON, ADDRESS, DOB).",
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "docs": 60,
+   "docs_per_second": 6.06,
+   "f1_exact": 0.4798,
+   "p_exact": 0.6376,
+   "r_exact": 0.3846,
+   "f1_overlap": 0.5556,
+   "p_overlap": 0.7383,
+   "r_overlap": 0.4453,
+   "high_risk_recall_exact": 0.0253,
+   "high_risk_recall_overlap": 0.0253,
+   "char_redaction_recall": 0.5166,
+   "false_alarm_rate": 0.3333,
+   "false_alarm_rate_any_label": 0.3333,
+   "hard_negative_flag_rate": 0.3333,
+   "gold_spans": 247,
+   "pred_spans_counted": 149,
+   "no_pii_docs": 6,
+   "hard_negatives": 9,
+   "pred_ignored_on_out_of_scope_gold": 18,
+   "ci95": {
+    "n": 1000,
+    "seed": 0,
+    "f1_exact": [
+     0.3981,
+     0.561
+    ],
+    "f1_overlap": [
+     0.4607,
+     0.6402
+    ],
+    "high_risk_recall_exact": [
+     0.0,
+     0.065
+    ],
+    "char_redaction_recall": [
+     0.4411,
+     0.5814
+    ],
+    "false_alarm_rate": [
+     0.0,
+     0.75
+    ]
+   },
+   "by_set": {
+    "indiapii": {
+     "f1_exact": 0.2651,
+     "f1_overlap": 0.3494,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.3934,
+     "false_alarm_rate": null,
+     "docs": 20,
+     "gold_spans": 114
+    },
+    "indicpiidetx": {
+     "f1_exact": 0.6842,
+     "f1_overlap": 0.7763,
+     "high_risk_recall_exact": 0.1818,
+     "char_redaction_recall": 0.7156,
+     "false_alarm_rate": 0.0,
+     "docs": 20,
+     "gold_spans": 82
+    },
+    "ylemis": {
+     "f1_exact": 0.5385,
+     "f1_overlap": 0.5641,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.4658,
+     "false_alarm_rate": 0.6667,
+     "docs": 20,
+     "gold_spans": 51
+    }
+   },
+   "by_script": {
+    "Devanagari": {
+     "f1_exact": 0.6,
+     "f1_overlap": 0.6,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.5691,
+     "false_alarm_rate": 1.0,
+     "docs": 5,
+     "gold_spans": 13
+    },
+    "Latin-English": {
+     "f1_exact": 0.526,
+     "f1_overlap": 0.6169,
+     "high_risk_recall_exact": 0.0385,
+     "char_redaction_recall": 0.5562,
+     "false_alarm_rate": 0.2,
+     "docs": 45,
+     "gold_spans": 194
+    },
+    "Latin-Hinglish": {
+     "f1_exact": 0.1967,
+     "f1_overlap": 0.2295,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.2469,
+     "false_alarm_rate": null,
+     "docs": 9,
+     "gold_spans": 36
+    },
+    "mixed": {
+     "f1_exact": 0.5714,
+     "f1_overlap": 0.5714,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.6,
+     "false_alarm_rate": null,
+     "docs": 1,
+     "gold_spans": 4
+    }
+   },
+   "per_label": {
+    "PERSON": {
+     "f1_exact": 0.75,
+     "p_exact": 0.6807,
+     "r_exact": 0.8351,
+     "f1_overlap": 0.8148,
+     "r_overlap": 0.9072,
+     "n_gold": 97,
+     "n_pred": 119
+    },
+    "ADDRESS": {
+     "f1_exact": 0.4706,
+     "p_exact": 0.6,
+     "r_exact": 0.3871,
+     "f1_overlap": 0.7843,
+     "r_overlap": 0.6452,
+     "n_gold": 31,
+     "n_pred": 20
+    },
+    "PHONE": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 27,
+     "n_pred": 0
+    },
+    "EMAIL": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 6,
+     "n_pred": 0
+    },
+    "AADHAAR": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 19,
+     "n_pred": 0
+    },
+    "PAN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 20,
+     "n_pred": 0
+    },
+    "GSTIN": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 2,
+     "n_pred": 0
+    },
+    "IFSC": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "UPI_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 9,
+     "n_pred": 0
+    },
+    "VEHICLE_REG": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 1,
+     "n_pred": 0
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.3333,
+     "p_exact": 0.2,
+     "r_exact": 1.0,
+     "f1_overlap": 0.3333,
+     "r_overlap": 1.0,
+     "n_gold": 2,
+     "n_pred": 10
+    },
+    "BANK_ACCOUNT": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 15,
+     "n_pred": 0
+    },
+    "VOTER_ID": {
+     "f1_exact": 0.0,
+     "p_exact": 0.0,
+     "r_exact": 0.0,
+     "f1_overlap": 0.0,
+     "r_overlap": 0.0,
+     "n_gold": 3,
+     "n_pred": 0
+    }
+   },
+   "high_risk_recall_by_label": {
+    "AADHAAR": 0.0,
+    "PAN": 0.0,
+    "UPI_ID": 0.0,
+    "PHONE": 0.0,
+    "GSTIN": 0.0,
+    "DATE_OF_BIRTH": 1.0
+   },
+   "unmapped_pred_labels": {},
+   "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label."
+  }
+ },
+ "missing": [
+  "urchade/gliner_multi_pii-v1"
+ ],
+ "skipped": {}
+}
