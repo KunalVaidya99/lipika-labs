@@ -1,0 +1,123 @@
+# [P] protected. Builds the public PII dev suite and scores open alternatives on it.
+# Uses no secrets. Results are committed to runs/baselines/pii/<date>/ by the last job.
+name: baselines-pii
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Score only the first N documents per shard (0 = all). Use 50 for a dry run."
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baselines-pii
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install huggingface_hub pyyaml
+      - run: python eval/pii/suite.py --out data/eval/pii_dev
+      - uses: actions/upload-artifact@v4
+        with: {name: pii-dev-suite, path: data/eval/pii_dev, retention-days: 30}
+
+  score:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        model:
+          - presidio-india
+          - LatentAILabs/chitragupta-pii-indic
+          - altslate/indic-pii-redactor-small
+          - altslate/indic-pii-redactor-base
+          - CobuildX-AI/cbx-indic-pii-extractor-58M
+          - CobuildX-AI/cbx-indic-pii-extractor-17M
+          - plingampally/meridianpii-hi-v2
+          - rotalabs/sakshi-pii-in
+          - Horizon-Labs/pii-redactor-small
+          - fastino/gliner2-privacy-filter-PII-multi
+          - urchade/gliner_multi_pii-v1
+          - ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii
+        shard: [indicpiidetx, indiapii, ylemis]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          pip install pyyaml numpy huggingface_hub
+          if [ "$MODEL" = "presidio-india" ]; then
+            pip install $(python eval/scorers/pii.py --print-pip "$MODEL")
+            python -m spacy download en_core_web_lg
+          else
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install transformers safetensors
+            extra=$(python eval/scorers/pii.py --print-pip "$MODEL")
+            if [ -n "$extra" ]; then pip install $extra; fi
+          fi
+      - uses: actions/download-artifact@v4
+        with: {name: pii-dev-suite, path: data/eval/pii_dev}
+      - name: Score
+        env:
+          MODEL: ${{ matrix.model }}
+          SHARD: ${{ matrix.shard }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          mkdir -p out
+          safe=$(echo "$MODEL-$SHARD" | tr '/,' '__')
+          echo "SAFE=$safe" >> "$GITHUB_ENV"
+          python eval/scorers/pii.py --suite data/eval/pii_dev/suite.jsonl \
+            --model "$MODEL" --sets "$SHARD" --limit "$LIMIT" --out "out/$safe.json"
+      - uses: actions/upload-artifact@v4
+        with: {name: "score-${{ env.SAFE }}", path: out, retention-days: 30}
+
+  collect:
+    needs: score
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "score-*", path: scores}
+      - uses: actions/download-artifact@v4
+        with: {name: pii-dev-suite, path: data/eval/pii_dev}
+      - name: Report
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          day=$(date -u +%F)
+          dir=runs/baselines/pii/$day
+          [ "$LIMIT" != "0" ] && dir=$dir-dryrun
+          mkdir -p scores
+          python eval/pii/report.py --results scores \
+            --manifest data/eval/pii_dev/manifest.json --out "$dir"
+          mkdir -p eval/manifests
+          cp data/eval/pii_dev/manifest.json eval/manifests/pii_dev.json
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$DIR" eval/manifests/pii_dev.json
+          git commit -m "CI: PII baselines ($DIR)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

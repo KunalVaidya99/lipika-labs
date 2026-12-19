@@ -1,0 +1,359 @@
+# [P] protected. PII v1 label set, label maps and scorer settings (discovery/pii.md sections 2-4).
+#
+# Every map is explicit: a source label missing from its map is an error, not a guess.
+# A label mapped to null has no v1 equivalent:
+#   - in a test set, its gold spans are dropped from `spans` and kept as `ignore` regions
+#     (a prediction that overlaps one is neither right nor wrong; counts in the manifest);
+#   - in a model, its predictions are ignored (not false positives). They still count in
+#     char_redaction_recall and false_alarm_rate_any_label, which ignore type.
+# Facts below were read on 2026-12-19 from each dataset's files and each model's config.json
+# and card (`id2label`, usage section).
+
+version: 1
+
+labels: [PERSON, ADDRESS, PHONE, EMAIL, AADHAAR, PAN, GSTIN, IFSC, UPI_ID, VEHICLE_REG,
+         DATE_OF_BIRTH, BANK_ACCOUNT, VOTER_ID]
+
+high_risk: [AADHAAR, PAN, UPI_ID, PHONE, GSTIN, DATE_OF_BIRTH]
+
+# Zero-shot label prompts (GLiNER family). One prompt per v1 label.
+prompts:
+  PERSON: person
+  ADDRESS: address
+  PHONE: phone number
+  EMAIL: email
+  AADHAAR: aadhaar number
+  PAN: pan number
+  GSTIN: gstin number
+  IFSC: ifsc code
+  UPI_ID: upi id
+  VEHICLE_REG: vehicle registration number
+  DATE_OF_BIRTH: date of birth
+  BANK_ACCOUNT: bank account number
+  VOTER_ID: voter id number
+
+# ---------------------------------------------------------------- public test sets
+sets:
+  indicpiidetx:
+    # CobuildX-AI/IndicPIIDetX data/dev.jsonl. Keys "LABEL:id_type" are looked up before "LABEL".
+    map:
+      PERSON: PERSON
+      PHONE: PHONE
+      EMAIL: EMAIL
+      ADDRESS: ADDRESS
+      DATE_OF_BIRTH: DATE_OF_BIRTH
+      DATE: null
+      AMOUNT: null
+      BANK_ACCOUNT: BANK_ACCOUNT
+      IFSC: IFSC
+      UPI_ID: UPI_ID
+      PAYMENT_CARD: null
+      AADHAAR: AADHAAR          # includes masked forms (set's own definition)
+      PAN: PAN
+      VOTER_ID: VOTER_ID
+      RATION_CARD: null
+      PASSPORT: null
+      DRIVERS_LICENSE: null
+      VEHICLE_REG: VEHICLE_REG
+      NATIONAL_ID: null         # ABHA, APAAR, PPO
+      "TAX_ID:gstin": GSTIN
+      "TAX_ID:tan": null
+      TAX_ID: null
+      CUSTOMER_ID: null
+      EMPLOYEE_ID: null
+      PATIENT_ID: null
+      SECRET: null
+      USERNAME: null
+      URL: null
+      IP_ADDRESS: null
+
+  indiapii:
+    # maskflow-ai/indiapii-bench indiapii-v1.0.jsonl. value_class "hard_negative" spans are
+    # not gold: they are kept as `hard_negatives`, and a prediction on one is a false positive.
+    hard_negatives: [NON_VERHOEFF_AADHAAR_SHAPED, ORDER_ID_SHAPED, PAN_SHAPED_INVOICE_NO, TIMESTAMP_SHAPED]
+    map:
+      PERSON_NAME: PERSON
+      INDIAN_MOBILE: PHONE
+      INDIAN_ADDRESS: ADDRESS
+      PIN_CODE: ADDRESS          # our ADDRESS includes the PIN; the set labels it on its own line
+      BANK_ACCOUNT_IN: BANK_ACCOUNT
+      IFSC: IFSC
+      PAN: PAN
+      AADHAAR: AADHAAR
+      AADHAAR_MASKED: AADHAAR    # card section 2: masked form is also AADHAAR
+      UPI_VPA: UPI_ID
+      VEHICLE_REG: VEHICLE_REG
+      VOTER_ID: VOTER_ID
+      GSTIN: GSTIN
+      DRIVING_LICENCE: null
+      ABHA_NUMBER: null
+      ABHA_ADDRESS: null
+      INDIAN_PASSPORT: null
+      # The set calls this a hard negative (not a UPI ID), but the text says it is the
+      # person's email ("email diya tha x@y"). For us that is PII, so neither right nor wrong.
+      VPA_SHAPED_EMAIL: null
+
+  ylemis:
+    # Pranshurs/ylemis-india-pii-benchmark benchmark.jsonl (field `type`).
+    map:
+      person: PERSON
+      address: ADDRESS
+      location: null             # a city or state on its own, not an address
+      organization: null
+      account_id: null           # customer/profile ids such as cust_1234567_123, not bank accounts
+      medical_id: null
+      email: EMAIL
+      indian_phone: PHONE
+      pan: PAN
+      aadhaar: AADHAAR
+      gstin: GSTIN
+      ifsc: IFSC
+      upi_id: UPI_ID
+      voter_id: VOTER_ID
+      vehicle_registration: VEHICLE_REG
+      indian_passport: null
+
+# ---------------------------------------------------------------- scored models
+# adapter:
+#   pipeline   transformers token-classification pipeline, character offsets, windows of 512
+#              tokens with stride 64. `aggregation` and `threshold` follow the model card.
+#   repo       the model card's own loader class from the model repo (public code), pinned to
+#              `revision` (the commit whose code was read on 2026-12-19).
+#   gliner     `gliner` package, prompts above, texts windowed at 200 words.
+#   gliner2    `gliner2` package, prompts above (with `prompts` overrides), same windows.
+#   presidio   Presidio analyzer, language "en", spaCy en_core_web_lg.
+# address_parts: model labels that count as ADDRESS only when joined to an adjacent ADDRESS
+#   span (a city or state alone is ignored, not a false positive).
+# Every adapter: spans are trimmed of edge whitespace; adjacent spans with the same v1 label
+#   are joined (gap of whitespace only; for ADDRESS also commas, dashes and slashes), as
+#   IndicPIIDetX's and CobuildX's scorers do; overlapping mapped spans keep the higher score.
+# Unlisted model labels map to null (ignored) and are counted in the output.
+models:
+  presidio-india:
+    adapter: presidio
+    pip: ["presidio-analyzer==2.2.366"]
+    note: "Presidio 2.2.366 default recognizers + InAadhaar, InPan, InGstin, InVehicleRegistration, InVoter, InPassport; language en; default score threshold (0)."
+    address_parts: [LOCATION]
+    map:
+      PERSON: PERSON
+      PHONE_NUMBER: PHONE
+      EMAIL_ADDRESS: EMAIL
+      IN_AADHAAR: AADHAAR
+      IN_PAN: PAN
+      IN_GSTIN: GSTIN
+      IN_VEHICLE_REGISTRATION: VEHICLE_REG
+      IN_VOTER: VOTER_ID
+      IN_PASSPORT: null
+      LOCATION: ADDRESS
+      DATE_TIME: null
+      NRP: null
+      CREDIT_CARD: null
+      CRYPTO: null
+      IBAN_CODE: null
+      IP_ADDRESS: null
+      URL: null
+      MEDICAL_LICENSE: null
+
+  LatentAILabs/chitragupta-pii-indic:
+    adapter: repo
+    revision: ad42bdadf9f4ec9884c4bdbf3c1b710ee52aa795
+    module: chitragupta
+    class: Chitragupta
+    batch_call: detect_batch   # card: chitragupta.py is the supported route (tagger + rule layer)
+    note: "Scored with the card's own Chitragupta class (tagger + rules), not the bare pipeline."
+    map:
+      PERSON: PERSON
+      DOB: DATE_OF_BIRTH
+      PHONE: PHONE
+      EMAIL: EMAIL
+      ADDRESS: ADDRESS
+      PINCODE: ADDRESS
+      AADHAAR: AADHAAR
+      PAN: PAN
+      VOTER_ID: VOTER_ID
+      PASSPORT: null
+      DRIVING_LICENCE: null
+      VEHICLE_REG: VEHICLE_REG
+      UPI_ID: UPI_ID
+      BANK_ACCOUNT: BANK_ACCOUNT
+      IFSC: IFSC
+      CARD_NUMBER: null
+      GSTIN: GSTIN
+      IP_ADDRESS: null
+
+  altslate/indic-pii-redactor-small: &altslate
+    adapter: pipeline
+    aggregation: simple
+    map:
+      PERSON: PERSON
+      ADDRESS: ADDRESS
+      PINCODE: ADDRESS
+      PHONE: PHONE
+      EMAIL: EMAIL
+      AADHAAR: AADHAAR
+      PAN: PAN
+      GSTIN: GSTIN
+      IFSC: IFSC
+      UPI_ID: UPI_ID
+      VEHICLE_REG: VEHICLE_REG
+      DATE_OF_BIRTH: DATE_OF_BIRTH
+      BANK_ACCOUNT: BANK_ACCOUNT
+      VOTER_ID: VOTER_ID
+      DRIVING_LICENCE: null
+      PASSPORT: null
+
+  altslate/indic-pii-redactor-base: *altslate
+
+  CobuildX-AI/cbx-indic-pii-extractor-58M: &cobuildx
+    adapter: repo
+    revision: 9669ae64bd4756da46b8c6220979914d1d025cca   # tag v0.3 (card: --revision v0.3)
+    module: pii
+    class: PIIExtractor
+    call: extract
+    pip: ["transformers==5.21.0"]   # its config's version; pii.py fails on 5.27 (rotary_emb(device=...))
+    note: "ModernBERT backbone + custom head: needs the card's own pii.py loader (public, in the model repo)."
+    map: &cobuildx_map
+      PERSON: PERSON
+      PHONE: PHONE
+      EMAIL: EMAIL
+      ADDRESS: ADDRESS
+      DATE_OF_BIRTH: DATE_OF_BIRTH
+      DATE: null
+      AMOUNT: null
+      BANK_ACCOUNT: BANK_ACCOUNT
+      IFSC: IFSC
+      UPI_ID: UPI_ID
+      PAYMENT_CARD: null
+      AADHAAR: AADHAAR
+      PAN: PAN
+      VOTER_ID: VOTER_ID
+      RATION_CARD: null
+      PASSPORT: null
+      DRIVERS_LICENSE: null
+      VEHICLE_REG: VEHICLE_REG
+      NATIONAL_ID: null
+      TAX_ID: GSTIN              # card: "TAX_ID (GSTIN)"; TAN gold is an ignore region
+      CUSTOMER_ID: null
+      EMPLOYEE_ID: null
+      PATIENT_ID: null
+      SECRET: null
+      USERNAME: null
+      URL: null
+      IP_ADDRESS: null
+
+  CobuildX-AI/cbx-indic-pii-extractor-17M:
+    <<: *cobuildx
+    revision: 1cc93784684bd6f93dab330487796f459f98f7ad   # tag v0.3
+
+  plingampally/meridianpii-hi-v2:
+    adapter: pipeline
+    aggregation: simple
+    threshold: 0.15              # card: recommended confidence floor
+    note: "Card: structured IDs (Aadhaar, PAN, IFSC, GSTIN, vehicle, voter ID, +91 phones, email) come from a separate regex layer that is not on HF; scored as the HF model alone."
+    address_parts: [CITY, STATE]
+    map:
+      GIVEN_NAME: PERSON
+      SURNAME: PERSON
+      BUILDING_NUMBER: ADDRESS
+      STREET_NAME: ADDRESS
+      SECONDARY_ADDRESS: ADDRESS
+      ZIP_CODE: ADDRESS
+      CITY: ADDRESS
+      STATE: ADDRESS
+      PHONE: PHONE
+      EMAIL: EMAIL
+      BANK_ACCOUNT: BANK_ACCOUNT
+      DRIVERS_LICENSE: null
+      GOVERNMENT_ID: null
+      PASSPORT: null
+      ROUTING_NUMBER: null
+      TAX_ID: null
+      URL: null
+
+  rotalabs/sakshi-pii-in:
+    adapter: pipeline
+    aggregation: first           # card usage
+    threshold: 0.25              # card: operating threshold
+    note: "Card: IDs (Aadhaar, PAN, IFSC, mobile, account) come from an upstream regex layer that is not on HF; scored as the HF model alone (PERSON, ADDRESS, DOB)."
+    map:
+      PERSON: PERSON
+      ADDRESS: ADDRESS
+      DOB: DATE_OF_BIRTH
+
+  Horizon-Labs/pii-redactor-small:
+    adapter: pipeline
+    aggregation: simple
+    address_parts: [LOCATION]
+    map:
+      PERSON: PERSON
+      PHONE: PHONE
+      EMAIL: EMAIL
+      STREET_ADDRESS: ADDRESS
+      POSTCODE: ADDRESS
+      LOCATION: ADDRESS
+      DATE_OF_BIRTH: DATE_OF_BIRTH
+      BANK_ACCOUNT: BANK_ACCOUNT
+      VEHICLE_ID: VEHICLE_REG
+      NATIONAL_ID: null
+      TAX_ID: null
+      ACCOUNT_ID: null
+      AGE: null
+      COORDINATE: null
+      CREDIT_CARD: null
+      CREDIT_CARD_CVV: null
+      DATE: null
+      DEVICE_ID: null
+      DRIVER_LICENSE: null
+      IP_ADDRESS: null
+      LICENSE_NUMBER: null
+      MAC_ADDRESS: null
+      MEDICAL_ID: null
+      ORGANIZATION: null
+      PASSPORT: null
+      PASSWORD: null
+      SECRET: null
+      URL: null
+      USERNAME: null
+
+  fastino/gliner2-privacy-filter-PII-multi:
+    adapter: gliner2
+    pip: ["gliner2[local]"]
+    threshold: 0.5               # card examples
+    prompts:                     # the model's own label names where it has one
+      PHONE: phone_number
+      DATE_OF_BIRTH: date_of_birth
+      BANK_ACCOUNT: bank_account
+
+  urchade/gliner_multi_pii-v1:
+    adapter: gliner
+    pip: ["gliner"]
+    threshold: 0.5
+
+  ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii:
+    adapter: pipeline
+    aggregation: simple
+    address_parts: [CITY]
+    map:
+      GIVENNAME: PERSON
+      SURNAME: PERSON
+      TITLE: null
+      STREET: ADDRESS
+      BUILDINGNUM: ADDRESS
+      ZIPCODE: ADDRESS
+      CITY: ADDRESS
+      TELEPHONENUM: PHONE
+      EMAIL: EMAIL
+      DATE: null
+      TIME: null
+      AGE: null
+      GENDER: null
+      SEX: null
+      CREDITCARDNUMBER: null
+      DRIVERLICENSENUM: null
+      IDCARDNUM: null
+      PASSPORTNUM: null
+      SOCIALNUM: null
+      TAXNUM: null
+
+# Models from discovery/pii.md not scored in v1, with the reason.
+skipped: {}
