@@ -85,7 +85,9 @@ for public repos, unverified). Input: 200 fixed queries × 20 candidates, passag
 tokens, batch = 20. Discard 20 warm-up batches; report median and p95 ms per query and per pair.
 Same script, same runner type and same day for every model in the comparison table.
 
-**Hidden split plan — Decision for Kunal.** None of the public sets is safe as the gate: MIRACL
+**Hidden split plan — decided 2026-12-19: A + small C** (A is the promotion gate; C is about
+100 romanised Hinglish queries written and graded by Kunal, reported as a separate slice).
+Original options, for the record: None of the public sets is safe as the gate: MIRACL
 train is in bge-reranker-v2-m3's, Horizon's and altslate's training data, and their dev sets
 are public. Three options; not picked.
 
@@ -168,7 +170,7 @@ no romanised result.
 | IndicCorp v2 | `ai4bharat/IndicCorpV2` | README says CC-0 for data; no HF licence tag | Passages. Record the README wording in `public_sources.yaml`. |
 | Aksharantar | `ai4bharat/Aksharantar` | README: CC-BY (manual part), CC0 (mined part); HF tag just "cc" | Word romanisation pairs for rule-based romanised queries. |
 | Dakshina | github.com/google-research-datasets/dakshina | CC BY-SA 4.0 (README) | Romanisation lexicons. |
-| Horizon distillation data | `Horizon-Labs/multilingual-rerank-distill` | odc-by | 334,400 queries in 47 languages incl. hi, mr, bn, ta, te, ur, with Qwen3-Reranker-4B scores. Legal to use, but it is the incumbent's recipe. Use at most as a small share, or not at all. |
+| ~~Horizon distillation data~~ | `Horizon-Labs/multilingual-rerank-distill` | odc-by | **Not used** (decision R3, 2026-12-19): keeps our model independent of the incumbent's recipe. |
 | WebFAQ | `PaDaS-Lab/webfaq` | cc-by-4.0 | Possible real FAQ pairs. Indian-language coverage unverified. |
 
 **Not allowed for training.**
@@ -179,7 +181,7 @@ no romanised result.
 - `ai4bharat/samanantar`: cc-by-nc-4.0.
 - `ai4bharat/Indic-Rag-Suite`: MIT tag, but generated with Llama 3.3 70B. The Llama licence puts
   conditions on models trained with its outputs (naming rule; not re-read today, unverified).
-  Exclude unless Kunal decides otherwise.
+  Excluded (decision R4, 2026-12-19).
 - `rahul27474/hinglish-retrieval-train` (apache-2.0): legal, but made by the same generator as
   the Hinglish bench we test on. Do not train on it while that bench is in the dev suite.
 - Outputs of jina rerankers (cc-by-nc-4.0) and of paid APIs (terms not checked; assume no).

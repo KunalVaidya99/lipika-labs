@@ -1,5 +1,9 @@
 # Gate 1 — decisions for Kunal
 
+**Answered 2026-12-19: all as recommended** (Kunal, in the build session). G1 approved;
+R1 = A + small C; R2 yes; R3 no; R4 no; P1 yes; P2 yes; P3 = 300 examples, Kunal writes ~50
+contexts; P4 = none for now (card says single annotator); P5 yes; P6 no.
+
 Phase 1 so far (2026-12-19): market scan, portfolio scores, and draft discovery cards for the
 reranker and PII areas. Before the test sets are built and the baselines scored, these choices
 are yours. Each has a recommendation; answer "as recommended" or change any of them.

@@ -91,9 +91,8 @@ Every ID type must also be found when written with spaces, dashes, dots, Devanag
 (०-९) or spoken as words in transcripts. Competitors already claim most of this (section 4).
 
 Later candidates (not v1): voter ID (EPIC), passport, driving licence, bank account number,
-16-digit Aadhaar VID, ABHA number. **Decision for Kunal:** add bank account number and voter
-ID to v1? Every public Indic benchmark and Presidio already have them, so leaving them out
-will cost us on public tests.
+16-digit Aadhaar VID, ABHA number. **Decided (P1, 2026-12-19):** bank account number (`BANK_ACCOUNT`) and voter ID
+(`VOTER_ID`, EPIC) are in v1.
 
 **Scripts and languages.** v1: Latin (Hinglish first, then Indian English) and Devanagari
 (Hindi). Later: 2–3 more scripts (Bengali, Tamil, Telugu are the likely picks).
@@ -155,8 +154,7 @@ boundaries must match), on the hidden split.
 
 **Operating point.** Score threshold chosen on dev only: highest typed F1 subject to dev
 high-risk recall ≥ 0.97 (proposal). The same threshold is then applied unchanged to hidden
-and public tests. **Decision for Kunal:** is 0.97 the right recall floor, or should we fix
-precision instead?
+and public tests. **Decided (P2, 2026-12-19):** recall floor 0.97 on high-risk types.
 
 **Public test sets** (all checked via the HF API on 2026-12-19):
 
@@ -165,7 +163,7 @@ precision instead?
 | IndicPIIDetX v0.1 | `CobuildX-AI/IndicPIIDetX` | CC-BY-4.0 | no | dev 2,007 / test 8,028 docs, 27 labels | 12 Indian languages, native + romanised + code-mixed | Best fit. Built by a competitor whose models share its labels and part of its text writer (Sarvam-30B): home advantage. Has a canary GUID; must never be in training. |
 | IndiaPII-Bench v1.0 | `maskflow-ai/indiapii-bench` | CC-BY-4.0 | no | 2,000 docs, 13,468 spans, 20 positive labels + 5 hard-negative types | English + Hinglish; little Devanagari | Template-generated with a public generator and seed. Labelled hard negatives (e.g. a 12-digit number failing Verhoeff) make precision measurable. |
 | Ylemis India-PII Benchmark v1 | `Pranshurs/ylemis-india-pii-benchmark` | CC0-1.0 | no | 10,000 cases, 16 types, 1,756 negatives | 9 languages incl. Hindi, Hinglish | Built by a commercial vendor; its own model tops the table. |
-| REDACT | `guneeshv/REDACT-PII-Benchmark` (arXiv 2606.19881) | `other` (REDACT Dataset Terms) | **auto (click-through)** | 13,427 records, 51 types, 25 languages | Hindi only | I did not accept the terms. No Indian-ID types seen (day_one_checks). Use only if Kunal accepts the terms himself. |
+| REDACT | `guneeshv/REDACT-PII-Benchmark` (arXiv 2606.19881) | `other` (REDACT Dataset Terms) | **auto (click-through)** | 13,427 records, 51 types, 25 languages | Hindi only | Not used (P6, 2026-12-19). |
 | ai4privacy open-pii-masking-500k | `ai4privacy/open-pii-masking-500k-ai4privacy` | tag `other`, name `cc-by-4.0` | no | — | Hindi, Telugu | Generic PII (no Aadhaar/PAN types seen). Licence wording needs a read (unverified). |
 
 All five are synthetic. None is human-written real-world text. That is why the hidden split
@@ -206,16 +204,16 @@ and every public set above.
 - 300 examples is small: a type with 25 instances has an F1 interval of roughly ±0.1
   (unverified estimate). Report intervals; do not gate on per-type hidden numbers.
 - Synthetic contexts are easier than real ones; scores will be optimistic.
-- One annotator (Kunal), so no agreement score. **Decision for Kunal:** is a second
-  reviewer available for a 50-example overlap?
+- One annotator (Kunal), so no agreement score (P4, 2026-12-19: no second reviewer for
+  now; the model card says "single annotator").
 - Name lists use real given names and surnames, paired at random. A random pair can match a
   real person's name. This is the same practice as IndicPIIDetX; it is not personal data
   about anyone, but the card must say how names were made.
 - If the agent can see hidden *errors*, it can overfit them. Per brief 6.7 it sees only the
   verdict and headline number.
 
-**Decision for Kunal:** Part A size (300 is the brief's number; 400 would let every type
-reach 30+) and whether Kunal writes 100 contexts or fewer.
+**Decided (P3, 2026-12-19):** Part A = 300 examples; Kunal writes about 50 contexts, so the
+machine-written share grows to about 200 and public background stays about 50.
 
 ---
 
@@ -323,7 +321,7 @@ Filter for all web/social text: drop any sentence where a regex or any baseline 
 finds a name, phone, email, ID or address. Then only our generated values enter slots.
 
 **Synthetic share.** 100% of personal values; ≈ 70% of contexts from LLM templates, ≈ 30%
-from filtered public text (proposal). **Decision for Kunal:** the 70/30 split.
+from filtered public text (proposal). **Decided (P5, 2026-12-19):** 70/30.
 
 **Public sets kept out of training** (all in the blocking overlap check): IndicPIIDetX (dev
 and test, plus its canary GUID), IndiaPII-Bench, Ylemis, REDACT (if terms accepted),
