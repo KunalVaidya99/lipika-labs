@@ -62,23 +62,46 @@ def score_tasks(tasks: list[dict], score_fn) -> list[dict]:
     return out
 
 
-def load_model(name: str, max_length: int):
+_QWEN_PREFIX = ('<|im_start|>system\nJudge whether the Document meets the requirements based on the '
+                'Query and the Instruct provided. Note that the answer can only be "yes" or "no".'
+                '<|im_end|>\n<|im_start|>user\n<Instruct>: Given a web search query, retrieve '
+                'relevant passages that answer the query\n<Query>: ')
+_QWEN_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+# Input templates a model's own card requires (copied from the card, not tuned by us).
+FORMATS = {
+    "tomaarsen/Qwen3-Reranker-0.6B-seq-cls": (
+        lambda q: f"{_QWEN_PREFIX}{q}\n", lambda d: f"<Document>: {d}{_QWEN_SUFFIX}"),
+}
+
+
+def load_model(name: str, max_length: int, fp16: bool = True):
     if name == "first-stage":
         return lambda q, docs: [-i for i in range(len(docs))], {}
     import torch
     from sentence_transformers import CrossEncoder
     device = ("cuda" if torch.cuda.is_available()
               else "mps" if torch.backends.mps.is_available() else "cpu")
-    m = CrossEncoder(name, max_length=max_length, trust_remote_code=True, device=device)
+    half = fp16 and device == "cuda"
+    kw = {"torch_dtype": torch.float16} if half else None
+    try:
+        m = CrossEncoder(name, max_length=max_length, trust_remote_code=True, device=device,
+                         model_kwargs=kw)
+    except TypeError:  # sentence-transformers < 4 (side install for old remote code)
+        m = CrossEncoder(name, max_length=max_length, trust_remote_code=True, device=device,
+                         automodel_args=kw or {})
     params = sum(p.numel() for p in m.model.parameters())
+    fq, fd = FORMATS.get(name, (lambda q: q, lambda d: d))
 
     def fn(q, docs):
-        scores = [float(s) for s in m.predict([(q, d) for d in docs], batch_size=32,
+        scores = [float(s) for s in m.predict([(fq(q), fd(d)) for d in docs],
+                                               batch_size=64 if device == "cuda" else 32,
                                                show_progress_bar=False)]
         if any(math.isnan(x) or math.isinf(x) for x in scores):
             raise RuntimeError(f"{name} returned NaN/inf scores on {device}: refusing to score")
         return scores
-    return fn, {"params": params, "device": str(m.model.device)}
+    return fn, {"params": params, "device": str(m.model.device),
+                "dtype": "float16" if half else "float32"}
 
 
 def main() -> None:
@@ -98,7 +121,15 @@ def main() -> None:
         tasks = tasks[: a.limit]
     fn, info = load_model(a.model, a.max_length)
     t0 = time.time()
-    per_query = score_tasks(tasks, fn)
+    try:
+        per_query = score_tasks(tasks, fn)
+    except RuntimeError as e:
+        if info.get("dtype") != "float16":
+            raise
+        print(f"fp16 failed ({e}); rescoring in float32")
+        fn, info = load_model(a.model, a.max_length, fp16=False)
+        t0 = time.time()
+        per_query = score_tasks(tasks, fn)
     secs = time.time() - t0
     pairs = sum(len(t["cands"]) for t in tasks)
     result = {"model": a.model, **info, "max_length": a.max_length, "suite": a.suite,

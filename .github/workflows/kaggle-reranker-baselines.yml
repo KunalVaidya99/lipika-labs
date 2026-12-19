@@ -1,0 +1,66 @@
+# [P] protected. Scores reranker baselines on Kaggle's free GPU (decision D1) and commits the table.
+# Kaggle secrets are used only to push and read the private kernel; nothing else gets them.
+name: kaggle-reranker-baselines
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = push and wait; collect = only fetch results of the last run"
+        default: "run"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-reranker-baselines
+  cancel-in-progress: false
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      SLUG: lipika-reranker-baselines
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install kaggle
+      - name: Bundle and push
+        if: inputs.mode == 'run'
+        run: |
+          files="eval/reranker/suite.py eval/scorers/reranker.py eval/kaggle/reranker_baselines.py"
+          [ -f eval/manifests/reranker_dev.json ] && files="$files eval/manifests/reranker_dev.json"
+          python ci/kaggle.py bundle --slug "$SLUG" --files $files \
+            --entry "python eval/kaggle/reranker_baselines.py" --out build/kernel
+          python ci/kaggle.py push --dir build/kernel
+          sleep 60
+      - name: Wait for the kernel
+        run: python ci/kaggle.py wait --slug "$SLUG" --minutes 330
+      - name: Fetch results
+        if: always()
+        run: python ci/kaggle.py fetch --slug "$SLUG" --out kaggle_out
+      - name: Report and commit
+        if: always()
+        run: |
+          pip install pyyaml
+          ls -R kaggle_out | head -50
+          res=$(dirname "$(find kaggle_out -name run_info.json | head -1)")
+          [ -n "$res" ] || { echo "no results"; exit 1; }
+          day=$(date -u +%F)
+          dir=runs/baselines/reranker/$day
+          mkdir -p "$dir" eval/manifests
+          python eval/reranker/report.py --results "$res" --manifest "$res/suite_manifest.json" --out "$dir"
+          cp "$res/run_info.json" "$dir/run_info.json"
+          cp "$res/suite_manifest.json" eval/manifests/reranker_dev.json
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$dir" eval/manifests/reranker_dev.json
+          git commit -m "CI: reranker baselines on Kaggle GPU ($day)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

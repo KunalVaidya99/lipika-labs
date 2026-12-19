@@ -67,7 +67,7 @@ jobs:
             pip install torch --index-url https://download.pytorch.org/whl/cpu
             pip install transformers safetensors
             extra=$(python eval/scorers/pii.py --print-pip "$MODEL")
-            if [ -n "$extra" ]; then pip install $extra; fi
+            if [ -n "$extra" ]; then pip install $extra --extra-index-url https://download.pytorch.org/whl/cpu; fi
           fi
       - uses: actions/download-artifact@v4
         with: {name: pii-dev-suite, path: data/eval/pii_dev}

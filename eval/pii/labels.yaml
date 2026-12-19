@@ -326,7 +326,7 @@ models:
 
   urchade/gliner_multi_pii-v1:
     adapter: gliner
-    pip: ["gliner"]
+    pip: ["gliner", "torch==2.9.1"]   # gliner calls torch.jit.script, gone from the newest CPU torch
     threshold: 0.5
 
   ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii:

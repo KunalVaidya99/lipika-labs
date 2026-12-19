@@ -24,6 +24,8 @@ def merge(files: list[Path], expected_sets: set[str]) -> dict:
                                                     "pairs": 0, "params": None})
     for f in files:
         r = json.loads(f.read_text())
+        if "model" not in r or "per_query" not in r:  # run_info.json, manifests
+            continue
         m = by_model[r["model"]]
         m["per_query"] += r["per_query"]
         m["shards"] |= set(r["sets"].split(",")) if r["sets"] != "all" else set(expected_sets)
