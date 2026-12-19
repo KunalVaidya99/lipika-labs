@@ -56,7 +56,8 @@ def bundle(slug: str, files: list[str], entry: str, out: Path, title: str | None
 def _kaggle(*args: str) -> str:
     r = subprocess.run(["kaggle", *args], capture_output=True, text=True)
     if r.returncode != 0:
-        sys.exit(f"kaggle {args[0]} {args[1]} failed: {r.stderr.strip()[-500:]}")
+        msg = (r.stdout.strip() + "\n" + r.stderr.strip()).strip()[-800:]
+        sys.exit(f"kaggle {args[0]} {args[1]} failed (rc={r.returncode}): {msg}")
     return r.stdout
 
 
