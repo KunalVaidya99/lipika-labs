@@ -1,0 +1,207 @@
+{
+ "suite_sha256": "f9c7d581ae3d225fb602459844b8d2a5ff42c68447858f4771aba6adf5dfb28f",
+ "suite_version": 1,
+ "metric": "nDCG@10, linear gain, macro over (set, lang, slice) groups",
+ "models": {
+  "Alibaba-NLP/gte-multilingual-reranker-base": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 305959681,
+   "pairs": 2797,
+   "pairs_per_second": 4.9,
+   "ndcg10_macro": 0.7672,
+   "ndcg10_native_macro": 0.7077,
+   "ndcg10_romanised_macro": 0.8864,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.8864,
+    "indicqa/as/native": 0.7459,
+    "miracl/hi/native": 0.6694
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "BAAI/bge-reranker-v2-m3": {
+   "complete": false,
+   "missing_sets": [
+    "miracl"
+   ],
+   "params": 567755777,
+   "pairs": 797,
+   "pairs_per_second": 0.8,
+   "ndcg10_macro": 0.7586,
+   "ndcg10_native_macro": 0.782,
+   "ndcg10_romanised_macro": 0.7351,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.7351,
+    "indicqa/as/native": 0.782
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20
+   }
+  },
+  "Horizon-Labs/multilingual-reranker-base": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 307531009,
+   "pairs": 2797,
+   "pairs_per_second": 2.8,
+   "ndcg10_macro": 0.7577,
+   "ndcg10_native_macro": 0.6952,
+   "ndcg10_romanised_macro": 0.8826,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.8826,
+    "indicqa/as/native": 0.7079,
+    "miracl/hi/native": 0.6825
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "Horizon-Labs/multilingual-reranker-small": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 140641921,
+   "pairs": 2797,
+   "pairs_per_second": 4.3,
+   "ndcg10_macro": 0.7224,
+   "ndcg10_native_macro": 0.6602,
+   "ndcg10_romanised_macro": 0.8468,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.8468,
+    "indicqa/as/native": 0.6855,
+    "miracl/hi/native": 0.6349
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "altslate/indic-rerank-small": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 140641921,
+   "pairs": 2797,
+   "pairs_per_second": 5.4,
+   "ndcg10_macro": 0.7329,
+   "ndcg10_native_macro": 0.6833,
+   "ndcg10_romanised_macro": 0.8319,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.8319,
+    "indicqa/as/native": 0.7685,
+    "miracl/hi/native": 0.5982
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 117641089,
+   "pairs": 2797,
+   "pairs_per_second": 9.4,
+   "ndcg10_macro": 0.7686,
+   "ndcg10_native_macro": 0.728,
+   "ndcg10_romanised_macro": 0.8497,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.8497,
+    "indicqa/as/native": 0.7531,
+    "miracl/hi/native": 0.7029
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "cross-encoder/ms-marco-MiniLM-L6-v2": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 22713601,
+   "pairs": 2797,
+   "pairs_per_second": 22.9,
+   "ndcg10_macro": 0.3075,
+   "ndcg10_native_macro": 0.1966,
+   "ndcg10_romanised_macro": 0.5294,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.5294,
+    "indicqa/as/native": 0.2883,
+    "miracl/hi/native": 0.1048
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "first-stage": {
+   "complete": true,
+   "missing_sets": [],
+   "params": null,
+   "pairs": 2797,
+   "pairs_per_second": null,
+   "ndcg10_macro": 0.5571,
+   "ndcg10_native_macro": 0.5952,
+   "ndcg10_romanised_macro": 0.4809,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.4809,
+    "indicqa/as/native": 0.696,
+    "miracl/hi/native": 0.4945
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "quanfire-ai/rerank-gov-indic": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 117654145,
+   "pairs": 2797,
+   "pairs_per_second": 15.2,
+   "ndcg10_macro": 0.6269,
+   "ndcg10_native_macro": 0.5627,
+   "ndcg10_romanised_macro": 0.7551,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.7551,
+    "indicqa/as/native": 0.7105,
+    "miracl/hi/native": 0.415
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20,
+    "miracl/hi/native": 20
+   }
+  },
+  "tomaarsen/Qwen3-Reranker-0.6B-seq-cls": {
+   "complete": false,
+   "missing_sets": [
+    "miracl"
+   ],
+   "params": 595777536,
+   "pairs": 797,
+   "pairs_per_second": 0.5,
+   "ndcg10_macro": 0.3158,
+   "ndcg10_native_macro": 0.191,
+   "ndcg10_romanised_macro": 0.4407,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.4407,
+    "indicqa/as/native": 0.191
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 20,
+    "indicqa/as/native": 20
+   }
+  }
+ }
+}

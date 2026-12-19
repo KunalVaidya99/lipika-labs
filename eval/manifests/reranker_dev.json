@@ -1,0 +1,144 @@
+{
+ "suite": "reranker_dev",
+ "version": 1,
+ "seed": 20261219,
+ "cap_per_group": 300,
+ "topk": 20,
+ "sha256": "f9c7d581ae3d225fb602459844b8d2a5ff42c68447858f4771aba6adf5dfb28f",
+ "tasks": 5283,
+ "pairs": 158123,
+ "groups": [
+  {
+   "set": "hinglish",
+   "lang": "hi",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5997
+  },
+  {
+   "set": "hinglish",
+   "lang": "hi-Latn",
+   "slice": "romanised",
+   "queries": 300,
+   "pairs": 5980
+  },
+  {
+   "set": "indicqa",
+   "lang": "as",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5893
+  },
+  {
+   "set": "indicqa",
+   "lang": "bn",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5987
+  },
+  {
+   "set": "indicqa",
+   "lang": "gu",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5958
+  },
+  {
+   "set": "indicqa",
+   "lang": "hi",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 6000
+  },
+  {
+   "set": "indicqa",
+   "lang": "kn",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 4341
+  },
+  {
+   "set": "indicqa",
+   "lang": "ml",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5365
+  },
+  {
+   "set": "indicqa",
+   "lang": "mr",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5907
+  },
+  {
+   "set": "indicqa",
+   "lang": "or",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5753
+  },
+  {
+   "set": "indicqa",
+   "lang": "pa",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5993
+  },
+  {
+   "set": "indicqa",
+   "lang": "ta",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5354
+  },
+  {
+   "set": "indicqa",
+   "lang": "te",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 5940
+  },
+  {
+   "set": "miracl",
+   "lang": "bn",
+   "slice": "native",
+   "queries": 390,
+   "pairs": 38955
+  },
+  {
+   "set": "miracl",
+   "lang": "hi",
+   "slice": "native",
+   "queries": 319,
+   "pairs": 31900
+  },
+  {
+   "set": "miracl",
+   "lang": "te",
+   "slice": "native",
+   "queries": 74,
+   "pairs": 7400
+  },
+  {
+   "set": "wikirerank",
+   "lang": "bn",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 2700
+  },
+  {
+   "set": "wikirerank",
+   "lang": "hi",
+   "slice": "native",
+   "queries": 300,
+   "pairs": 2700
+  }
+ ],
+ "sources": {
+  "miracl": "mteb/MIRACLReranking (CC BY-SA 4.0), dev",
+  "indicqa": "mteb/IndicQARetrieval (source ai4bharat/IndicQA, CC BY 4.0), test",
+  "hinglish": "rahul27474/hinglish-retrieval-bench (Apache-2.0, synthetic), test",
+  "wikirerank": "mteb/WikipediaRerankingMultilingual (CC BY-SA 3.0), test"
+ }
+}
