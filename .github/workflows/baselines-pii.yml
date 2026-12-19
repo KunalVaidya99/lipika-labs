@@ -8,6 +8,12 @@ on:
       limit:
         description: "Score only the first N documents per shard (0 = all). Use 50 for a dry run."
         default: "0"
+      only:
+        description: "Comma-separated models to score (empty = all)"
+        default: ""
+      from_run:
+        description: "Run id whose score artifacts fill in the models not scored now (with only)"
+        default: ""
 
 permissions:
   contents: read
@@ -52,10 +58,19 @@ jobs:
           - ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii
         shard: [indicpiidetx, indiapii, ylemis]
     steps:
+      - name: Skip models not asked for
+        env:
+          ONLY: ${{ inputs.only }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          if [ -n "$ONLY" ] && ! echo ",$ONLY," | grep -qF ",$MODEL,"; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
       - uses: actions/checkout@v4
+        if: env.SKIP != '1'
       - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
         with: {python-version: "3.12"}
       - name: Install
+        if: env.SKIP != '1'
         env:
           MODEL: ${{ matrix.model }}
         run: |
@@ -70,8 +85,10 @@ jobs:
             if [ -n "$extra" ]; then pip install $extra --extra-index-url https://download.pytorch.org/whl/cpu; fi
           fi
       - uses: actions/download-artifact@v4
+        if: env.SKIP != '1'
         with: {name: pii-dev-suite, path: data/eval/pii_dev}
       - name: Score
+        if: env.SKIP != '1'
         env:
           MODEL: ${{ matrix.model }}
           SHARD: ${{ matrix.shard }}
@@ -83,6 +100,7 @@ jobs:
           python eval/scorers/pii.py --suite data/eval/pii_dev/suite.jsonl \
             --model "$MODEL" --sets "$SHARD" --limit "$LIMIT" --out "out/$safe.json"
       - uses: actions/upload-artifact@v4
+        if: env.SKIP != '1'
         with: {name: "score-${{ env.SAFE }}", path: out, retention-days: 30}
 
   collect:
@@ -91,6 +109,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -98,6 +117,19 @@ jobs:
       - run: pip install pyyaml numpy
       - uses: actions/download-artifact@v4
         with: {pattern: "score-*", path: scores}
+      - uses: actions/download-artifact@v4
+        if: inputs.from_run != ''
+        with:
+          pattern: "score-*"
+          path: scores_prev
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Fill in earlier scores (scores from this run win)
+        if: inputs.from_run != ''
+        run: |
+          mkdir -p scores
+          for d in scores_prev/*; do [ -e "scores/$(basename "$d")" ] || cp -r "$d" scores/; done
+          ls scores | wc -l
       - uses: actions/download-artifact@v4
         with: {name: pii-dev-suite, path: data/eval/pii_dev}
       - name: Report
