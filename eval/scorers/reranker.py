@@ -1,0 +1,116 @@
+"""Reranker scorer (brief 6.7).  [P] protected: fixed code, run by CI.
+
+Scores one model on a suite file from eval/reranker/suite.py and writes metrics JSON.
+The model is loaded with sentence-transformers CrossEncoder (plain transformers underneath);
+never with Lipika training code. Special model names:
+  first-stage   keep the suite's candidate order (BM25 or the set's published retriever)
+
+Metric: nDCG@10 with linear gain (trec_eval convention), per query, averaged per group
+(set, lang, slice). Headlines: macro average over groups; plus native vs romanised.
+
+Usage: python eval/scorers/reranker.py --suite data/eval/reranker_dev/suite.jsonl \
+           --model BAAI/bge-reranker-v2-m3 --out results.json [--max-length 512] [--limit N]
+           [--sets miracl,indicqa]   (shard; eval/reranker/report.py merges shards)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import platform
+import time
+from collections import defaultdict
+from statistics import mean
+
+
+def ndcg_at_k(labels_in_ranked_order: list[int], all_labels: list[int], k: int = 10) -> float:
+    def dcg(ls):
+        return sum(g / math.log2(i + 2) for i, g in enumerate(ls[:k]))
+    ideal = dcg(sorted(all_labels, reverse=True))
+    return dcg(labels_in_ranked_order) / ideal if ideal > 0 else 0.0
+
+
+def rank(scores: list[float]) -> list[int]:
+    """Indices by descending score; ties keep the first-stage order."""
+    return sorted(range(len(scores)), key=lambda i: (-scores[i], i))
+
+
+def summarise(per_query: list[dict]) -> dict:
+    groups: dict[str, list[float]] = defaultdict(list)
+    for r in per_query:
+        groups[f"{r['set']}/{r['lang']}/{r['slice']}"].append(r["ndcg10"])
+    by_group = {g: round(mean(v), 4) for g, v in sorted(groups.items())}
+    native = [v for g, v in by_group.items() if g.endswith("/native")]
+    roman = [v for g, v in by_group.items() if g.endswith("/romanised")]
+    return {
+        "ndcg10_macro": round(mean(by_group.values()), 4),
+        "ndcg10_native_macro": round(mean(native), 4) if native else None,
+        "ndcg10_romanised_macro": round(mean(roman), 4) if roman else None,
+        "by_group": by_group,
+        "queries": {g: len(v) for g, v in sorted(groups.items())},
+    }
+
+
+def score_tasks(tasks: list[dict], score_fn) -> list[dict]:
+    out = []
+    for t in tasks:
+        labels = [c[2] for c in t["cands"]]
+        scores = score_fn(t["query"], [c[1] for c in t["cands"]])
+        order = rank(scores)
+        out.append({"set": t["set"], "lang": t["lang"], "slice": t["slice"], "qid": t["qid"],
+                    "ndcg10": ndcg_at_k([labels[i] for i in order], labels)})
+    return out
+
+
+def load_model(name: str, max_length: int):
+    if name == "first-stage":
+        return lambda q, docs: [-i for i in range(len(docs))], {}
+    import torch
+    from sentence_transformers import CrossEncoder
+    device = ("cuda" if torch.cuda.is_available()
+              else "mps" if torch.backends.mps.is_available() else "cpu")
+    m = CrossEncoder(name, max_length=max_length, trust_remote_code=True, device=device)
+    params = sum(p.numel() for p in m.model.parameters())
+
+    def fn(q, docs):
+        scores = [float(s) for s in m.predict([(q, d) for d in docs], batch_size=32,
+                                               show_progress_bar=False)]
+        if any(math.isnan(x) or math.isinf(x) for x in scores):
+            raise RuntimeError(f"{name} returned NaN/inf scores on {device}: refusing to score")
+        return scores
+    return fn, {"params": params, "device": str(m.model.device)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suite", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--max-length", type=int, default=512)
+    ap.add_argument("--limit", type=int, default=0, help="first N tasks only (smoke tests)")
+    ap.add_argument("--sets", default="", help="comma-separated set names (shards); default all")
+    a = ap.parse_args()
+    tasks = [json.loads(line) for line in open(a.suite, encoding="utf-8")]
+    if a.sets:
+        keep = set(a.sets.split(","))
+        tasks = [t for t in tasks if t["set"] in keep]
+    if a.limit:
+        tasks = tasks[: a.limit]
+    fn, info = load_model(a.model, a.max_length)
+    t0 = time.time()
+    per_query = score_tasks(tasks, fn)
+    secs = time.time() - t0
+    pairs = sum(len(t["cands"]) for t in tasks)
+    result = {"model": a.model, **info, "max_length": a.max_length, "suite": a.suite,
+              "pairs": pairs, "seconds": round(secs, 1),
+              "pairs_per_second": round(pairs / secs, 1) if secs else None,
+              "sets": a.sets or "all", "machine": platform.platform(),
+              **summarise(per_query), "per_query": per_query}
+    with open(a.out, "w") as f:
+        json.dump(result, f, indent=1)
+    print(json.dumps({k: result[k] for k in ("model", "ndcg10_macro", "ndcg10_native_macro",
+                                             "ndcg10_romanised_macro", "pairs_per_second")}))
+
+
+if __name__ == "__main__":
+    main()

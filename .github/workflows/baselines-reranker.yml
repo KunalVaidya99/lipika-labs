@@ -1,0 +1,108 @@
+# [P] protected. Builds the public reranker dev suite and scores open alternatives on it.
+# Uses no secrets. Results are committed to runs/baselines/reranker/<date>/ by the last job.
+name: baselines-reranker
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Score only the first N tasks per shard (0 = all). Use 50 for a dry run."
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: baselines-reranker
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "datasets>=4" huggingface_hub
+      - run: python eval/reranker/suite.py --out data/eval/reranker_dev
+      - uses: actions/upload-artifact@v4
+        with: {name: reranker-dev-suite, path: data/eval/reranker_dev, retention-days: 30}
+
+  score:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        model:
+          - first-stage
+          - cross-encoder/ms-marco-MiniLM-L6-v2
+          - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+          - Horizon-Labs/multilingual-reranker-small
+          - Horizon-Labs/multilingual-reranker-base
+          - altslate/indic-rerank-small
+          - quanfire-ai/rerank-gov-indic
+          - Alibaba-NLP/gte-multilingual-reranker-base
+          - jinaai/jina-reranker-v2-base-multilingual
+          - BAAI/bge-reranker-v2-m3
+          - tomaarsen/Qwen3-Reranker-0.6B-seq-cls
+        shard: [miracl, indicqa, "hinglish,wikirerank"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers sentence-transformers einops
+      - uses: actions/download-artifact@v4
+        with: {name: reranker-dev-suite, path: data/eval/reranker_dev}
+      - name: Score
+        env:
+          MODEL: ${{ matrix.model }}
+          SHARD: ${{ matrix.shard }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          mkdir -p out
+          safe=$(echo "$MODEL-$SHARD" | tr '/,' '__')
+          echo "SAFE=$safe" >> "$GITHUB_ENV"
+          python eval/scorers/reranker.py --suite data/eval/reranker_dev/suite.jsonl \
+            --model "$MODEL" --sets "$SHARD" --limit "$LIMIT" --out "out/$safe.json"
+      - uses: actions/upload-artifact@v4
+        with: {name: "score-${{ env.SAFE }}", path: out, retention-days: 30}
+
+  collect:
+    needs: score
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "score-*", path: scores}
+      - uses: actions/download-artifact@v4
+        with: {name: reranker-dev-suite, path: data/eval/reranker_dev}
+      - name: Report
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          day=$(date -u +%F)
+          dir=runs/baselines/reranker/$day
+          [ "$LIMIT" != "0" ] && dir=$dir-dryrun
+          python eval/reranker/report.py --results scores \
+            --manifest data/eval/reranker_dev/manifest.json --out "$dir"
+          mkdir -p eval/manifests
+          cp data/eval/reranker_dev/manifest.json eval/manifests/reranker_dev.json
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$DIR" eval/manifests/reranker_dev.json
+          git commit -m "CI: reranker baselines ($DIR)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
