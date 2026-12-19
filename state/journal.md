@@ -12,3 +12,7 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: Kunal asked to build on his own account, not the work one.
 - Did: created private repo KunalVaidya99/lipika-labs and pushed; pinned this repo's pushes to the personal account; CLI default left on the work account.
 - Next: Kunal decides public vs paid private (branch protection), then the rest of Phase 0.
+
+## 2026-12-19 — build session (public)
+- Did: rewrote the 3 commits to the GitHub no-reply email, made the repo public, blocked force pushes and deletion on main.
+- Next: rest of Phase 0 (HF org and token, Kaggle, Modal, API key, scheduled-task environment), then Gate 0.

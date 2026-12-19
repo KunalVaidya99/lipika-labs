@@ -12,7 +12,7 @@ environment.
 | GitHub org `lipikalabs` | **Exists**: display name "Lipika Labs", created 2025-11-29, 0 public repos. Neither your personal nor your work account is a member, so treat the name as taken. |
 | Hugging Face org `lipika-labs` / `lipikalabs` | Both free. Claim one soon. |
 | Local repo | `~/Downloads/lipika-labs`, branch `main` |
-| GitHub repo | **`KunalVaidya99/lipika-labs`**, private, under your personal account (created 2026-12-19). Not in an org yet. |
+| GitHub repo | **`KunalVaidya99/lipika-labs`**, **public** since 2026-12-19, under your personal account. Not in an org yet. `main` blocks force pushes and deletion. Commits use the GitHub no-reply email. |
 | Git identity and pushes | Commits as `KunalVaidya99`. This repo's git config fetches the `KunalVaidya99` token from the `gh` CLI at push time, so pushes use the personal account even while the CLI's active account is the work one. |
 
 **Identity rule.** The `gh` CLI on this laptop defaults to your work account. For any `gh`
@@ -25,15 +25,13 @@ command on Lipika Labs, pass `GH_TOKEN="$(gh auth token -u KunalVaidya99)"` or r
 1. ~~Create the repo and push~~ done: `KunalVaidya99/lipika-labs` (private).
 2. Optional later: create the org `lipika-labs` (`lipikalabs` is taken by someone else's or an
    old account) and transfer the repo into it. A personal-account repo works for now.
-3. **Decide public vs private** (see "Blocker" below). The same limit applies to a personal
-   account on GitHub Free: no branch protection on private repos (GitHub Pro, about
-   USD 4/month, adds it).
-4. Protect `main`: require the `gatekeeper` status check; block force pushes and deletion;
-   only the gatekeeper's merge path may write to `main`.
+3. ~~Decide public vs private~~ done: public (option A below), 2026-12-19.
+4. Protect `main`: force pushes and deletion are already blocked. Phase 2 adds the required
+   `gatekeeper` status check and limits who can write to `main`.
 5. CODEOWNERS for every `[P]` path, owner = you. (File itself is written in Phase 2.)
 6. Install the Claude GitHub App on your personal account, limited to this one repo (needed by scheduled tasks).
 
-**Blocker: branch protection on a private repo.** GitHub only offers branch protection,
+**Resolved (public chosen): branch protection on a private repo.** GitHub only offers branch protection,
 rulesets and enforced CODEOWNERS on *private* repos with a paid plan (Team, about USD 4 per
 user per month). On a free org they work on *public* repos only. The whole trust model
 (section 4) depends on the agent being unable to change protected paths, so one of these is
