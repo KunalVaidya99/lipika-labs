@@ -31,28 +31,28 @@
   "id": "P1-05",
   "title": "Decide hidden split method for both areas",
   "area": "all",
-  "status": "todo",
-  "notes": "docs/gate1_decisions.md"
+  "status": "done",
+  "notes": "Decided 2026-12-19, all as recommended (docs/gate1_decisions.md)."
  },
  {
   "id": "P1-06",
   "title": "Build reranker dev split and hidden split",
   "area": "reranker",
-  "status": "todo",
-  "notes": "hidden split never in repo; private HF dataset written by CI"
+  "status": "doing",
+  "notes": "Dev suite built in CI (5,283 tasks). Hidden option A built: private lipika-labs/reranker-hidden, 962 queries (eval/manifests/reranker_hidden.json). Option C: 120-row sheet in the private dataset waits for Kunal; then run hidden-hinglish with step=merge."
  },
  {
   "id": "P1-07",
   "title": "Build PII dev split and hidden split",
   "area": "pii",
-  "status": "todo",
-  "notes": "Kunal hand-checks about 300 hidden examples"
+  "status": "doing",
+  "notes": "Dev suite built (4,500 docs). Hidden Part A waits for Kunal's ~50 contexts; Part B generators in synth/india_ids.py, builder still to write."
  },
  {
   "id": "P1-08",
   "title": "Score open alternatives on both dev splits",
   "area": "all",
-  "status": "todo",
-  "notes": "baseline table for Gate 1"
+  "status": "doing",
+  "notes": "PII full run on GitHub CPU; reranker full run on Kaggle GPU (ci/kaggle.py)."
  }
 ]

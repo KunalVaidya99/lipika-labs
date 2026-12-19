@@ -31,3 +31,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Think: reranker's edge is romanised/Hinglish queries and more languages (bge drops 0.857 → 0.560 on romanised MIRACL); PII's edge is an independent hidden test, Devanagari and Presidio packaging.
 - Did: ci/market_scan.py + metrics; portfolio (reranker 21, PII 18, Hinglish 16, LID 15); discovery cards drafted; docs/gate1_decisions.md.
 - Next: Kunal answers G1, R1–R4, P1–P6; then dev suites, hidden-split builders, baseline scoring.
+
+## 2026-12-19 — build session (Phase 1 baselines)
+- Saw: CPU runners too slow for the big rerankers (bge-m3 and Qwen3 at 0.5 pairs/s did not finish MIRACL); jina v2 remote code breaks on transformers 5; gliner breaks on newest torch; Qwen3 seq-cls needs its card's prompt template.
+- Did: Kaggle GPU runner (ci/kaggle.py + kaggle-reranker-baselines workflow; kaggle CLI needed `six`); Qwen template from its card; side install of old transformers for jina; torch pin for gliner. Full PII run started on GitHub. Hidden reranker split A built: 962 held-out MIRACL train queries in the private dataset (anonymous access: 401). Hinglish sheet (120 rows) made in the private dataset for Kunal. synth/india_ids.py (invented IDs, valid checksums, near misses).
+- Next: baseline tables into both cards; Kunal fills the Hinglish sheet and writes ~50 PII contexts; PII hidden builder; Gate 1.
