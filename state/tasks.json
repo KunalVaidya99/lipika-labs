@@ -1,0 +1,10 @@
+[
+  {"id": "P1-01", "title": "Market scan for the four lane areas", "area": "all", "status": "done", "notes": "ci/market_scan.py; metrics/market_scan.json 2026-12-19"},
+  {"id": "P1-02", "title": "Portfolio rubric scores", "area": "all", "status": "done", "notes": "reranker 21, pii 19, hinglish 16, lid 15; Kunal to approve at Gate 1"},
+  {"id": "P1-03", "title": "Discovery card: reranker", "area": "reranker", "status": "doing", "notes": "draft"},
+  {"id": "P1-04", "title": "Discovery card: PII", "area": "pii", "status": "doing", "notes": "draft"},
+  {"id": "P1-05", "title": "Decide hidden split method for both areas", "area": "all", "status": "todo", "notes": "Kunal's decision; options in the discovery cards"},
+  {"id": "P1-06", "title": "Build reranker dev split and hidden split", "area": "reranker", "status": "todo", "notes": "hidden split never in repo; private HF dataset written by CI"},
+  {"id": "P1-07", "title": "Build PII dev split and hidden split", "area": "pii", "status": "todo", "notes": "Kunal hand-checks about 300 hidden examples"},
+  {"id": "P1-08", "title": "Score open alternatives on both dev splits", "area": "all", "status": "todo", "notes": "baseline table for Gate 1"}
+]

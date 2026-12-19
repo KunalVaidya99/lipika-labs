@@ -1,0 +1,75 @@
+# Areas the weekly market scan (ci/market_scan.py) measures.  [P] protected.
+# global_leaders: the models the brief cites as proof of demand (any language).
+# indic_queries:  Hugging Face API queries that find Indian-language competitors.
+#                 Each is a dict of API parameters (search, pipeline_tag, language, filter).
+# tasks:          pipeline tags that count as the same task; other hits are kept but not
+#                 counted as competitors.
+# Downloads come from the HF API `downloads` field (last 30 days).
+
+areas:
+  reranker:
+    title: Small reranker for Hindi / Indic / Hinglish search
+    tasks: [text-ranking, text-classification]
+    global_leaders:
+      - BAAI/bge-reranker-v2-m3
+      - BAAI/bge-reranker-base
+      - cross-encoder/ms-marco-MiniLM-L6-v2
+      - cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+      - jinaai/jina-reranker-v2-base-multilingual
+      - Alibaba-NLP/gte-multilingual-reranker-base
+      - Qwen/Qwen3-Reranker-0.6B
+    indic_queries:
+      - {search: rerank, language: hi}
+      - {search: indic-rerank}
+      - {search: rerank-indic}
+      - {search: hindi-rerank}
+      - {search: hindi-cross}
+      - {search: crossencoder, language: hi}
+      - {pipeline_tag: text-ranking, language: bn}
+      - {pipeline_tag: text-ranking, language: te}
+
+  pii:
+    title: Personal-data (PII) detection for Indian text
+    tasks: [token-classification]
+    global_leaders:
+      - fastino/gliner2-privacy-filter-PII-multi
+      - iiiorg/piiranha-v1-detect-personal-information
+      - urchade/gliner_multi_pii-v1
+      - knowledgator/gliner-pii-edge-v1.0
+      - bardsai/eu-pii-anonimization-multilang
+    indic_queries:
+      - {search: pii, language: hi}
+      - {search: indic-pii}
+      - {search: pii-indic}
+      - {search: pii-hindi}
+      - {search: hindi-pii}
+      - {search: aadhaar}
+      - {search: pii-in}
+
+  hinglish_classifiers:
+    title: Small Hinglish / code-mixed classifiers (intent, safety, sentiment)
+    tasks: [text-classification]
+    global_leaders:
+      - cardiffnlp/twitter-xlm-roberta-base-sentiment
+      - cardiffnlp/twitter-roberta-base-sentiment-latest
+      - meta-llama/Llama-Prompt-Guard-2-86M
+      - protectai/deberta-v3-base-prompt-injection-v2
+      - unitary/toxic-bert
+    indic_queries:
+      - {search: hinglish}
+      - {search: code-mixed}
+      - {search: codemixed}
+      - {search: hinglish, pipeline_tag: text-classification}
+
+  romanised_lid:
+    title: Language ID for romanised Indian text
+    tasks: [text-classification, token-classification]
+    global_leaders:
+      - facebook/fasttext-language-identification
+      - papluca/xlm-roberta-base-language-detection
+      - cis-lmu/glotlid
+    indic_queries:
+      - {search: indiclid}
+      - {search: indic-lid}
+      - {search: romanized, pipeline_tag: text-classification}
+      - {search: language-identification, language: hi}
