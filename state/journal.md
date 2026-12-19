@@ -20,3 +20,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 ## 2026-12-19 — build session (compute)
 - Did: recorded D1 (Kaggle only, no card anywhere) in docs/decisions.md; Phase 0 steps updated.
 - Next: Kunal checks whether the Anthropic API key is possible without a card.
+
+## 2026-12-19 — build session (Gate 0)
+- Saw: 4 secrets in GitHub Actions; HF org lipika-labs exists; main protected; repo public.
+- Did: Gate 0 passed. Scheduled-task environment moved to Phase 4 (nothing runs in it before then).
+- Next: Phase 1 discovery (market scan, discovery cards for reranker and PII, dev/hidden split plans).

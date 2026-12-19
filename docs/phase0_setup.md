@@ -67,7 +67,8 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 3. Create a key inside that workspace, named `lipika-ci`. Store only as secret
    `ANTHROPIC_API_KEY`.
 
-### 5. Scheduled task environment
+### 5. Scheduled task environment — moved to Phase 4 (2026-12-19)
+Not needed until the daily agent is switched on. Set up then, with Claude Code's help.
 1. Confirm scheduled tasks (routines) are on your Max plan.
 2. Create a cloud environment for this repo with **no** environment variables or secrets.
 3. Allow the domains `huggingface.co`, `arxiv.org`, `github.com`, `kaggle.com`.
@@ -84,3 +85,13 @@ When the steps are done, tell Claude Code. It will check, without reading any se
 ## Day-one questions (brief section 14)
 
 See `docs/day_one_checks.md`.
+
+## Gate 0 result — 2026-12-19: PASSED
+
+| Check | Result |
+| --- | --- |
+| GitHub secrets | `ANTHROPIC_API_KEY`, `HF_TOKEN`, `KAGGLE_KEY`, `KAGGLE_USERNAME` present (names only checked) |
+| Repo | `KunalVaidya99/lipika-labs`, public; `main` blocks force pushes and deletion |
+| Hugging Face org | `lipika-labs` exists |
+| Agent environment | Not created yet (Phase 4), so it holds no secrets |
+| Not verifiable by the agent | HF token is fine-grained to the org; Anthropic key is a Console API key (`sk-ant-api…`). Both are tested by the first CI job in Phase 2. |
