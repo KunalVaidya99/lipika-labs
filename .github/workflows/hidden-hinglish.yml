@@ -1,0 +1,75 @@
+# [P] protected. Kunal's romanised Hinglish hidden queries (gate-1 decision R1, option C).
+# make:  writes hinglish_sheet.csv into the private dataset for Kunal to fill on huggingface.co.
+# merge: reads his filled sheet (hinglish_sheet_filled.csv) and adds hinglish_suite.jsonl.
+# Never prints query or passage text; only counts reach the repo.
+name: hidden-hinglish
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "make or merge"
+        default: "make"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HIDDEN_REPO: lipika-labs/reranker-hidden
+      STEP: ${{ inputs.step }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install huggingface_hub
+      - name: Make or merge (files stay in the runner's temp folder)
+        run: |
+          python - <<'EOF'
+          import json, os, subprocess, sys
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo, tmp, step = os.environ["HIDDEN_REPO"], os.environ["RUNNER_TEMP"], os.environ["STEP"]
+          assert api.repo_info(repo, repo_type="dataset").private, "hidden repo must be private"
+          files = api.list_repo_files(repo, repo_type="dataset")
+          suite = hf_hub_download(repo, "suite.jsonl", repo_type="dataset", local_dir=tmp)
+          if step == "make":
+              if "hinglish_sheet.csv" in files:
+                  sys.exit("Sheet already exists; delete it on huggingface.co first if you want a new one.")
+              sheet = os.path.join(tmp, "hinglish_sheet.csv")
+              subprocess.run([sys.executable, "eval/reranker/hinglish_sheet.py", "make",
+                              "--hidden-suite", suite, "--sheet", sheet], check=True)
+              api.upload_file(path_or_fileobj=sheet, path_in_repo="hinglish_sheet.csv",
+                              repo_id=repo, repo_type="dataset", commit_message="Hinglish sheet to fill")
+          elif step == "merge":
+              if "hinglish_sheet_filled.csv" not in files:
+                  sys.exit("Upload hinglish_sheet_filled.csv to the private dataset first.")
+              filled = hf_hub_download(repo, "hinglish_sheet_filled.csv", repo_type="dataset", local_dir=tmp)
+              out = os.path.join(tmp, "hl")
+              subprocess.run([sys.executable, "eval/reranker/hinglish_sheet.py", "merge",
+                              "--hidden-suite", suite, "--sheet", filled, "--out", out], check=True)
+              api.upload_file(path_or_fileobj=os.path.join(out, "hinglish_suite.jsonl"),
+                              path_in_repo="hinglish_suite.jsonl", repo_id=repo, repo_type="dataset",
+                              commit_message="Hinglish hidden suite from Kunal's sheet")
+              os.makedirs("eval/manifests", exist_ok=True)
+              os.replace(os.path.join(out, "hinglish_manifest.json"),
+                         "eval/manifests/reranker_hinglish_hidden.json")
+          else:
+              sys.exit("step must be make or merge")
+          EOF
+          rm -rf "$RUNNER_TEMP"/*
+      - name: Commit the manifest (counts and hashes only)
+        if: inputs.step == 'merge'
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add eval/manifests/reranker_hinglish_hidden.json
+          git commit -m "CI: Hinglish hidden suite manifest" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
