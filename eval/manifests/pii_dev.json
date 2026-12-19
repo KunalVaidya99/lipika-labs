@@ -5,7 +5,7 @@
  "cap_per_set": 1500,
  "cap_note": "seeded sample per set so CPU scoring of a 560M model fits in about 2-3 h per set shard on a 4-vCPU GitHub runner; v1 script slices drawn first, 'other' fills the rest",
  "sha256": "453f9068ebea0a75f2ba0048244f61867757ede5e9f2b9b2fc6e520f139ee8ef",
- "labels_yaml_sha256": "dc6ecb7df1384c9ae937d5ba2d4a527866d0020d83b5a0a361e14893835c2205",
+ "labels_yaml_sha256": "05f9c380016204ee5e9d553d5113993d67a97fab958661c4a3547f4995a7eaf9",
  "docs": 4500,
  "spans": 16932,
  "by_script": {
