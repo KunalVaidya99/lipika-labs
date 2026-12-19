@@ -61,10 +61,11 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 3. ~~Modal~~ and ~~HF Jobs~~ dropped: both need a card.
 
 ### 4. Anthropic API
-1. Only if your personal Console organisation already has credits and does **not** ask for a
-   card: API key in a dedicated `lipika-labs` workspace with a monthly spend limit of
-   USD 60 (brief 12). Store only as secret `ANTHROPIC_API_KEY`.
-2. If it asks for a card: skip it. See open question in `docs/decisions.md` (D1).
+1. Uses the existing credits in your personal Console organisation (no card; confirmed
+   2026-12-19). Check the organisation at the top left is the personal one.
+2. Create a workspace `lipika-labs` and set its monthly spend limit to USD 60 (brief 12).
+3. Create a key inside that workspace, named `lipika-ci`. Store only as secret
+   `ANTHROPIC_API_KEY`.
 
 ### 5. Scheduled task environment
 1. Confirm scheduled tasks (routines) are on your Max plan.
@@ -76,7 +77,7 @@ only the Actions bot merge. Phase 2 will set this up; nothing needed from you no
 
 When the steps are done, tell Claude Code. It will check, without reading any secret value:
 - `gh secret list -R KunalVaidya99/lipika-labs` shows `HF_TOKEN`, `KAGGLE_USERNAME`,
-  `KAGGLE_KEY` (and `ANTHROPIC_API_KEY` if step 4 applied);
+  `KAGGLE_KEY`, `ANTHROPIC_API_KEY`;
 - branch protection or a ruleset is active on `main`;
 - you confirm the scheduled-task environment holds no variables.
 

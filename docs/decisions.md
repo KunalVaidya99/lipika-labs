@@ -26,7 +26,8 @@ service. (Modal offers about USD 1 of credit and requires a card.)
   party". Lipika Labs is unpaid and non-commercial; publishing open models is the ambiguous
   part. Kunal accepts this risk with D1 (see `day_one_checks.md` §2).
 
-**Open:** whether the Anthropic API key (synthetic data in CI, weekly auditor) is available
-without a card. If not, Phase 2 needs another design for both, e.g. synthetic data written by
-the agent as reviewed files, and the auditor run as a separate read-only scheduled task on
-the subscription. To decide with Kunal before Phase 2.
+**Resolved (2026-12-19):** Kunal's personal Anthropic Console already has API credits, so
+`ANTHROPIC_API_KEY` is created from them with no card. Synthetic data in CI and the weekly
+auditor stay as the brief designs them. With no card there is no auto-reload: when the
+credits run out, API calls fail. The budget guard treats that as a hard stop and opens a
+`needs-kunal` issue; the USD 60/month workspace limit still applies.
