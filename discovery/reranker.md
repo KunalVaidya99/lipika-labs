@@ -113,7 +113,7 @@ Download counts and dates fetched 2026-12-19 from the HF API.
 | `Alibaba-NLP/gte-multilingual-reranker-base` | 306M | apache-2.0 | 1,710,498 | 2026-11-21 | tag `hi`, 70+ languages | macro 0.833, native 0.831, romanised 0.862 (dev, 2026-12-20) |
 | `Qwen/Qwen3-Reranker-0.6B` | 596M | apache-2.0 | 1,058,723 | 2026-04-16 | 100+ languages (card) | macro 0.720, native 0.713, romanised 0.847 (dev, 2026-12-20); scored via its sequence-classification conversion `tomaarsen/Qwen3-Reranker-0.6B-seq-cls`, card's prompt |
 | `jinaai/jina-reranker-v3` | 597M | cc-by-nc-4.0 | 750,056 | 2026-08-10 | multilingual | not scored (non-commercial licence; v2 scored as the jina reference) |
-| `jinaai/jina-reranker-v2-base-multilingual` | 278M | cc-by-nc-4.0 | 725,981 | 2025-10-21 | multilingual, 1024 tokens | scoring (first two runs failed on library versions; jina-only rerun 2026-12-20) |
+| `jinaai/jina-reranker-v2-base-multilingual` | 278M | cc-by-nc-4.0 | 725,981 | 2025-10-21 | multilingual, 1024 tokens | macro 0.841, native 0.853, romanised 0.646 (dev, 2026-12-20, jina-only run `runs/baselines/reranker/2026-12-20-subset`, same suite) |
 | `Horizon-Labs/multilingual-reranker-small` | 141M | apache-2.0 | 167,324 | 2026-11-30 | hi, mr, bn, ta, te, ur (card tags) | macro 0.757, native 0.753, romanised 0.831 (dev, 2026-12-20) |
 | `jinaai/jina-reranker-v3.5` | 597M | cc-by-nc-4.0 | 21,184 | 2026-07-30 | multilingual | not scored (non-commercial licence) |
 | `Horizon-Labs/multilingual-reranker-base` | 308M | apache-2.0 | 1,314 | 2026-11-30 | hi, mr, bn, ta, te, ur | macro 0.773, native 0.768, romanised 0.859 (dev, 2026-12-20) |
@@ -232,6 +232,7 @@ bench); Kunal's hidden Hinglish queries add a second.
 | Model | Size | Macro | Native | Romanised | MIRACL hi | IndicQA (11 langs) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `BAAI/bge-reranker-v2-m3` | 568M | 0.856 | 0.863 | 0.738 | 0.757 | 0.853 |
+| `jinaai/jina-reranker-v2-base-multilingual` (non-commercial licence; separate run, same suite) | 278M | 0.841 | 0.853 | 0.646 | 0.705 | 0.848 |
 | `Alibaba-NLP/gte-multilingual-reranker-base` | 306M | 0.833 | 0.831 | 0.862 | 0.714 | 0.822 |
 | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | 0.822 | 0.820 | 0.858 | 0.678 | 0.810 |
 | `altslate/indic-rerank-small` | 141M | 0.783 | 0.781 | 0.812 | 0.696 | 0.759 |
@@ -253,7 +254,8 @@ What this says:
 
 **Targets with today's numbers (small, ≤ 150M):** macro ≥ 0.842 (mMiniLM + 0.02); romanised ≥ 0.908
 (mMiniLM + 0.05); native ≥ 0.833 (bge − 0.03); romanised ≥ 0.838 (bge + 0.10, already implied).
-**Base (≤ 310M):** macro ≥ 0.853 (gte + 0.02) and native ≥ 0.853.
+**Base (≤ 310M):** macro ≥ 0.853 (gte + 0.02; 0.861 if jina v2 counts, but its licence is non-commercial) and native ≥ 0.853.
+jina v2 is the weakest on romanised queries (0.646), below bge.
 
 **Target to publish, small (≤ 150M).**
 1. Beat the best ≤ 150M model by ≥ 0.02 nDCG@10 on the dev macro average (all languages).
