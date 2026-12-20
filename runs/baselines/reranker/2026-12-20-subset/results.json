@@ -1,0 +1,57 @@
+{
+ "suite_sha256": "4fc4b6c3cd8aced6812b63e9ac776a7755c42ae468263563fc96f142c7383c50",
+ "suite_version": 1,
+ "metric": "nDCG@10, linear gain, macro over (set, lang, slice) groups",
+ "models": {
+  "jinaai/jina-reranker-v2-base-multilingual": {
+   "complete": true,
+   "missing_sets": [],
+   "params": 278437633,
+   "pairs": 158123,
+   "pairs_per_second": 110.1,
+   "ndcg10_macro": 0.8413,
+   "ndcg10_native_macro": 0.8528,
+   "ndcg10_romanised_macro": 0.6458,
+   "by_group": {
+    "hinglish/hi-Latn/romanised": 0.6458,
+    "hinglish/hi/native": 0.8687,
+    "indicqa/as/native": 0.8117,
+    "indicqa/bn/native": 0.8456,
+    "indicqa/gu/native": 0.8814,
+    "indicqa/hi/native": 0.8361,
+    "indicqa/kn/native": 0.9005,
+    "indicqa/ml/native": 0.8533,
+    "indicqa/mr/native": 0.8184,
+    "indicqa/or/native": 0.9028,
+    "indicqa/pa/native": 0.8093,
+    "indicqa/ta/native": 0.8245,
+    "indicqa/te/native": 0.8406,
+    "miracl/bn/native": 0.8423,
+    "miracl/hi/native": 0.7051,
+    "miracl/te/native": 0.9296,
+    "wikirerank/bn/native": 0.9206,
+    "wikirerank/hi/native": 0.9071
+   },
+   "queries": {
+    "hinglish/hi-Latn/romanised": 300,
+    "hinglish/hi/native": 300,
+    "indicqa/as/native": 300,
+    "indicqa/bn/native": 300,
+    "indicqa/gu/native": 300,
+    "indicqa/hi/native": 300,
+    "indicqa/kn/native": 300,
+    "indicqa/ml/native": 300,
+    "indicqa/mr/native": 300,
+    "indicqa/or/native": 300,
+    "indicqa/pa/native": 300,
+    "indicqa/ta/native": 300,
+    "indicqa/te/native": 300,
+    "miracl/bn/native": 390,
+    "miracl/hi/native": 319,
+    "miracl/te/native": 74,
+    "wikirerank/bn/native": 300,
+    "wikirerank/hi/native": 300
+   }
+  }
+ }
+}

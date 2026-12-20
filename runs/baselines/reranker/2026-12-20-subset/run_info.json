@@ -1,0 +1,17 @@
+{
+ "started": "2026-12-20T07:13:47Z",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "sentence_transformers": "6.3.0",
+ "datasets": "5.2.0",
+ "gpu": "Tesla T4",
+ "models": {
+  "jinaai/jina-reranker-v2-base-multilingual": {
+   "rc": 0,
+   "seconds": 1474
+  }
+ },
+ "suite_sha256": "4fc4b6c3cd8aced6812b63e9ac776a7755c42ae468263563fc96f142c7383c50",
+ "suite_matches_committed_manifest": false,
+ "finished": "2026-12-20T07:40:37Z"
+}
