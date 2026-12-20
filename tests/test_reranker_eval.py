@@ -73,3 +73,10 @@ def test_hidden_tasks_use_judged_pool_and_keep_positives():
     t = hidden.tasks_for("hi", topics, qrels, docs, {"q1", "q2"})
     assert [x["qid"] for x in t] == ["q1"]  # q2 has no positive
     assert ["d1", "आधार कार्ड सुधार", 1] in t[0]["cands"] and t[0]["set"] == "miracl_hidden"
+
+
+def test_bm25_order_moves_matching_doc_up_and_keeps_all():
+    import suite as s
+    cands = [["a", "मौसम अच्छा है", 0], ["b", "नई दिल्ली भारत की राजधानी", 1], ["c", "क्रिकेट", 0]]
+    out = s.bm25_order("भारत की राजधानी", cands)
+    assert out[0][0] == "b" and sorted(c[0] for c in out) == ["a", "b", "c"]

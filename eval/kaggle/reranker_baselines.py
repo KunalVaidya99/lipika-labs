@@ -67,7 +67,8 @@ def main() -> None:
     if committed.exists():
         want = json.loads(committed.read_text())["sha256"]
         info["suite_matches_committed_manifest"] = want == built["sha256"]
-    for model in MODELS:
+    only = [m for m in os.environ.get("MODELS", "").split(",") if m]
+    for model in (only or MODELS):
         safe = model.replace("/", "__")
         env = dict(os.environ)
         if model in OLD_TRANSFORMERS:
@@ -76,12 +77,20 @@ def main() -> None:
             sh(f"pip install -q --no-deps --target {side} {OLD_TRANSFORMERS[model]}")
             env["PYTHONPATH"] = side
         t0 = time.time()
+        log = Path(f"/tmp/{safe}.log")
         try:
-            rc = sh(f"python eval/scorers/reranker.py --suite {SUITE}/suite.jsonl --model '{model}' "
-                    f"--out {OUT}/{safe}.json", env=env, timeout=3 * 3600)
+            with log.open("w") as f:
+                rc = subprocess.call(
+                    ["python", "eval/scorers/reranker.py", "--suite", f"{SUITE}/suite.jsonl",
+                     "--model", model, "--out", f"{OUT}/{safe}.json"],
+                    env=env, timeout=3 * 3600, stdout=f, stderr=subprocess.STDOUT)
         except subprocess.TimeoutExpired:
             rc = "timeout"
-        info["models"][model] = {"rc": rc, "seconds": round(time.time() - t0)}
+        entry = {"rc": rc, "seconds": round(time.time() - t0)}
+        if rc != 0:
+            lines = [l for l in log.read_text(errors="replace").splitlines() if "warn" not in l.lower()]
+            entry["error_tail"] = lines[-15:]
+        info["models"][model] = entry
         (OUT / "run_info.json").write_text(json.dumps(info, indent=1))
     info["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     (OUT / "run_info.json").write_text(json.dumps(info, indent=1))

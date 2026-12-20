@@ -72,6 +72,8 @@ def main() -> None:
     ap.add_argument("--results", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--hardware", default="a GitHub Actions CPU runner",
+                    help="where the scores were computed, for the table header")
     a = ap.parse_args()
     manifest = json.loads(Path(a.manifest).read_text())
     expected = {g["set"] for g in manifest["groups"]}
@@ -86,8 +88,8 @@ def main() -> None:
     (out / "table.md").write_text(
         f"# Reranker baselines — dev suite v{manifest['version']} ({manifest['sha256'][:12]})\n\n"
         "nDCG@10. Macro = mean over all (set, language, slice) groups. Native / Romanised = mean over "
-        "groups of that query form. Scored on a GitHub Actions CPU runner by "
-        "eval/scorers/reranker.py; pairs/s is that runner's throughput.\n\n" + table(results) + "\n")
+        f"groups of that query form. Scored on {a.hardware} by "
+        "eval/scorers/reranker.py; pairs/s is throughput on that hardware.\n\n" + table(results) + "\n")
     print(table(results))
 
 

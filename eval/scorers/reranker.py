@@ -92,9 +92,23 @@ def load_model(name: str, max_length: int, fp16: bool = True):
                          automodel_args=kw or {})
     params = sum(p.numel() for p in m.model.parameters())
     fq, fd = FORMATS.get(name, (lambda q: q, lambda d: d))
+    if name in FORMATS:
+        # The template's suffix sits after the document; plain truncation would cut it off and
+        # break the yes/no read-out (Qwen3 scored 0.25 on Telugu on 2026-12-19). Cut the
+        # document itself so query + document + template fit in max_length.
+        tok = m.tokenizer
+        overhead = len(tok(fq("") + fd(""), add_special_tokens=True)["input_ids"]) + 8
+
+        def cut(q, d):
+            room = max_length - overhead - len(tok(q, add_special_tokens=False)["input_ids"])
+            ids = tok(d, add_special_tokens=False)["input_ids"]
+            return d if len(ids) <= room else tok.decode(ids[:max(room, 16)])
+    else:
+        def cut(q, d):
+            return d
 
     def fn(q, docs):
-        scores = [float(s) for s in m.predict([(fq(q), fd(d)) for d in docs],
+        scores = [float(s) for s in m.predict([(fq(q), fd(cut(q, d))) for d in docs],
                                                batch_size=64 if device == "cuda" else 32,
                                                show_progress_bar=False)]
         if any(math.isnan(x) or math.isinf(x) for x in scores):

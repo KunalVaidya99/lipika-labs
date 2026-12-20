@@ -121,7 +121,17 @@ def _qrels(rows) -> dict:
     return q
 
 
-def mteb_rerank(ds, set_name, lang, split, cap=None):
+def bm25_order(query: str, cands: list) -> list:
+    """Re-order a fixed candidate list by BM25 over that list (stable on ties).
+    Used where a set's own order leaks the labels (WikipediaRerankingMultilingual lists the
+    positive first: first-stage nDCG@10 was 1.000 on 2026-12-19)."""
+    bm = BM25([c[1] for c in cands])
+    ranked = bm.top(query, len(cands))
+    rest = [i for i in range(len(cands)) if i not in set(ranked)]
+    return [cands[i] for i in ranked + rest]
+
+
+def mteb_rerank(ds, set_name, lang, split, cap=None, reorder=False):
     queries = {r["_id"]: r["text"] for r in _rows(ds, f"{lang}-queries", split)}
     corpus = {r["_id"]: ((r.get("title") or "") + " " + r["text"]).strip()
               for r in _rows(ds, f"{lang}-corpus", split)}
@@ -135,9 +145,11 @@ def mteb_rerank(ds, set_name, lang, split, cap=None):
         ids = top[qid]
         if isinstance(ids, str):  # some configs store the list as a string
             ids = json.loads(ids.replace("'", '"'))
+        cands = [[p, corpus[p], int(qrels[qid].get(p, 0))] for p in ids if p in corpus]
+        if reorder:
+            cands = bm25_order(queries[qid], cands)
         out.append({"set": set_name, "lang": lang, "slice": "native", "qid": qid,
-                    "query": queries[qid],
-                    "cands": [[p, corpus[p], int(qrels[qid].get(p, 0))] for p in ids if p in corpus]})
+                    "query": queries[qid], "cands": cands})
     return out
 
 
@@ -185,7 +197,8 @@ def build(out_dir: Path) -> dict:
         tasks += indicqa(lang)
     tasks += hinglish_bench()
     for lang in ("hi", "bn"):
-        tasks += mteb_rerank("mteb/WikipediaRerankingMultilingual", "wikirerank", lang, "test", cap=CAP)
+        tasks += mteb_rerank("mteb/WikipediaRerankingMultilingual", "wikirerank", lang, "test", cap=CAP,
+                             reorder=True)
     return write(tasks, out_dir)
 
 

@@ -8,6 +8,9 @@ on:
       mode:
         description: "run = push and wait; collect = only fetch results of the last run"
         default: "run"
+      models:
+        description: "Comma-separated models to score (empty = all). A subset run is not committed as a full table."
+        default: ""
 
 permissions:
   contents: read
@@ -35,20 +38,23 @@ jobs:
       - run: pip install kaggle six
       - name: Bundle and push
         if: inputs.mode == 'run'
+        env:
+          MODELS: ${{ inputs.models }}
         run: |
           files="eval/reranker/suite.py eval/scorers/reranker.py eval/kaggle/reranker_baselines.py"
           [ -f eval/manifests/reranker_dev.json ] && files="$files eval/manifests/reranker_dev.json"
           python ci/kaggle.py bundle --slug "$SLUG" --files $files \
-            --entry "python eval/kaggle/reranker_baselines.py" --out build/kernel
+            --entry "MODELS='$MODELS' python eval/kaggle/reranker_baselines.py" --out build/kernel
           python ci/kaggle.py push --dir build/kernel
           sleep 60
       - name: Wait for the kernel
+        id: wait
         run: python ci/kaggle.py wait --slug "$SLUG" --minutes 330
       - name: Fetch results
-        if: always()
+        if: steps.wait.outcome == 'success'
         run: python ci/kaggle.py fetch --slug "$SLUG" --out kaggle_out
       - name: Report and commit
-        if: always()
+        if: steps.wait.outcome == 'success'
         run: |
           pip install pyyaml
           ls -R kaggle_out | head -50
@@ -56,8 +62,10 @@ jobs:
           [ -n "$res" ] || { echo "no results"; exit 1; }
           day=$(date -u +%F)
           dir=runs/baselines/reranker/$day
+          [ -n "${{ inputs.models }}" ] && dir=$dir-subset
           mkdir -p "$dir" eval/manifests
-          python eval/reranker/report.py --results "$res" --manifest "$res/suite_manifest.json" --out "$dir"
+          python eval/reranker/report.py --results "$res" --manifest "$res/suite_manifest.json" --out "$dir" \
+            --hardware "a Kaggle $(python -c "import json;print(json.load(open('$res/run_info.json'))['gpu'])") GPU"
           cp "$res/run_info.json" "$dir/run_info.json"
           cp "$res/suite_manifest.json" eval/manifests/reranker_dev.json
           git config user.name "lipika-labs-ci"
