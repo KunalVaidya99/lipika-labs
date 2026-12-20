@@ -38,21 +38,21 @@
   "id": "P1-06",
   "title": "Build reranker dev split and hidden split",
   "area": "reranker",
-  "status": "doing",
-  "notes": "Dev suite built in CI (5,283 tasks). Hidden option A built: private lipika-labs/reranker-hidden, 962 queries (eval/manifests/reranker_hidden.json). Option C: 120-row sheet in the private dataset waits for Kunal; then run hidden-hinglish with step=merge."
+  "status": "done",
+  "notes": "Dev suite (5,283 queries, BM25 order for Wiki). Hidden: 962 held-out MIRACL questions + 119 AI-written romanised Hindi questions (D2), private."
  },
  {
   "id": "P1-07",
   "title": "Build PII dev split and hidden split",
   "area": "pii",
-  "status": "doing",
-  "notes": "Dev suite built (4,500 docs). Hidden Part A waits for Kunal's ~50 contexts; Part B generators in synth/india_ids.py, builder still to write."
+  "status": "done",
+  "notes": "Dev suite (4,500 docs). Hidden Part A: 60 AI-written messages x 6 fills = 360 docs (D2), private."
  },
  {
   "id": "P1-08",
   "title": "Score open alternatives on both dev splits",
   "area": "all",
-  "status": "doing",
-  "notes": "PII: full table 2026-12-20, all 12 models, in discovery/pii.md. Reranker: first Kaggle run 2026-12-19 (9 of 11) found the Wiki set's order leaks labels and Qwen's template was cut off; fixed, full rerun on Kaggle running 2026-12-20."
+  "status": "done",
+  "notes": "Dev baselines: PII 12 models, reranker 11 models, in both cards. Next: baselines on the hidden sets (aggregates only), then the Gate 1 review."
  }
 ]

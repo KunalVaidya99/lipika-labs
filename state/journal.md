@@ -47,3 +47,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: Kunal asked for unattended daily work, reported only when something needs him.
 - Did: docs/BUILD_PROGRAM.md (daily build brief; gates stay hard stops); notify-kunal workflow (issues by github-actions so Kunal gets email); hidden-status workflow (file names only). Opened issue #1 (the two hidden-test jobs). Local scheduled task "lipika-labs-daily-build", 10:00 daily, runs while the laptop is awake with the Claude app open.
 - Next: the daily session picks up the jina-only Kaggle run, Kunal's uploads, then Phase 2 infrastructure.
+
+## 2026-12-20 — build session (hidden tests written by the lab)
+- Saw: Kunal asked the lab to write the hidden examples itself (decision D2).
+- Did: hidden-generate workflow: Claude Opus 5.5 inside CI wrote 120 romanised Hindi questions (119 passed the second check) and 60 PII messages (all passed code checks, 360 test docs after filling). Never printed; cost USD 0.40. Issue #1 closed. D2 recorded with its limits.
+- Next (daily session): score the baselines on the hidden sets (aggregates only), write docs/gate1_review.md in plain words, open the Gate 1 issue.
