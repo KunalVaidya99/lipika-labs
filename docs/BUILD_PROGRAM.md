@@ -31,9 +31,9 @@ In this order:
    for the same failure across sessions; then escalate). Put finished results where they belong
    (cards, tables, manifests).
 2. **Kunal answered** an issue: act on it, then close the issue through `notify-kunal` with a short note.
-3. **Kunal's uploads**: run `hidden-status` (it lists file names in the private datasets). If
-   `hinglish_sheet_filled.csv` is there and `hinglish_suite.jsonl` is not, run `hidden-hinglish` with
-   `step=merge`. If `pii_contexts.csv` is there and `suite_a.jsonl` is not, run `hidden-pii`.
+3. **Hidden tests** (decision D2: the lab writes them itself): run `hidden-status` (file names only).
+   If `hinglish_suite.jsonl` or `suite_a.jsonl` is missing, run `hidden-generate`. It writes the
+   examples with an AI model inside CI and never shows them; read only its counts and cost.
 4. **Gate 1 package**: when both hidden suites exist, score the baselines on the hidden sets (build
    a CI workflow that commits aggregate numbers only), write `docs/gate1_review.md` (cards, test
    sets, baseline tables, open questions) and open the Gate 1 issue.

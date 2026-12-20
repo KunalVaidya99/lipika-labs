@@ -31,3 +31,30 @@ service. (Modal offers about USD 1 of credit and requires a card.)
 auditor stay as the brief designs them. With no card there is no auto-reload: when the
 credits run out, API calls fail. The budget guard treats that as a hard stop and opens a
 `needs-kunal` issue; the USD 60/month workspace limit still applies.
+
+## D2 — The lab writes its own hidden test examples (Kunal, 2026-12-20)
+
+**Decision.** Kunal: "Create those examples on your own … it's going to be an autonomous lab."
+This replaces gate-1 decisions R1 option C (Kunal writes ~100 romanised Hindi questions) and
+P3 (Kunal writes ~50 PII messages).
+
+**How the examples stay hidden.** No agent session writes or reads them. The `hidden-generate`
+GitHub Action asks a Claude model (`claude-opus-5-5`) to write them, a second call checks the
+Hindi rewrites, code checks the PII messages, and the results go straight into the private
+Hugging Face datasets. Logs and the repo get counts, cost and hashes only. The code decides the
+mix (writing style per question; language, situation and personal-detail types per message);
+the model only fills in the words. Writing style follows published research on romanised Hindi:
+dropped vowels ("kb", "nhi"), several spellings for one word (mai / main / mein), English words
+mixed in ([Singh et al. 2018](https://arxiv.org/pdf/1804.00804), [PHINC](https://arxiv.org/pdf/2004.09447)).
+
+**What this costs us in honesty, and how we handle it.**
+- Text written by an AI model is cleaner and more regular than real typing. The cards will say
+  "hidden test written by an AI model, not by people", and public claims will lean on public
+  tests as well.
+- Our own synthetic training data must not be written with the same prompts. The training data
+  pipeline will use separate prompts and the overlap check (Phase 2) will compare training text
+  with these tests.
+- Budget: at most USD 3 for the job (brief section 12); the run record is in
+  `eval/manifests/hidden_generation_*.json`.
+- If Kunal ever writes his own examples, the same workflows accept them
+  (`hinglish_sheet_filled.csv`, `pii_contexts.csv`), and they are used instead.

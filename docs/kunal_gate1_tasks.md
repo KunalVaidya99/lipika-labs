@@ -1,3 +1,5 @@
+> **No longer needed (decision D2, 2026-12-20).** The lab now writes these examples itself, inside CI. Kept for reference: if Kunal ever writes his own, the same files are used instead.
+
 # Two jobs for Kunal before Gate 1
 
 Both go into **private** Hugging Face datasets in the `lipika-labs` org. Do them on huggingface.co while

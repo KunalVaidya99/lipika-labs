@@ -1,0 +1,101 @@
+# [P] protected. Decision D2 (Kunal, 2026-12-20): the lab writes its own hidden test examples.
+# A Claude model writes them here, inside CI; they go straight to the private datasets and are
+# never printed. Then the existing builders turn them into hidden test suites. Only counts, cost
+# and hashes reach the repo. Skips any part that already exists, so it is safe to re-run.
+name: hidden-generate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LIPIKA_LLM_BUDGET_USD: "3"   # brief section 12: at most USD 3 per CI data job
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q anthropic huggingface_hub pyyaml
+      - name: Generate and build (files stay in the runner's temp folder)
+        run: |
+          python - <<'EOF'
+          import json, os, shutil, subprocess, sys
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          tmp = os.environ["RUNNER_TEMP"]
+          os.makedirs("eval/manifests", exist_ok=True)
+
+          def run(*args):
+              subprocess.run([sys.executable, *args], check=True)
+
+          def private(repo):
+              api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
+              assert api.repo_info(repo, repo_type="dataset").private, f"{repo} must be private"
+              return set(api.list_repo_files(repo, repo_type="dataset"))
+
+          # 1. Romanised Hindi search questions
+          rr = "lipika-labs/reranker-hidden"
+          files = private(rr)
+          if "hinglish_suite.jsonl" in files:
+              print("Hinglish hidden suite already exists; skipping.")
+          else:
+              suite = hf_hub_download(rr, "suite.jsonl", repo_type="dataset", local_dir=tmp)
+              filled = os.path.join(tmp, "hinglish_sheet_filled.csv")
+              if "hinglish_sheet_filled.csv" in files:
+                  filled = hf_hub_download(rr, "hinglish_sheet_filled.csv", repo_type="dataset", local_dir=tmp)
+              else:
+                  sheet = hf_hub_download(rr, "hinglish_sheet.csv", repo_type="dataset", local_dir=tmp)
+                  run("eval/hidden_gen/generate.py", "hinglish", "--sheet", sheet, "--out", filled,
+                      "--record", "eval/manifests/hidden_generation_hinglish.json")
+                  api.upload_file(path_or_fileobj=filled, path_in_repo="hinglish_sheet_filled.csv",
+                                  repo_id=rr, repo_type="dataset", commit_message="AI-written Hinglish questions (D2)")
+              out = os.path.join(tmp, "hl")
+              run("eval/reranker/hinglish_sheet.py", "merge", "--hidden-suite", suite, "--sheet", filled, "--out", out)
+              api.upload_file(path_or_fileobj=os.path.join(out, "hinglish_suite.jsonl"),
+                              path_in_repo="hinglish_suite.jsonl", repo_id=rr, repo_type="dataset",
+                              commit_message="Hinglish hidden suite")
+              shutil.copy(os.path.join(out, "hinglish_manifest.json"), "eval/manifests/reranker_hinglish_hidden.json")
+
+          # 2. Personal-details messages
+          pr = "lipika-labs/pii-hidden"
+          files = private(pr)
+          if "suite_a.jsonl" in files:
+              print("PII hidden Part A already exists; skipping.")
+          else:
+              ctx = os.path.join(tmp, "pii_contexts.csv")
+              if "pii_contexts.csv" in files:
+                  ctx = hf_hub_download(pr, "pii_contexts.csv", repo_type="dataset", local_dir=tmp)
+              else:
+                  run("eval/hidden_gen/generate.py", "pii", "--out", ctx,
+                      "--record", "eval/manifests/hidden_generation_pii.json")
+                  api.upload_file(path_or_fileobj=ctx, path_in_repo="pii_contexts.csv",
+                                  repo_id=pr, repo_type="dataset", commit_message="AI-written PII contexts (D2)")
+              out = os.path.join(tmp, "a")
+              run("eval/pii/hidden.py", "--sheet", ctx, "--out", out)
+              api.upload_file(path_or_fileobj=os.path.join(out, "suite_a.jsonl"), path_in_repo="suite_a.jsonl",
+                              repo_id=pr, repo_type="dataset", commit_message="PII hidden Part A")
+              shutil.copy(os.path.join(out, "manifest_a.json"), "eval/manifests/pii_hidden_a.json")
+          EOF
+          rm -rf "$RUNNER_TEMP"/*
+      - name: Commit records (counts, cost and hashes only)
+        if: always()
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add eval/manifests/ || true
+          git commit -m "CI: AI-written hidden tests (records and manifests)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
