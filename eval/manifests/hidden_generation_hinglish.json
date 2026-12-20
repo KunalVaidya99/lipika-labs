@@ -1,0 +1,25 @@
+{
+ "step": "hinglish",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "prompt_sha256": "07848b2c7fda25ce",
+ "input_tokens": 28749,
+ "output_tokens": 8132,
+ "cost_usd": 0.2776,
+ "budget_usd": 3.0,
+ "seconds": 77,
+ "counts": {
+  "rows": 120,
+  "written": 120,
+  "checked": 120,
+  "kept": 119,
+  "by_style": {
+   "0": 19,
+   "1": 18,
+   "2": 26,
+   "3": 27,
+   "4": 29
+  }
+ },
+ "date": "2026-12-20"
+}

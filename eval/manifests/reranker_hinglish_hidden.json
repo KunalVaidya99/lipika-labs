@@ -1,0 +1,15 @@
+{
+ "suite": "reranker_hinglish_hidden",
+ "version": 1,
+ "option": "C (Kunal-written)",
+ "tasks": 119,
+ "pairs": 3570,
+ "skipped": {
+  "empty": 1,
+  "not_yes": 0,
+  "not_latin": 0,
+  "unknown_qid": 0,
+  "same_as_hindi": 0
+ },
+ "sha256": "8a5e2ffeea0af9e79b00593379078b3b7517c01ad5e6338665b0fc7607e8fd20"
+}

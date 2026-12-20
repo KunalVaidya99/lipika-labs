@@ -1,0 +1,17 @@
+{
+ "step": "pii",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "prompt_sha256": "61e2b8dcd425844f",
+ "input_tokens": 5720,
+ "output_tokens": 4984,
+ "cost_usd": 0.1226,
+ "budget_usd": 3.0,
+ "seconds": 50,
+ "counts": {
+  "planned": 60,
+  "kept": 60,
+  "rejected": 0
+ },
+ "date": "2026-12-20"
+}

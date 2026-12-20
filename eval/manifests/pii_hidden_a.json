@@ -1,0 +1,31 @@
+{
+ "suite": "pii_hidden_a",
+ "version": 1,
+ "contexts_used": 60,
+ "contexts_skipped": {},
+ "docs": 360,
+ "spans": 672,
+ "no_pii_docs": 36,
+ "by_label": {
+  "PAN": 66,
+  "EMAIL": 66,
+  "DATE_OF_BIRTH": 36,
+  "PHONE": 48,
+  "VEHICLE_REG": 72,
+  "VOTER_ID": 24,
+  "ADDRESS": 42,
+  "PERSON": 48,
+  "GSTIN": 60,
+  "AADHAAR": 48,
+  "BANK_ACCOUNT": 66,
+  "IFSC": 42,
+  "UPI_ID": 54
+ },
+ "by_script": {
+  "mixed": 102,
+  "Latin-Hinglish": 120,
+  "Latin-English": 120,
+  "Devanagari": 18
+ },
+ "sha256": "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+}
