@@ -53,6 +53,6 @@
   "title": "Score open alternatives on both dev splits",
   "area": "all",
   "status": "doing",
-  "notes": "PII full run on GitHub CPU; reranker full run on Kaggle GPU (ci/kaggle.py)."
+  "notes": "PII: full table 2026-12-20, all 12 models, in discovery/pii.md. Reranker: first Kaggle run 2026-12-19 (9 of 11) found the Wiki set's order leaks labels and Qwen's template was cut off; fixed, full rerun on Kaggle running 2026-12-20."
  }
 ]

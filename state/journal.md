@@ -36,3 +36,9 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: CPU runners too slow for the big rerankers (bge-m3 and Qwen3 at 0.5 pairs/s did not finish MIRACL); jina v2 remote code breaks on transformers 5; gliner breaks on newest torch; Qwen3 seq-cls needs its card's prompt template.
 - Did: Kaggle GPU runner (ci/kaggle.py + kaggle-reranker-baselines workflow; kaggle CLI needed `six`); Qwen template from its card; side install of old transformers for jina; torch pin for gliner. Full PII run started on GitHub. Hidden reranker split A built: 962 held-out MIRACL train queries in the private dataset (anonymous access: 401). Hinglish sheet (120 rows) made in the private dataset for Kunal. synth/india_ids.py (invented IDs, valid checksums, near misses).
 - Next: baseline tables into both cards; Kunal fills the Hinglish sheet and writes ~50 PII contexts; PII hidden builder; Gate 1.
+
+## 2026-12-20 — build session (baselines)
+- Saw: PII dev baselines complete. Best ≤150M CobuildX 58M 0.874 exact F1, high-risk recall 0.965; best any size Chitragupta 0.897 / 0.979; Presidio 0.460. Room exists; gaps are ADDRESS, Hinglish and false alarms.
+- Saw: first Kaggle reranker run (T4, 5h38m). Wiki set's own candidate order puts the positive first (first-stage 1.000); Qwen3 near random on native scripts because truncation cut its prompt suffix; jina failed in 39 s.
+- Did: BM25 order for Wiki; document-only truncation for templated models; error tails in run_info; table names its hardware. GLiNER fixed and merged into the PII table. PII card updated with measured baselines.
+- Next: reranker rerun results into the card; Kunal's two hidden-test jobs; Gate 1 review.
