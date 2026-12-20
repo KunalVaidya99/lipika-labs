@@ -222,36 +222,37 @@ machine-written share grows to about 200 and public background stays about 50.
 ### Open models
 
 Downloads = HF API `downloads` (30 days) on 2026-12-19. Params = `safetensors.total` from the
-API unless noted. "Our measured score": to be measured (Phase 1 baseline) for every row.
+API unless noted. "Our measured score": exact typed F1 and high-risk recall on our public dev suite
+(4,500 documents), from `runs/baselines/pii/2026-12-20/table.md`. Hidden-split scores come at Gate 1.
 
 **Indic-specific**
 
 | Model id | Params | Licence | 30-day downloads | Last modified | Claimed coverage | Our measured score |
 | --- | --- | --- | --- | --- | --- | --- |
-| `LatentAILabs/chitragupta-pii-indic` | 559M | Apache-2.0 | 368 | 2026-11-06 | 18 types incl. Aadhaar, PAN, voter ID, GSTIN, UPI, IFSC, vehicle reg; Hindi, Hinglish + 10 Indian languages + English; XLM-R-large + rule layer | to be measured (Phase 1 baseline) |
-| `altslate/indic-pii-redactor-small` | 141M | Apache-2.0 | 236 | 2026-12-10 | 16 labels incl. Aadhaar (+VID, masked), GSTIN, IFSC, UPI, vehicle reg; English, Hindi, Hinglish; mmBERT-small | to be measured (Phase 1 baseline) |
-| `altslate/indic-pii-redactor-base` | 308M | Apache-2.0 | 245 | 2026-12-10 | same labels, 9 languages | to be measured (Phase 1 baseline) |
-| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | Apache-2.0 | 175 | 2026-12-07 | 27 labels incl. Aadhaar, PAN, UPI, IFSC, voter ID, vehicle reg, `TAX_ID` (GSTIN/TAN); 12 Indian languages + English, native/romanised/code-mixed | to be measured (Phase 1 baseline) |
-| `CobuildX-AI/cbx-indic-pii-extractor-36M` / `-17M` | 36M / 17M | Apache-2.0 | 171 / 109 | 2026-12-07 | same | to be measured (Phase 1 baseline) |
-| `plingampally/meridianpii-hi-v2` (MeridianPII) | 57M | **CC-BY-4.0** | 27 | 2026-07-04 | 17 entity types; Hindi, Hinglish, Indian English; IDs handled by a separate regex+checksum layer; also `meridianpii-te-v1` (Telugu, 8 downloads) | to be measured (Phase 1 baseline) |
-| `rotalabs/sakshi-pii-in` | 237M | Apache-2.0 | 39 | 2026-07-12 | PERSON, ADDRESS, DOB from the model; IDs (Aadhaar, PAN, IFSC, mobile, account) by regex; English, Hindi, Hinglish, Bengali, Tamil; MuRIL base | to be measured (Phase 1 baseline) |
-| `hiteshwadhwani/pii-model-indic-v1` (and `-indicv2`) | 33M | Apache-2.0 | 55 (v2: 43) | 2026-03-18 | Indic PII (card not read) | to be measured (Phase 1 baseline) |
-| `akashgenai/indic-pii-redactor-xlmr-large` | 559M | MIT | 36 | 2026-12-12 | not read | to be measured (Phase 1 baseline) |
-| `sach3v/indicphi-muril-pii` | 237M | Apache-2.0 | 18 | 2026-09-09 | not read | to be measured (Phase 1 baseline) |
-| `OpenMed/OpenMed-PII-Hindi-*` (≈ 20 variants) | 33M–600M | Apache-2.0 | 16–53 each | 2026-03 | Hindi PII, clinical-text bases | to be measured (Phase 1 baseline) |
+| `LatentAILabs/chitragupta-pii-indic` | 559M | Apache-2.0 | 368 | 2026-11-06 | 18 types incl. Aadhaar, PAN, voter ID, GSTIN, UPI, IFSC, vehicle reg; Hindi, Hinglish + 10 Indian languages + English; XLM-R-large + rule layer | exact F1 0.897, high-risk R 0.979 (dev, 2026-12-20) |
+| `altslate/indic-pii-redactor-small` | 141M | Apache-2.0 | 236 | 2026-12-10 | 16 labels incl. Aadhaar (+VID, masked), GSTIN, IFSC, UPI, vehicle reg; English, Hindi, Hinglish; mmBERT-small | exact F1 0.815, high-risk R 0.943 (dev, 2026-12-20) |
+| `altslate/indic-pii-redactor-base` | 308M | Apache-2.0 | 245 | 2026-12-10 | same labels, 9 languages | exact F1 0.809, high-risk R 0.965 (dev, 2026-12-20) |
+| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | Apache-2.0 | 175 | 2026-12-07 | 27 labels incl. Aadhaar, PAN, UPI, IFSC, voter ID, vehicle reg, `TAX_ID` (GSTIN/TAN); 12 Indian languages + English, native/romanised/code-mixed | exact F1 0.874, high-risk R 0.965 (dev, 2026-12-20) |
+| `CobuildX-AI/cbx-indic-pii-extractor-36M` / `-17M` | 36M / 17M | Apache-2.0 | 171 / 109 | 2026-12-07 | same | 17M: exact F1 0.830, high-risk R 0.955 (dev, 2026-12-20); 36M not scored (between 17M and 58M) |
+| `plingampally/meridianpii-hi-v2` (MeridianPII) | 57M | **CC-BY-4.0** | 27 | 2026-07-04 | 17 entity types; Hindi, Hinglish, Indian English; IDs handled by a separate regex+checksum layer; also `meridianpii-te-v1` (Telugu, 8 downloads) | exact F1 0.558, high-risk R 0.372 (dev, 2026-12-20) |
+| `rotalabs/sakshi-pii-in` | 237M | Apache-2.0 | 39 | 2026-07-12 | PERSON, ADDRESS, DOB from the model; IDs (Aadhaar, PAN, IFSC, mobile, account) by regex; English, Hindi, Hinglish, Bengali, Tamil; MuRIL base | exact F1 0.399, high-risk R 0.030 (dev, 2026-12-20) |
+| `hiteshwadhwani/pii-model-indic-v1` (and `-indicv2`) | 33M | Apache-2.0 | 55 (v2: 43) | 2026-03-18 | Indic PII (card not read) | not scored in v1 (no card read, or under 60 downloads) |
+| `akashgenai/indic-pii-redactor-xlmr-large` | 559M | MIT | 36 | 2026-12-12 | not read | not scored in v1 (no card read, or under 60 downloads) |
+| `sach3v/indicphi-muril-pii` | 237M | Apache-2.0 | 18 | 2026-09-09 | not read | not scored in v1 (no card read, or under 60 downloads) |
+| `OpenMed/OpenMed-PII-Hindi-*` (≈ 20 variants) | 33M–600M | Apache-2.0 | 16–53 each | 2026-03 | Hindi PII, clinical-text bases | not scored in v1 (no card read, or under 60 downloads) |
 
 **Global / multilingual**
 
 | Model id | Params | Licence | 30-day downloads | Last modified | Claimed coverage | Our measured score |
 | --- | --- | --- | --- | --- | --- | --- |
-| `fastino/gliner2-privacy-filter-PII-multi` | 205M per card (API: 307M) | Apache-2.0 | 224,000 | 2026-12-08 | 42 labels, zero-shot label prompts; 7 European languages; card says non-European scripts "not measured" | to be measured (Phase 1 baseline) |
-| `openai/privacy-filter` | 1.4B total, 50M active (card) | Apache-2.0 | 148,745 | 2026-04-22 | "primarily English" | to be measured (Phase 1 baseline) |
-| `urchade/gliner_multi_pii-v1` | ≈ 280M (unverified; not in API) | Apache-2.0 | 105,509 | 2024-04-20 | ~50 zero-shot labels incl. national id, license plate, date of birth; 6 European languages | to be measured (Phase 1 baseline) |
-| `nvidia/gliner-PII` | not in API | other | 17,478 | 2025-12-07 | not read | to be measured (Phase 1 baseline) |
-| `Horizon-Labs/pii-redactor-small` / `-base` | 141M / 308M | Apache-2.0 | 1,987 / 1,979 | 2026-11-29 | 19 European languages | to be measured (Phase 1 baseline) |
-| `ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii` | 150M | MIT | 1,313 (ONNX copy `onnx-community/...-ONNX`: 22,042) | 2025-03-24 | 8 languages incl. Hindi and Telugu; generic labels (names, email, dates), no Indian IDs | to be measured (Phase 1 baseline) |
+| `fastino/gliner2-privacy-filter-PII-multi` | 205M per card (API: 307M) | Apache-2.0 | 224,000 | 2026-12-08 | 42 labels, zero-shot label prompts; 7 European languages; card says non-European scripts "not measured" | exact F1 0.796, high-risk R 0.815 (dev, 2026-12-20) |
+| `openai/privacy-filter` | 1.4B total, 50M active (card) | Apache-2.0 | 148,745 | 2026-04-22 | "primarily English" | not scored in v1 (no card read, or under 60 downloads) |
+| `urchade/gliner_multi_pii-v1` | ≈ 280M (unverified; not in API) | Apache-2.0 | 105,509 | 2024-04-20 | ~50 zero-shot labels incl. national id, license plate, date of birth; 6 European languages | exact F1 0.700, high-risk R 0.786 (dev, 2026-12-20) |
+| `nvidia/gliner-PII` | not in API | other | 17,478 | 2025-12-07 | not read | not scored in v1 (no card read, or under 60 downloads) |
+| `Horizon-Labs/pii-redactor-small` / `-base` | 141M / 308M | Apache-2.0 | 1,987 / 1,979 | 2026-11-29 | 19 European languages | small: exact F1 0.535, high-risk R 0.341 (dev, 2026-12-20); base not scored |
+| `ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii` | 150M | MIT | 1,313 (ONNX copy `onnx-community/...-ONNX`: 22,042) | 2025-03-24 | 8 languages incl. Hindi and Telugu; generic labels (names, email, dates), no Indian IDs | exact F1 0.082, high-risk R 0.154 (dev, 2026-12-20) |
 | `iiiorg/piiranha-v1-detect-personal-information` | 278M | **CC-BY-NC-ND-4.0** | 147,538 | 2025-11-01 | European languages | not usable as a base or teacher; score only |
-| Presidio 2.2.366, default + 6 India recognizers enabled | rules + spaCy | MIT | n/a (PyPI) | 2026-10-27 | see section 2 | to be measured (Phase 1 baseline) |
+| Presidio 2.2.366, default + 6 India recognizers enabled | rules + spaCy | MIT | n/a (PyPI) | 2026-10-27 | see section 2 | exact F1 0.460, high-risk R 0.789 (dev, 2026-12-20) |
 
 What others already report (their numbers, their scorers, not ours):
 
@@ -341,12 +342,39 @@ ai4privacy test splits.
 
 ## 6. Baseline to beat / target to publish
 
-**Baselines (to be measured in Phase 1 by our scorer, same splits):**
+**Baselines chosen before measuring (Phase 1, our scorer, same splits):**
 1. Presidio 2.2.366 with all 6 India recognizers enabled (rules floor).
 2. Best open model ≤ 150M on our hidden split: likely `CobuildX-AI/cbx-indic-pii-extractor-58M`
    or `altslate/indic-pii-redactor-small`.
 3. Best open model of any size: likely `LatentAILabs/chitragupta-pii-indic`.
 4. Most-downloaded global model: `fastino/gliner2-privacy-filter-PII-multi`.
+
+**Measured on the public dev suite, 2026-12-20** (`runs/baselines/pii/2026-12-20/table.md`;
+4,500 documents from IndicPIIDetX dev, IndiaPII-Bench and Ylemis; GitHub CPU runner):
+
+| Model | Size | Exact F1 [95% CI] | High-risk recall | False alarm | Devanagari | Hinglish | Weakest label |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `LatentAILabs/chitragupta-pii-indic` | 559M | 0.897 [0.892, 0.902] | 0.979 | 0.197 | 0.863 | 0.852 | ADDRESS 0.66 |
+| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | 0.874 [0.868, 0.879] | 0.965 | 0.127 | 0.955 | 0.833 | ADDRESS 0.46 |
+| `CobuildX-AI/cbx-indic-pii-extractor-17M` | 17M | 0.830 [0.824, 0.836] | 0.955 | 0.142 | 0.896 | 0.803 | ADDRESS 0.35 |
+| `altslate/indic-pii-redactor-small` | 141M | 0.815 [0.806, 0.824] | 0.943 | 0.234 | 0.730 | 0.865 | VOTER_ID 0.60 |
+| `fastino/gliner2-privacy-filter-PII-multi` | 307M | 0.796 [0.788, 0.803] | 0.815 | 0.546 | 0.871 | 0.732 | UPI_ID 0.09 |
+| `urchade/gliner_multi_pii-v1` | 289M | 0.700 [0.687, 0.712] | 0.786 | 0.468 | 0.665 | 0.673 | UPI_ID 0.33 |
+| `presidio-india` | rules | 0.460 [0.450, 0.469] | 0.789 | 0.602 | 0.558 | 0.288 | ADDRESS 0.00 |
+
+What this says:
+- **There is room.** The best model ≤ 150M (CobuildX 58M) reaches 0.874 exact F1 and 0.965
+  high-risk recall: below drop condition 1 (0.95 and 0.98) and below our 0.97 recall floor.
+  The best of any size (Chitragupta, 559M) reaches 0.897 and 0.979, at 1.6 documents a second on CPU.
+- **The gaps are addresses, Hinglish and false alarms.** ADDRESS is the weakest label for both
+  CobuildX models (0.36 and 0.46); their Hinglish slice is 0.80 to 0.83; they flag 13 to 14% of messages that have no PII.
+- **CobuildX is favoured on one set.** IndicPIIDetX is published by the same team as the CobuildX models (we use its dev split; their models may have trained on its train split).
+  On the other two sets the 58M model scores 0.830 (IndiaPII) and 0.975 (Ylemis). Our hidden test removes this advantage.
+- **Rules are not enough.** Presidio with the India recognizers on: 0.460 exact F1, 0.789 high-risk recall.
+- **Global leaders do not cover Indian IDs well.** GLiNER2 (224k downloads/month) 0.796, GLiNER multi PII 0.700.
+
+So the target stands: on the hidden test, beat CobuildX 58M by 0.02 with non-overlapping intervals
+(dev equivalent about 0.894), stay within 0.01 of Chitragupta (dev about 0.887), and reach high-risk recall ≥ 0.97.
 
 **Target to publish (proposal; all on our scorer):**
 - Hidden split typed micro F1 ≥ (best ≤ 150M open model) + 0.02, with non-overlapping 95%
@@ -360,7 +388,8 @@ ai4privacy test splits.
 - Median CPU latency ≤ 20 ms per ≤ 128-token message (ONNX int8).
 - Ships with a working Presidio recognizer and a test that runs it.
 
-The numbers above are proposals, not measurements. Phase 1 baselines may move them.
+The targets are proposals. The baselines above are measurements on the public dev suite; the hidden-split
+baselines are added once Part A is built from Kunal's contexts.
 
 ---
 
