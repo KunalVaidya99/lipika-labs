@@ -108,18 +108,18 @@ Download counts and dates fetched 2026-12-19 from the HF API.
 
 | Model | Params | Licence | 30-day downloads | Last modified | Indian languages | Our measured score |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BAAI/bge-reranker-v2-m3` | 568M | apache-2.0 | 12,781,177 | 2024-06-24 | yes (multilingual) | to be measured (Phase 1 baseline) |
-| `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | apache-2.0 tag (trained on mMARCO, MS MARCO-derived) | 2,034,167 | 2025-04-15 | tag `hi` | to be measured (Phase 1 baseline) |
-| `Alibaba-NLP/gte-multilingual-reranker-base` | 306M | apache-2.0 | 1,710,498 | 2026-11-21 | tag `hi`, 70+ languages | to be measured (Phase 1 baseline) |
-| `Qwen/Qwen3-Reranker-0.6B` | 596M | apache-2.0 | 1,058,723 | 2026-04-16 | 100+ languages (card) | to be measured (Phase 1 baseline) |
-| `jinaai/jina-reranker-v3` | 597M | cc-by-nc-4.0 | 750,056 | 2026-08-10 | multilingual | to be measured (Phase 1 baseline) |
-| `jinaai/jina-reranker-v2-base-multilingual` | 278M | cc-by-nc-4.0 | 725,981 | 2025-10-21 | multilingual, 1024 tokens | to be measured (Phase 1 baseline) |
-| `Horizon-Labs/multilingual-reranker-small` | 141M | apache-2.0 | 167,324 | 2026-11-30 | hi, mr, bn, ta, te, ur (card tags) | to be measured (Phase 1 baseline) |
-| `jinaai/jina-reranker-v3.5` | 597M | cc-by-nc-4.0 | 21,184 | 2026-07-30 | multilingual | to be measured (Phase 1 baseline) |
-| `Horizon-Labs/multilingual-reranker-base` | 308M | apache-2.0 | 1,314 | 2026-11-30 | hi, mr, bn, ta, te, ur | to be measured (Phase 1 baseline) |
-| `quanfire-ai/rerank-gov-indic` | 118M | apache-2.0 | 136 | 2026-08-25 | 15 Indian languages, government press releases, 256 tokens | to be measured (Phase 1 baseline) |
-| `altslate/indic-rerank-small` | 141M | apache-2.0 | 74 (+309 for its `-GGUF` repo) | 2026-11-26 | hi, bn, te + romanised | to be measured (Phase 1 baseline) |
-| `Qwen/Qwen3-Reranker-4B` (teacher candidate, not a size peer) | 4.02B | apache-2.0 | 1,984,558 | 2026-04-16 | 100+ languages | to be measured (Phase 1 baseline) |
+| `BAAI/bge-reranker-v2-m3` | 568M | apache-2.0 | 12,781,177 | 2024-06-24 | yes (multilingual) | macro 0.856, native 0.863, romanised 0.738 (dev, 2026-12-20) |
+| `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | apache-2.0 tag (trained on mMARCO, MS MARCO-derived) | 2,034,167 | 2025-04-15 | tag `hi` | macro 0.822, native 0.820, romanised 0.858 (dev, 2026-12-20) |
+| `Alibaba-NLP/gte-multilingual-reranker-base` | 306M | apache-2.0 | 1,710,498 | 2026-11-21 | tag `hi`, 70+ languages | macro 0.833, native 0.831, romanised 0.862 (dev, 2026-12-20) |
+| `Qwen/Qwen3-Reranker-0.6B` | 596M | apache-2.0 | 1,058,723 | 2026-04-16 | 100+ languages (card) | macro 0.720, native 0.713, romanised 0.847 (dev, 2026-12-20); scored via its sequence-classification conversion `tomaarsen/Qwen3-Reranker-0.6B-seq-cls`, card's prompt |
+| `jinaai/jina-reranker-v3` | 597M | cc-by-nc-4.0 | 750,056 | 2026-08-10 | multilingual | not scored (non-commercial licence; v2 scored as the jina reference) |
+| `jinaai/jina-reranker-v2-base-multilingual` | 278M | cc-by-nc-4.0 | 725,981 | 2025-10-21 | multilingual, 1024 tokens | scoring (first two runs failed on library versions; jina-only rerun 2026-12-20) |
+| `Horizon-Labs/multilingual-reranker-small` | 141M | apache-2.0 | 167,324 | 2026-11-30 | hi, mr, bn, ta, te, ur (card tags) | macro 0.757, native 0.753, romanised 0.831 (dev, 2026-12-20) |
+| `jinaai/jina-reranker-v3.5` | 597M | cc-by-nc-4.0 | 21,184 | 2026-07-30 | multilingual | not scored (non-commercial licence) |
+| `Horizon-Labs/multilingual-reranker-base` | 308M | apache-2.0 | 1,314 | 2026-11-30 | hi, mr, bn, ta, te, ur | macro 0.773, native 0.768, romanised 0.859 (dev, 2026-12-20) |
+| `quanfire-ai/rerank-gov-indic` | 118M | apache-2.0 | 136 | 2026-08-25 | 15 Indian languages, government press releases, 256 tokens | macro 0.724, native 0.724, romanised 0.727 (dev, 2026-12-20) |
+| `altslate/indic-rerank-small` | 141M | apache-2.0 | 74 (+309 for its `-GGUF` repo) | 2026-11-26 | hi, bn, te + romanised | macro 0.783, native 0.781, romanised 0.812 (dev, 2026-12-20) |
+| `Qwen/Qwen3-Reranker-4B` (teacher candidate, not a size peer) | 4.02B | apache-2.0 | 1,984,558 | 2026-04-16 | 100+ languages | not scored (teacher candidate, not a size peer) |
 
 Also found, too small to matter: `Chaitanya30/maatri-hindi-crossencoder` (no licence, 19),
 `ahamad-ai/indicclaimver-fire2026-reranker` (18). Horizon small already has derived models
@@ -224,6 +224,36 @@ Proposals only. All numbers are recomputed by our scorer in Phase 1 before they 
 - ≤ 150M: best of Horizon small, altslate, mMiniLM-L12, quanfire on our dev suite.
 - ≤ 310M: best of Horizon base, gte-multilingual-reranker-base, jina v2 (score only).
 - Reference: bge-reranker-v2-m3 (568M) and Qwen3-Reranker-0.6B.
+
+**Measured on the public dev suite, 2026-12-20** (`runs/baselines/reranker/2026-12-20/table.md`;
+5,283 queries, nDCG@10, Kaggle T4 GPU). "Romanised" is one public set today (rahul27474 Hinglish
+bench); Kunal's hidden Hinglish queries add a second.
+
+| Model | Size | Macro | Native | Romanised | MIRACL hi | IndicQA (11 langs) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `BAAI/bge-reranker-v2-m3` | 568M | 0.856 | 0.863 | 0.738 | 0.757 | 0.853 |
+| `Alibaba-NLP/gte-multilingual-reranker-base` | 306M | 0.833 | 0.831 | 0.862 | 0.714 | 0.822 |
+| `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | 0.822 | 0.820 | 0.858 | 0.678 | 0.810 |
+| `altslate/indic-rerank-small` | 141M | 0.783 | 0.781 | 0.812 | 0.696 | 0.759 |
+| `Horizon-Labs/multilingual-reranker-base` | 308M | 0.773 | 0.768 | 0.859 | 0.725 | 0.722 |
+| `Horizon-Labs/multilingual-reranker-small` | 141M | 0.757 | 0.753 | 0.831 | 0.695 | 0.716 |
+| `tomaarsen/Qwen3-Reranker-0.6B-seq-cls` | 596M | 0.720 | 0.713 | 0.847 | 0.734 | 0.646 |
+| `first-stage` | BM25 | 0.654 | 0.664 | 0.479 | 0.514 | 0.681 |
+
+What this says:
+- **Headroom exists.** The best ≤ 150M model is mMiniLM-L12 (118M) at 0.822 macro, 0.043 below
+  bge-reranker-v2-m3 on native script. Horizon small, the most-downloaded small Indic-capable model,
+  is 0.110 below bge on native script, so drop condition 1 is not met.
+- **The incumbent small models are not the best small models.** mMiniLM-L12 beats Horizon small
+  (0.757) and altslate (0.783). Caveat: mMiniLM was trained on mMARCO
+  (MS MARCO-derived), so its licence for commercial use is unclear even though the repo says apache-2.0.
+- **Romanised queries are bge's weak spot** (0.738 vs 0.862 for gte and 0.858 for mMiniLM). Small models are
+  already fine on this one public set, so a romanised win must be shown on the hidden Hinglish set too.
+- **MIRACL Hindi is the hardest slice for most models** (best 0.757, bge); Qwen3 is the exception (weakest on IndicQA).
+
+**Targets with today's numbers (small, ≤ 150M):** macro ≥ 0.842 (mMiniLM + 0.02); romanised ≥ 0.908
+(mMiniLM + 0.05); native ≥ 0.833 (bge − 0.03); romanised ≥ 0.838 (bge + 0.10, already implied).
+**Base (≤ 310M):** macro ≥ 0.853 (gte + 0.02) and native ≥ 0.853.
 
 **Target to publish, small (≤ 150M).**
 1. Beat the best ≤ 150M model by ≥ 0.02 nDCG@10 on the dev macro average (all languages).
