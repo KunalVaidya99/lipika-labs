@@ -42,3 +42,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: first Kaggle reranker run (T4, 5h38m). Wiki set's own candidate order puts the positive first (first-stage 1.000); Qwen3 near random on native scripts because truncation cut its prompt suffix; jina failed in 39 s.
 - Did: BM25 order for Wiki; document-only truncation for templated models; error tails in run_info; table names its hardware. GLiNER fixed and merged into the PII table. PII card updated with measured baselines.
 - Next: reranker rerun results into the card; Kunal's two hidden-test jobs; Gate 1 review.
+
+## 2026-12-20 — build session (autonomy for the build)
+- Saw: Kunal asked for unattended daily work, reported only when something needs him.
+- Did: docs/BUILD_PROGRAM.md (daily build brief; gates stay hard stops); notify-kunal workflow (issues by github-actions so Kunal gets email); hidden-status workflow (file names only). Opened issue #1 (the two hidden-test jobs). Local scheduled task "lipika-labs-daily-build", 10:00 daily, runs while the laptop is awake with the Claude app open.
+- Next: the daily session picks up the jina-only Kaggle run, Kunal's uploads, then Phase 2 infrastructure.
