@@ -37,7 +37,7 @@ jobs:
           text="[build agent] $BODY"
           if [ -n "$ISSUE" ]; then
             gh issue comment "$ISSUE" -R "$R" --body "$text"
-            [ "$CLOSE" = "true" ] && gh issue close "$ISSUE" -R "$R"
+            if [ "$CLOSE" = "true" ]; then gh issue close "$ISSUE" -R "$R"; fi
           else
             [ -n "$TITLE" ] || { echo "title is required for a new issue"; exit 1; }
             existing=$(gh issue list -R "$R" --state open --label needs-kunal --json number,title \
