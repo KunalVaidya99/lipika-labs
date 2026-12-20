@@ -29,8 +29,7 @@ MODELS = [
 ]
 # Models whose remote code needs an older transformers: run them in a side install.
 OLD_TRANSFORMERS = {"jinaai/jina-reranker-v2-base-multilingual":
-                    "transformers==4.46.3 sentence-transformers==3.3.1 tokenizers==0.20.3 "
-                    "huggingface_hub==0.26.5"}
+                    "transformers==4.46.3 tokenizers==0.20.3 huggingface_hub==0.26.5"}
 OUT = Path("/kaggle/working/results")
 SUITE = Path("/tmp/suite")  # outside /kaggle/working so it is not downloaded as output
 

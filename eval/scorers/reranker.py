@@ -75,9 +75,36 @@ FORMATS = {
 }
 
 
+# Models scored with their own remote `compute_score` (as on their card), not sentence-transformers:
+# their remote code needs an older transformers, and old sentence-transformers clashes with new datasets.
+COMPUTE_SCORE = {"jinaai/jina-reranker-v2-base-multilingual"}
+
+
+def _load_compute_score(name: str, max_length: int, fp16: bool):
+    import torch
+    from transformers import AutoModelForSequenceClassification
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    half = fp16 and device == "cuda"
+    m = AutoModelForSequenceClassification.from_pretrained(
+        name, trust_remote_code=True, torch_dtype=torch.float16 if half else torch.float32).to(device).eval()
+
+    def fn(q, docs):
+        with torch.no_grad():
+            scores = m.compute_score([[q, d] for d in docs], max_length=max_length,
+                                     batch_size=64 if device == "cuda" else 32)
+        scores = [float(x) for x in (scores if isinstance(scores, list) else [scores])]
+        if any(math.isnan(x) or math.isinf(x) for x in scores):
+            raise RuntimeError(f"{name} returned NaN/inf scores on {device}: refusing to score")
+        return scores
+    return fn, {"params": sum(p.numel() for p in m.parameters()), "device": device,
+                "dtype": "float16" if half else "float32"}
+
+
 def load_model(name: str, max_length: int, fp16: bool = True):
     if name == "first-stage":
         return lambda q, docs: [-i for i in range(len(docs))], {}
+    if name in COMPUTE_SCORE:
+        return _load_compute_score(name, max_length, fp16)
     import torch
     from sentence_transformers import CrossEncoder
     device = ("cuda" if torch.cuda.is_available()
