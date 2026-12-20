@@ -76,6 +76,23 @@ attempts did not solve; a §9 decision. Format (brief §9): what is needed, why,
 recommendation, what the agent does meanwhile. One issue per topic; never re-ask an open question;
 check open issues first so the same thing is not raised twice.
 
+### How to write anything Kunal reads (issues, gate reviews, reports)
+Kunal, 2026-12-20: reports must be very easy to understand, give more context, and avoid jargon.
+- **Start with one sentence**: what happened, and what you need from him (or "nothing").
+- **Give the context first**: what the thing is and why it matters, as if he has not seen the
+  project for two weeks. Example: not "Gate 1 ready", but "The two test sets and the comparison
+  with existing models are done. Your approval is the last step before we start training our own model."
+- **Plain words, not internal labels.** Do not write "R1-C", "P3", "Phase 2", "Gate 2", "[P] paths",
+  "macro nDCG@10", "dev split" or "suite" on their own. If a term is needed, explain it the first time
+  in a few words, e.g. "nDCG@10 (a 0-to-1 score for how well the right answer is ranked near the
+  top; higher is better)".
+- **Show a real example** before a table: one real query and what each model ranked first, or one
+  message and what each detector found. Never an example from a hidden test set.
+- **Numbers with meaning**: say what a number is good or bad compared with, e.g. "0.82, which is
+  0.04 below the best large model and 0.07 above the most-downloaded small one".
+- **Say what he needs to do** as numbered steps with links, and how long it takes. If nothing, say so.
+- Short: one screen if possible. Only what he needs; no extra sections.
+
 ## 6. End of session
 Append to `state/journal.md`: `## YYYY-MM-DD — daily build session` with Saw / Did / Next lines.
 Update `state/tasks.json`. Commit and push. Stop.
