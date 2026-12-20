@@ -1,0 +1,74 @@
+{
+ "started": "2026-12-20T01:48:37Z",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "sentence_transformers": "6.3.0",
+ "datasets": "5.2.0",
+ "gpu": "Tesla T4",
+ "models": {
+  "first-stage": {
+   "rc": 0,
+   "seconds": 3
+  },
+  "cross-encoder/ms-marco-MiniLM-L6-v2": {
+   "rc": 0,
+   "seconds": 315
+  },
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+   "rc": 0,
+   "seconds": 481
+  },
+  "Horizon-Labs/multilingual-reranker-small": {
+   "rc": 0,
+   "seconds": 1171
+  },
+  "Horizon-Labs/multilingual-reranker-base": {
+   "rc": 0,
+   "seconds": 2213
+  },
+  "altslate/indic-rerank-small": {
+   "rc": 0,
+   "seconds": 1154
+  },
+  "quanfire-ai/rerank-gov-indic": {
+   "rc": 0,
+   "seconds": 479
+  },
+  "Alibaba-NLP/gte-multilingual-reranker-base": {
+   "rc": 0,
+   "seconds": 1473
+  },
+  "jinaai/jina-reranker-v2-base-multilingual": {
+   "rc": 1,
+   "seconds": 30,
+   "error_tail": [
+    "  File \"/tmp/side/sentence_transformers/cross_encoder/CrossEncoder.py\", line 18, in <module>",
+    "    from sentence_transformers.evaluation.SentenceEvaluator import SentenceEvaluator",
+    "  File \"/tmp/side/sentence_transformers/evaluation/__init__.py\", line 9, in <module>",
+    "    from .NanoBEIREvaluator import NanoBEIREvaluator",
+    "  File \"/tmp/side/sentence_transformers/evaluation/NanoBEIREvaluator.py\", line 11, in <module>",
+    "    from sentence_transformers import SentenceTransformer",
+    "  File \"/tmp/side/sentence_transformers/SentenceTransformer.py\", line 33, in <module>",
+    "    from sentence_transformers.model_card import SentenceTransformerModelCardData, generate_model_card",
+    "  File \"/tmp/side/sentence_transformers/model_card.py\", line 35, in <module>",
+    "    from datasets import Dataset, DatasetDict, IterableDataset, Value",
+    "  File \"/usr/local/lib/python3.13/dist-packages/datasets/__init__.py\", line 17, in <module>",
+    "    from .arrow_dataset import Column, Dataset",
+    "  File \"/usr/local/lib/python3.13/dist-packages/datasets/arrow_dataset.py\", line 74, in <module>",
+    "    from huggingface_hub.errors import BucketNotFoundError",
+    "ImportError: cannot import name 'BucketNotFoundError' from 'huggingface_hub.errors' (/tmp/side/huggingface_hub/errors.py)"
+   ]
+  },
+  "BAAI/bge-reranker-v2-m3": {
+   "rc": 0,
+   "seconds": 2852
+  },
+  "tomaarsen/Qwen3-Reranker-0.6B-seq-cls": {
+   "rc": 0,
+   "seconds": 8839
+  }
+ },
+ "suite_sha256": "2299570e6909aa64255a59fc63ef0807ea9d81de1baebf276ffc9062605e4d36",
+ "suite_matches_committed_manifest": false,
+ "finished": "2026-12-20T07:07:24Z"
+}
