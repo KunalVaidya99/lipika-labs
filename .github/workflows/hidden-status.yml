@@ -1,0 +1,32 @@
+# [P] protected. Lists the FILE NAMES (never contents) in the private hidden-test datasets, so the
+# daily build session can see whether Kunal has uploaded his sheet or contexts.
+name: hidden-status
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q huggingface_hub
+      - run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          for repo in ("lipika-labs/reranker-hidden", "lipika-labs/pii-hidden"):
+              try:
+                  info = api.repo_info(repo, repo_type="dataset")
+                  files = sorted(api.list_repo_files(repo, repo_type="dataset"))
+                  print(f"{repo} private={info.private} files={files}")
+              except Exception as e:
+                  print(f"{repo} not found ({type(e).__name__})")
+          EOF

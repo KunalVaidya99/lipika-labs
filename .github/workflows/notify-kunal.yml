@@ -1,0 +1,50 @@
+# Opens, comments on or closes a needs-kunal issue as github-actions[bot], so Kunal gets an
+# email. The daily build session uses this instead of writing issues with Kunal's own token.
+name: notify-kunal
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "New issue title (leave empty when commenting on an existing issue)"
+        default: ""
+      body:
+        description: "Issue or comment text"
+        required: true
+      issue:
+        description: "Existing issue number to comment on (empty = open a new issue)"
+        default: ""
+      close:
+        description: "true = close the issue after commenting"
+        default: "false"
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          ISSUE: ${{ inputs.issue }}
+          CLOSE: ${{ inputs.close }}
+        run: |
+          gh label create needs-kunal -R "$R" --color D93F0B --description "The build agent needs Kunal" 2>/dev/null || true
+          text="[build agent] $BODY"
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" -R "$R" --body "$text"
+            [ "$CLOSE" = "true" ] && gh issue close "$ISSUE" -R "$R"
+          else
+            [ -n "$TITLE" ] || { echo "title is required for a new issue"; exit 1; }
+            existing=$(gh issue list -R "$R" --state open --label needs-kunal --json number,title \
+                       --jq ".[] | select(.title == env.TITLE) | .number" | head -1)
+            if [ -n "$existing" ]; then
+              echo "Issue #$existing already open with this title; not opening a duplicate."
+            else
+              gh issue create -R "$R" --title "$TITLE" --body "$text" --label needs-kunal
+            fi
+          fi
