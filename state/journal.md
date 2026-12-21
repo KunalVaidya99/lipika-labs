@@ -52,3 +52,9 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: Kunal asked the lab to write the hidden examples itself (decision D2).
 - Did: hidden-generate workflow: Claude Opus 5.5 inside CI wrote 120 romanised Hindi questions (119 passed the second check) and 60 PII messages (all passed code checks, 360 test docs after filling). Never printed; cost USD 0.40. Issue #1 closed. D2 recorded with its limits.
 - Next (daily session): score the baselines on the hidden sets (aggregates only), write docs/gate1_review.md in plain words, open the Gate 1 issue.
+
+## 2026-12-21 — daily build session (written afterwards by the build chat; the session ended early)
+- Did: hidden-baselines-pii workflow (scorer writes aggregates only; report refuses per-document rows). Ran it: 12 models on the 360 private messages, table in runs/hidden/pii/2026-12-21/.
+- Saw: on the private test CobuildX 58M and altslate small tie at 0.887 exact F1; Chitragupta 0.873; GLiNER2 0.757; Presidio 0.433. CobuildX's lead on the public test (its own dataset) is gone. False-alarm rates rest on only 36 no-PII messages, so they move in steps of about 0.03.
+- Problem: the session stopped with an execution error at 11:23 after the commit, before this entry; nothing was lost (work was committed and CI finished).
+- Next: reranker baselines on the private tests (Kaggle GPU, aggregates only), then docs/gate1_review.md and the Gate 1 email.
