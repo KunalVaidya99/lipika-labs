@@ -1,0 +1,142 @@
+# [P] protected. Scores the open PII models on the PRIVATE hidden test (lipika-labs/pii-hidden,
+# suite_a.jsonl) for the Gate 1 review. The documents never leave the runner: the HF token is
+# given only to the download step (model code from other people runs later without it), the
+# scorer writes aggregate numbers only (--aggregate-only), its output goes to a log that is never
+# printed (on failure only the exception class is shown), and the suite file is deleted before
+# the artifact upload. The last job commits the aggregate table to runs/hidden/pii/<date>/.
+name: hidden-baselines-pii
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated models to score (empty = all)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-baselines-pii
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        model:
+          - presidio-india
+          - LatentAILabs/chitragupta-pii-indic
+          - altslate/indic-pii-redactor-small
+          - altslate/indic-pii-redactor-base
+          - CobuildX-AI/cbx-indic-pii-extractor-58M
+          - CobuildX-AI/cbx-indic-pii-extractor-17M
+          - plingampally/meridianpii-hi-v2
+          - rotalabs/sakshi-pii-in
+          - Horizon-Labs/pii-redactor-small
+          - fastino/gliner2-privacy-filter-PII-multi
+          - urchade/gliner_multi_pii-v1
+          - ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii
+    steps:
+      - name: Skip models not asked for
+        env:
+          ONLY: ${{ inputs.only }}
+          MODEL: ${{ matrix.model }}
+        run: |
+          if [ -n "$ONLY" ] && ! echo ",$ONLY," | grep -qF ",$MODEL,"; then echo "SKIP=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v4
+        if: env.SKIP != '1'
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with: {python-version: "3.12"}
+      - name: Download the hidden suite (token only here)
+        if: env.SKIP != '1'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python - <<'EOF'
+          import hashlib, json, os
+          from huggingface_hub import HfApi, hf_hub_download
+          repo = "lipika-labs/pii-hidden"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          assert api.repo_info(repo, repo_type="dataset").private, "hidden dataset must be private"
+          d = os.path.join(os.environ["RUNNER_TEMP"], "hidden")
+          p = hf_hub_download(repo, "suite_a.jsonl", repo_type="dataset", local_dir=d, token=os.environ["HF_TOKEN"])
+          want = json.load(open("eval/manifests/pii_hidden_a.json"))["sha256"]
+          got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+          assert got == want, "hidden suite does not match its manifest"
+          print("hidden suite ok, sha256", got[:12])
+          EOF
+          rm -rf ~/.cache/huggingface/token
+      - name: Install
+        if: env.SKIP != '1'
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          pip install pyyaml numpy huggingface_hub
+          if [ "$MODEL" = "presidio-india" ]; then
+            pip install $(python eval/scorers/pii.py --print-pip "$MODEL")
+            python -m spacy download en_core_web_lg
+          else
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+            pip install transformers safetensors
+            extra=$(python eval/scorers/pii.py --print-pip "$MODEL")
+            if [ -n "$extra" ]; then pip install $extra --extra-index-url https://download.pytorch.org/whl/cpu; fi
+          fi
+      - name: Score (numbers only; the log is never printed)
+        if: env.SKIP != '1'
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          mkdir -p out
+          safe=$(echo "$MODEL" | tr '/,' '__')
+          echo "SAFE=$safe" >> "$GITHUB_ENV"
+          log="$RUNNER_TEMP/score.log"
+          if python eval/scorers/pii.py --suite "$RUNNER_TEMP/hidden/suite_a.jsonl" --model "$MODEL" \
+               --aggregate-only --out "out/$safe.json" > "$log" 2>&1; then
+            python -c "import json,sys; r=json.load(open('out/$safe.json')); assert 'per_doc' not in r; print({k: r[k] for k in ('model','docs_scored','f1_exact','false_alarm_rate')})"
+          else
+            echo "scorer failed: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1)"
+            rm -rf "$RUNNER_TEMP/hidden" "$log" out
+            exit 1
+          fi
+          rm -rf "$RUNNER_TEMP/hidden" "$log"
+      - uses: actions/upload-artifact@v4
+        if: env.SKIP != '1'
+        with: {name: "hidden-${{ env.SAFE }}", path: out, retention-days: 7}
+
+  collect:
+    needs: score
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hidden-*", path: scores}
+      - name: Report (refuses any per-document rows)
+        run: |
+          day=$(date -u +%F)
+          dir=runs/hidden/pii/$day
+          [ -n "${{ inputs.only }}" ] && dir=$dir-subset
+          mkdir -p scores
+          python eval/pii/report.py --results scores --manifest eval/manifests/pii_hidden_a.json --out "$dir"
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$DIR"
+          git commit -m "CI: PII baselines on the hidden test ($DIR)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

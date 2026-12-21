@@ -230,6 +230,30 @@ def test_report_merge_marks_incomplete_and_recomputes(tmp_path):
     assert md.index("`m/a`") < md.index("`m/b`")
 
 
+def test_hidden_report_uses_summaries_only_and_refuses_rows(tmp_path):
+    rows = [_row([(0, 5, "PERSON")], [(0, 5, "PERSON")], set_="pii_hidden_a", doc="1"),
+            _row([], [], set_="pii_hidden_a", doc="2")]
+    full = {"model": "m/a", "sets": "all", "seconds": 2.0, "params": 17e6, "limit": 0, "suite": "/tmp/x.jsonl",
+            "suite_sha256": "abc", "docs_scored": 2, **sc.summarise(rows, HR, LABELS, 0), "per_doc": rows}
+    agg = sc.aggregate_only(full)
+    assert "per_doc" not in agg and "suite" not in agg and agg["aggregate_only"]
+    d = tmp_path / "res"; d.mkdir()
+    (d / "a.json").write_text(json.dumps(agg))
+    cfg = {**CFG, "models": {"m/a": {}, "m/b": {}}, "skipped": {}}
+    man = {"suite": "pii_hidden_a", "version": 1, "docs": 2, "no_pii_docs": 1, "sha256": "f" * 64}
+    out = tmp_path / "out"; out.mkdir()
+    res = report.merge(sorted(d.glob("*.json")), {"pii_hidden_a"}, cfg, 0)
+    assert res["m/a"]["complete"] and res["m/a"]["f1_exact"] == 1.0
+    report.hidden_report(man, res, cfg, out)
+    md = (out / "table.md").read_text()
+    assert "`m/a`" in md and "`m/b` (missing" in md and "IndicPIIDetX" not in md
+    written = json.loads((out / "results.json").read_text())
+    assert written["aggregate_only"] and "per_doc" not in json.dumps(written)
+    (d / "b.json").write_text(json.dumps({**full, "model": "m/b"}))          # rows must never pass
+    with pytest.raises(SystemExit):
+        report.hidden_report(man, report.merge(sorted(d.glob("*.json")), {"pii_hidden_a"}, cfg, 0), cfg, out)
+
+
 def test_nan_output_is_an_error():
     torch = pytest.importorskip("torch")
 

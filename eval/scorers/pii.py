@@ -519,6 +519,14 @@ def score_docs(docs: list[dict], run, mcfg: dict, pmap=None, batch: int = 16) ->
     return rows
 
 
+def aggregate_only(result: dict) -> dict:
+    """Hidden tests: keep only numbers. Per-document rows (offsets, predictions) and the suite's
+    local path are dropped, so the file can leave the runner as a CI artifact."""
+    out = {k: v for k, v in result.items() if k not in ("per_doc", "suite")}
+    out["aggregate_only"] = True
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite")
@@ -528,6 +536,8 @@ def main() -> None:
     ap.add_argument("--sets", default="", help="comma-separated set names (shards); default all")
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--print-pip", metavar="MODEL", help="print extra pip packages for MODEL and exit")
+    ap.add_argument("--aggregate-only", action="store_true",
+                    help="hidden tests: write the summary only (no per-document rows, no suite path)")
     a = ap.parse_args()
     cfg = load_config()
     if a.print_pip:
@@ -552,6 +562,8 @@ def main() -> None:
               "docs_per_second": round(len(rows) / secs, 2) if secs else None,
               "sets": a.sets or "all", "limit": a.limit, "machine": platform.platform(),
               **summarise(rows, cfg["high_risk"], cfg["labels"], a.bootstrap), "per_doc": rows}
+    if a.aggregate_only:
+        result = aggregate_only(result)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
     print(json.dumps({k: result[k] for k in ("model", "device", "docs_scored", "f1_exact", "f1_overlap",

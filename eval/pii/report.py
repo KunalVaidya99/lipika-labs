@@ -32,8 +32,12 @@ sc = _scorer()
 def merge(files: list[Path], expected_sets: set[str], cfg: dict, n_boot: int = 1000) -> dict:
     by_model: dict[str, dict] = defaultdict(lambda: {"rows": {}, "shards": set(), "seconds": 0.0, "info": {},
                                                     "suite_sha256": set(), "limited": False})
+    summaries: dict[str, dict] = {}
     for f in files:
         r = json.loads(f.read_text(encoding="utf-8"))
+        if r.get("aggregate_only") and "model" in r:  # hidden tests: one shard per model, summary only
+            summaries[r["model"]] = r
+            continue
         if "per_doc" not in r or "model" not in r:
             continue
         m = by_model[r["model"]]
@@ -55,16 +59,29 @@ def merge(files: list[Path], expected_sets: set[str], cfg: dict, n_boot: int = 1
                      "docs": len(rows),
                      "docs_per_second": round(len(rows) / m["seconds"], 2) if m["seconds"] else None,
                      **sc.summarise(rows, cfg["high_risk"], cfg["labels"], n_boot)}
-    return out
+    for name, r in sorted(summaries.items()):
+        if name in out:
+            continue
+        shards = set(r["sets"].split(",")) if r["sets"] != "all" else set(expected_sets)
+        out[name] = {k: v for k, v in r.items() if k not in ("model", "sets", "limit", "seconds",
+                                                             "docs_scored", "suite_sha256", "aggregate_only")}
+        out[name].update({"complete": expected_sets <= shards, "missing_sets": sorted(expected_sets - shards),
+                          "limited": bool(r.get("limit")), "suite_sha256": [r.get("suite_sha256")],
+                          "docs": r.get("docs_scored"), "aggregate_only": True})
+    return dict(sorted(out.items()))
 
 
 def _f(x) -> str:
     return "–" if x is None else f"{x:.3f}"
 
 
-def table(results: dict, cfg: dict) -> str:
+DEV_SETS = {"indicpiidetx": "IndicPIIDetX", "indiapii": "IndiaPII", "ylemis": "Ylemis"}
+
+
+def table(results: dict, cfg: dict, sets: dict | None = None) -> str:
+    sets = DEV_SETS if sets is None else sets
     cols = ["Model", "Params", "Exact F1 [95% CI]", "Overlap F1", "High-risk R", "Char R", "False alarm",
-            "IndicPIIDetX", "IndiaPII", "Ylemis", "Devanagari", "Hinglish", "English", "Mixed", "Docs/s"]
+            *sets.values(), "Devanagari", "Hinglish", "English", "Mixed", "Docs/s"]
     lines = ["| " + " | ".join(cols) + " |", "|" + " --- |" * len(cols)]
     rows = sorted(results.items(), key=lambda kv: (not kv[1]["complete"], -(kv[1]["f1_exact"] or 0)))
     for name, r in rows:
@@ -79,10 +96,10 @@ def table(results: dict, cfg: dict) -> str:
         lines.append("| " + " | ".join([
             f"`{name}`{flag}", p, head, o("f1_overlap"), o("high_risk_recall_exact"), o("char_redaction_recall"),
             o("false_alarm_rate"),
-            *[_f(bs.get(s, {}).get("f1_exact")) for s in ("indicpiidetx", "indiapii", "ylemis")],
+            *[_f(bs.get(s, {}).get("f1_exact")) for s in sets],
             *[_f(bk.get(s, {}).get("f1_exact")) if ok else "–"
               for s in ("Devanagari", "Latin-Hinglish", "Latin-English", "mixed")],
-            str(r["docs_per_second"] or "–")]) + " |")
+            str(r.get("docs_per_second") or "–")]) + " |")
     missing = [m for m in cfg.get("models", {}) if m not in results]
     for m in missing:
         lines.append(f"| `{m}` (missing: no shard returned; the job failed or was not run) |" + " – |" * (len(cols) - 1))
@@ -103,6 +120,29 @@ def label_table(results: dict, cfg: dict) -> str:
     return "\n".join(lines)
 
 
+def hidden_report(manifest: dict, results: dict, cfg: dict, out: Path) -> None:
+    """Hidden suite: every model must have come in aggregate-only (no per-document rows)."""
+    leaked = [m for m, r in results.items() if not r.get("aggregate_only")]
+    if leaked:
+        raise SystemExit(f"hidden suite results must be aggregate-only; per-document rows from {leaked}")
+    (out / "results.json").write_text(json.dumps(
+        {"suite": manifest["suite"], "suite_sha256": manifest["sha256"], "suite_version": manifest["version"],
+         "docs": manifest["docs"], "aggregate_only": True,
+         "metric": "entity-level typed micro F1, exact character spans (primary); see eval/scorers/pii.py",
+         "note": sc.NOTE_UNMAPPED, "models": results,
+         "missing": [m for m in cfg.get("models", {}) if m not in results],
+         "skipped": cfg.get("skipped") or {}}, indent=1, ensure_ascii=False) + "\n")
+    (out / "table.md").write_text(
+        f"# PII baselines — hidden suite {manifest['suite']} v{manifest['version']} ({manifest['sha256'][:12]})\n\n"
+        f"{manifest['docs']} private documents ({manifest.get('no_pii_docs', '?')} with no personal details). "
+        "Only these numbers leave the CI runner; the documents are never printed. Columns as in the dev "
+        "table: exact F1 with 95% bootstrap interval, overlap F1, high-risk recall, character recall, false "
+        "alarm rate, exact F1 by script. " + sc.NOTE_UNMAPPED + " Scored on a GitHub Actions CPU runner.\n\n"
+        + table(results, cfg, sets={}) + "\n\n## Exact F1 by label (complete models)\n\n"
+        + label_table(results, cfg) + "\n")
+    print(table(results, cfg, sets={}))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", required=True)
@@ -112,10 +152,14 @@ def main() -> None:
     a = ap.parse_args()
     manifest = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
     cfg = sc.load_config()
-    expected = set(manifest["sets"])
-    results = merge(sorted(Path(a.results).rglob("*.json")), expected, cfg, a.bootstrap)
+    results_files = sorted(Path(a.results).rglob("*.json"))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    if "sets" not in manifest:  # a hidden suite: one set, numbers only
+        hidden_report(manifest, merge(results_files, {manifest["suite"]}, cfg, a.bootstrap), cfg, out)
+        return
+    expected = set(manifest["sets"])
+    results = merge(results_files, expected, cfg, a.bootstrap)
     (out / "results.json").write_text(json.dumps(
         {"suite_sha256": manifest["sha256"], "suite_version": manifest["version"],
          "cap_per_set": manifest["cap_per_set"],
