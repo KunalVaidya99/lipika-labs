@@ -54,5 +54,19 @@
   "area": "all",
   "status": "done",
   "notes": "Dev baselines: PII 12 models, reranker 11 models, in both cards. Next: baselines on the hidden sets (aggregates only), then the Gate 1 review."
+ },
+ {
+  "id": "P1-09",
+  "title": "Score open alternatives on the private tests",
+  "area": "all",
+  "status": "in_progress",
+  "notes": "PII done (runs/hidden/pii/2026-12-22, corrected intervals). Reranker: CI run 50974287921 started 2026-12-22; it commits runs/hidden/reranker/<date>/. If a model is missing or incomplete, re-run hidden-baselines-reranker with only=<model>."
+ },
+ {
+  "id": "P1-10",
+  "title": "Gate 1 review document and issue",
+  "area": "all",
+  "status": "todo",
+  "notes": "docs/gate1_review.md in plain words (BUILD_PROGRAM section 5). Must raise: PII private test too small for the +0.02 and false-alarm targets (discovery/pii.md); more messages need paid model calls, so Kunal's go-ahead; hidden text is AI-written; MIRACL training questions are public, so existing rerankers may have trained on them."
  }
 ]

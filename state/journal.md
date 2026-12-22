@@ -63,3 +63,9 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Wrong: "CobuildX's lead on the public test is gone". Chitragupta led the public test overall (0.897; CobuildX 58M 0.874). CobuildX 58M led only on IndicPIIDetX, its own team's set (0.876 vs 0.864).
 - Wrong: "false-alarm rates move in steps of about 0.03". The 36 no-PII documents are 6 messages repeated 6 times (no slots to fill), so there are only 6 distinct ones and rates move in steps of 1/6. Every measured rate is a multiple of 1/6. This is too few to test the "false alarms <= 15%" target.
 - Also check: the 360 documents come from 60 messages x 6 fills. If the 95% intervals resample documents rather than messages, they are too narrow. Fix both (more distinct no-PII messages; resample by message) before using this test for a Gate 1 target.
+
+## 2026-12-22 — daily build session
+- Saw: no open issues, no instructions from Kunal, no failed runs. The 22 Dec corrections were right: the PII intervals resampled the 360 documents, not the 60 messages.
+- Did: PII intervals now resample whole messages; re-ran the private PII test (scores unchanged, intervals about twice as wide; use runs/hidden/pii/2026-12-22, not 2026-12-21). Built hidden-baselines-reranker (group sums only, planted per-question rows are refused, tests added) and started it: CI run 50974287921, 11 models in 30 jobs. It runs on GitHub's CPU machines, not Kaggle as planned, so the private questions are not copied to another service. Kaggle GPU hours: 0.
+- Finding: 60 distinct messages (6 without personal details) are too few for the PII targets (lead of 0.02, false alarms <= 15%). Written into discovery/pii.md as a Gate 1 question. More messages need paid model calls, so nothing was generated.
+- Next: read run 50974287921 (not finished when this was written), add its table to discovery/reranker.md, write docs/gate1_review.md, open the Gate 1 issue.

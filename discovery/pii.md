@@ -388,8 +388,28 @@ So the target stands: on the hidden test, beat CobuildX 58M by 0.02 with non-ove
 - Median CPU latency ≤ 20 ms per ≤ 128-token message (ONNX int8).
 - Ships with a working Presidio recognizer and a test that runs it.
 
-The targets are proposals. The baselines above are measurements on the public dev suite; the hidden-split
-baselines are added once Part A is built from Kunal's contexts.
+The targets are proposals. The table above is measured on the public test.
+
+**Private test, measured 2026-12-22** (`runs/hidden/pii/2026-12-22/table.md`; 60 messages written by an
+AI model, each filled 6 times with invented details = 360 documents):
+
+| Model | Size | Exact F1 [95% CI] | High-risk recall |
+| --- | --- | --- | --- |
+| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | 0.887 [0.848, 0.923] | 0.942 |
+| `altslate/indic-pii-redactor-small` | 141M | 0.887 [0.833, 0.931] | 0.981 |
+| `LatentAILabs/chitragupta-pii-indic` | 559M | 0.873 [0.817, 0.922] | 0.978 |
+| `altslate/indic-pii-redactor-base` | 308M | 0.868 [0.820, 0.913] | 1.000 |
+| Presidio with India recognizers | – | 0.433 [0.366, 0.509] | 0.683 |
+
+- The first four cannot be told apart on this test: their intervals overlap almost entirely.
+- **The private test is too small for the targets above.** The best models' intervals are about ±0.04
+  to ±0.05 wide. A 0.02 lead with non-overlapping intervals needs about ±0.01, which is roughly 800 or
+  more distinct messages (estimate: interval width shrinks with the square root of the message count).
+  Comparing two models message by message would need fewer; how many was not worked out.
+- **False alarms cannot be judged on it.** Only 6 distinct messages have no personal details, so one
+  message moves the rate by 0.17. The 15% target needs many more such messages.
+- Open question for the Gate 1 review: write more messages (needs Kunal's go-ahead for paid model calls;
+  the first 60 cost USD 0.12) or loosen the target.
 
 ---
 
