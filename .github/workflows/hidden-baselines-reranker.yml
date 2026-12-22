@@ -1,0 +1,144 @@
+# [P] protected. Scores the open rerankers on the PRIVATE hidden tests (lipika-labs/reranker-hidden:
+# suite.jsonl and hinglish_suite.jsonl) for the Gate 1 review. Same rules as hidden-baselines-pii:
+# the HF token is given only to the download step (model code from other people runs later without
+# it), the scorer writes group sums only (--aggregate-only), its log is never printed (on failure
+# only the exception class), and the suites are deleted before the artifact upload. Runs on CPU so
+# the private text is not copied to another service; slow models are split into parts.
+name: hidden-baselines-reranker
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated models to score (empty = all)"
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-baselines-reranker
+  cancel-in-progress: false
+
+env:
+  ALL_MODELS: "first-stage=1 cross-encoder/ms-marco-MiniLM-L6-v2=1 cross-encoder/mmarco-mMiniLMv2-L12-H384-v1=1 quanfire-ai/rerank-gov-indic=1 Horizon-Labs/multilingual-reranker-small=2 Horizon-Labs/multilingual-reranker-base=3 altslate/indic-rerank-small=2 Alibaba-NLP/gte-multilingual-reranker-base=2 jinaai/jina-reranker-v2-base-multilingual=3 BAAI/bge-reranker-v2-m3=6 tomaarsen/Qwen3-Reranker-0.6B-seq-cls=8"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      models: ${{ steps.p.outputs.models }}
+    steps:
+      - id: p
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          only = {m for m in os.environ["ONLY"].split(",") if m}
+          rows, models = [], []
+          for x in os.environ["ALL_MODELS"].split():
+              m, n = x.rsplit("=", 1)
+              if only and m not in only:
+                  continue
+              models.append(m)
+              rows += [{"model": m, "part": f"{i}/{n}"} for i in range(int(n))]
+          print("matrix=" + json.dumps({"include": rows}))
+          print("models=" + ",".join(models))
+          EOF
+
+  score:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          if [ "$MODEL" = "jinaai/jina-reranker-v2-base-multilingual" ]; then
+            # its remote code needs an older transformers (same versions as the public-test run)
+            pip install -q "transformers==4.46.3" "tokenizers==0.20.3" "huggingface_hub==0.26.5" einops numpy
+          else
+            pip install -q transformers "sentence-transformers>=5" einops huggingface_hub
+          fi
+      - name: Download the hidden suites (token only here)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import hashlib, json, os
+          from huggingface_hub import HfApi, hf_hub_download
+          repo, tok = "lipika-labs/reranker-hidden", os.environ["HF_TOKEN"]
+          assert HfApi(token=tok).repo_info(repo, repo_type="dataset").private, "hidden dataset must be private"
+          d = os.path.join(os.environ["RUNNER_TEMP"], "hidden")
+          for name, man in (("suite.jsonl", "reranker_hidden"), ("hinglish_suite.jsonl", "reranker_hinglish_hidden")):
+              p = hf_hub_download(repo, name, repo_type="dataset", local_dir=d, token=tok)
+              want = json.load(open(f"eval/manifests/{man}.json"))["sha256"]
+              got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+              assert got == want, f"{name} does not match its manifest"
+              print(name, "ok, sha256", got[:12])
+          EOF
+          rm -rf ~/.cache/huggingface/token
+      - name: Score (numbers only; the log is never printed)
+        env:
+          MODEL: ${{ matrix.model }}
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p out
+          safe=$(echo "$MODEL-$PART" | tr '/,' '__')
+          echo "SAFE=$safe" >> "$GITHUB_ENV"
+          h="$RUNNER_TEMP/hidden"; log="$RUNNER_TEMP/score.log"
+          if python eval/scorers/reranker.py --suite "$h/suite.jsonl" "$h/hinglish_suite.jsonl" \
+               --model "$MODEL" --part "$PART" --aggregate-only --out "out/$safe.json" > "$log" 2>&1; then
+            echo "scored $MODEL part $PART"
+          else
+            echo "scorer failed: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1)"
+            rm -rf "$h" "$log" out
+            exit 1
+          fi
+          rm -rf "$h" "$log"
+      - uses: actions/upload-artifact@v4
+        with: {name: "hidden-${{ env.SAFE }}", path: out, retention-days: 7}
+
+  collect:
+    needs: [plan, score]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hidden-*", path: scores}
+      - name: Report (refuses anything but group sums)
+        env:
+          ONLY: ${{ inputs.only }}
+          MODELS: ${{ needs.plan.outputs.models }}
+        run: |
+          dir=runs/hidden/reranker/$(date -u +%F)
+          [ -n "$ONLY" ] && dir=$dir-subset
+          mkdir -p scores
+          python eval/reranker/hidden_report.py --results scores --models "$MODELS" --out "$dir"
+          echo "DIR=$dir" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$DIR"
+          git commit -m "CI: reranker baselines on the hidden tests ($DIR)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

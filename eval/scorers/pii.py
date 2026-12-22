@@ -24,7 +24,9 @@ Metrics (micro over spans; one-to-one matching, largest overlap first):
   char_redaction_recall: share of gold non-space characters covered by any prediction, any label;
   false_alarm_rate: share of docs with no PII (no gold, no ignore) that get a counted prediction;
   hard_negative_flag_rate: share of labelled hard negatives hit by a counted prediction;
-  95% bootstrap intervals (documents resampled, seeded) for the headline numbers.
+  95% bootstrap intervals (seeded) for the headline numbers. Documents are resampled, except in
+  the hidden suite: its documents are 60 messages filled 6 times each, so whole messages are
+  resampled (treating the 6 copies as independent would make the intervals too narrow).
 
 Usage: python eval/scorers/pii.py --suite data/eval/pii_dev/suite.jsonl --model MODEL --out results.json
            [--sets indicpiidetx,ylemis] [--limit N] [--bootstrap 1000]
@@ -231,14 +233,29 @@ def _headline(stats: list[dict]) -> dict:
 CI_KEYS = ("f1_exact", "f1_overlap", "high_risk_recall_exact", "char_redaction_recall", "false_alarm_rate")
 
 
-def bootstrap(stats: list[dict], n: int, seed: int = 0) -> dict:
-    """95% percentile intervals of the headline numbers, documents resampled with replacement."""
+FILLED_SETS = {"pii_hidden_a"}  # doc_id "a012-3" = message a012, fill 3
+
+
+def message_id(row: dict) -> tuple:
+    """What counts as one independent example: the message in filled suites, else the document."""
+    d = row["doc_id"]
+    return (row["set"], d.rsplit("-", 1)[0] if row["set"] in FILLED_SETS else d)
+
+
+def bootstrap(stats: list[dict], n: int, seed: int = 0, clusters: list | None = None) -> dict:
+    """95% percentile intervals of the headline numbers. Clusters (default: each document is its
+    own) are resampled whole, with replacement."""
     if not n or not stats:
         return {}
     import numpy as np
     cols = ("tp_x", "tp_o", "np", "ng", "hr_x", "hr_ng", "ch_cov", "ch_tot", "nopii", "flag")
     a = np.array([[int(s[c]) for c in cols] for s in stats], dtype=np.int64)
-    idx = np.random.default_rng(seed).integers(0, len(stats), size=(n, len(stats)))
+    if clusters is not None and len(set(clusters)) < len(stats):
+        order = {c: i for i, c in enumerate(dict.fromkeys(clusters))}
+        summed = np.zeros((len(order), len(cols)), dtype=np.int64)
+        np.add.at(summed, [order[c] for c in clusters], a)
+        a = summed
+    idx = np.random.default_rng(seed).integers(0, len(a), size=(n, len(a)))
     t = {c: a[:, i][idx].sum(axis=1).astype(float) for i, c in enumerate(cols)}
     with np.errstate(divide="ignore", invalid="ignore"):
         vals = {"f1_exact": 2 * t["tp_x"] / (t["np"] + t["ng"]),
@@ -259,7 +276,10 @@ def summarise(rows: list[dict], high_risk, labels, n_boot: int = 1000) -> dict:
     hr = set(high_risk)
     stats = [doc_stats(r, hr) for r in rows]
     out = _headline(stats)
-    out["ci95"] = bootstrap(stats, n_boot)
+    clusters = [message_id(r) for r in rows]
+    out["distinct_messages"] = len(set(clusters))
+    out["distinct_no_pii_messages"] = len({c for c, s in zip(clusters, stats) if s["nopii"]})
+    out["ci95"] = bootstrap(stats, n_boot, clusters=clusters)
     for key in ("set", "script"):
         groups = defaultdict(list)
         for r, s in zip(rows, stats):

@@ -196,6 +196,19 @@ def test_slices_and_bootstrap():
     assert 0.0 <= lo <= s["f1_exact"] <= hi <= 1.0
 
 
+def test_hidden_fills_of_one_message_are_resampled_together():
+    """6 identical fills of a message add no information, so the interval must not shrink."""
+    def rows(fills):
+        return [_row([(0, 5, "PERSON")], [(0, 5, "PERSON")] if m % 2 else [], set_="pii_hidden_a",
+                     doc=f"a{m:03d}-{k}") for m in range(20) for k in range(fills)]
+    one, six = (sc.summarise(rows(n), HR, LABELS, n_boot=500) for n in (1, 6))
+    assert six["distinct_messages"] == 20 and six["docs"] == 120
+    assert one["ci95"]["f1_exact"] == six["ci95"]["f1_exact"]
+    other = [{**r, "set": "ylemis"} for r in rows(6)]     # public sets: documents stay independent
+    wide, narrow = six["ci95"]["f1_exact"], sc.summarise(other, HR, LABELS, n_boot=500)["ci95"]["f1_exact"]
+    assert narrow[1] - narrow[0] < wide[1] - wide[0]
+
+
 def test_print_pip_is_known_for_every_workflow_model():
     wf = (ROOT / ".github/workflows/baselines-pii.yml").read_text()
     for name in CFG["models"]:

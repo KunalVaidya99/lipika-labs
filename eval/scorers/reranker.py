@@ -11,6 +11,9 @@ Metric: nDCG@10 with linear gain (trec_eval convention), per query, averaged per
 Usage: python eval/scorers/reranker.py --suite data/eval/reranker_dev/suite.jsonl \
            --model BAAI/bge-reranker-v2-m3 --out results.json [--max-length 512] [--limit N]
            [--sets miracl,indicqa]   (shard; eval/reranker/report.py merges shards)
+       Hidden tests: --suite a.jsonl b.jsonl --part 0/6 --aggregate-only
+           writes only n / sum / sum of squares per group (eval/reranker/hidden_report.py adds the
+           parts up); no question ids, no per-question rows, no file paths.
 """
 from __future__ import annotations
 
@@ -49,6 +52,27 @@ def summarise(per_query: list[dict]) -> dict:
         "by_group": by_group,
         "queries": {g: len(v) for g, v in sorted(groups.items())},
     }
+
+
+def part_of(tasks: list[dict], part: str) -> list[dict]:
+    """"i/n" -> every n-th task starting at i (the n parts cover the suite once)."""
+    i, n = (int(x) for x in part.split("/"))
+    if not 0 <= i < n:
+        raise ValueError(f"bad --part {part!r}")
+    return tasks[i::n]
+
+
+def aggregate(per_query: list[dict], paired_qids: set[str] = frozenset()) -> dict:
+    """Hidden tests: sums per group only. `paired_qids` are the Hindi questions that also exist in
+    romanised form; their native-script scores are added as an extra group `paired/...` so both
+    spellings can be compared on the same questions."""
+    groups: dict[str, list[float]] = defaultdict(list)
+    for r in per_query:
+        groups[f"{r['set']}/{r['lang']}/{r['slice']}"].append(r["ndcg10"])
+        if r["lang"] == "hi" and r["qid"] in paired_qids:
+            groups[f"paired/{r['lang']}/{r['slice']}"].append(r["ndcg10"])
+    return {g: {"n": len(v), "sum": round(sum(v), 6), "sum_sq": round(sum(x * x for x in v), 6)}
+            for g, v in sorted(groups.items())}
 
 
 def score_tasks(tasks: list[dict], score_fn) -> list[dict]:
@@ -147,19 +171,25 @@ def load_model(name: str, max_length: int, fp16: bool = True):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", required=True)
+    ap.add_argument("--suite", required=True, nargs="+")
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--limit", type=int, default=0, help="first N tasks only (smoke tests)")
     ap.add_argument("--sets", default="", help="comma-separated set names (shards); default all")
+    ap.add_argument("--part", default="0/1", help="i/n: score every n-th task starting at i")
+    ap.add_argument("--aggregate-only", action="store_true", help="hidden tests: write group sums only")
     a = ap.parse_args()
-    tasks = [json.loads(line) for line in open(a.suite, encoding="utf-8")]
+    tasks = [json.loads(line) for path in a.suite for line in open(path, encoding="utf-8") if line.strip()]
+    paired = {t["qid"][3:] for t in tasks if t["qid"].startswith("hl-")}
+    if a.aggregate_only and (a.limit or a.sets):
+        ap.error("--aggregate-only scores whole suites; use --part, not --limit or --sets")
     if a.sets:
         keep = set(a.sets.split(","))
         tasks = [t for t in tasks if t["set"] in keep]
     if a.limit:
         tasks = tasks[: a.limit]
+    tasks = part_of(tasks, a.part)
     fn, info = load_model(a.model, a.max_length)
     t0 = time.time()
     try:
@@ -173,7 +203,13 @@ def main() -> None:
         per_query = score_tasks(tasks, fn)
     secs = time.time() - t0
     pairs = sum(len(t["cands"]) for t in tasks)
-    result = {"model": a.model, **info, "max_length": a.max_length, "suite": a.suite,
+    if a.aggregate_only:
+        out = {"model": a.model, **info, "max_length": a.max_length, "part": a.part, "pairs": pairs,
+               "seconds": round(secs, 1), "aggregate_only": True, "groups": aggregate(per_query, paired)}
+        with open(a.out, "w") as f:
+            json.dump(out, f, indent=1)
+        return
+    result = {"model": a.model, **info, "max_length": a.max_length, "suite": ",".join(a.suite),
               "pairs": pairs, "seconds": round(secs, 1),
               "pairs_per_second": round(pairs / secs, 1) if secs else None,
               "sets": a.sets or "all", "machine": platform.platform(),

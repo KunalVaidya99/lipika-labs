@@ -120,6 +120,16 @@ def label_table(results: dict, cfg: dict) -> str:
     return "\n".join(lines)
 
 
+def distinct_note(results: dict) -> str:
+    r = next((r for r in results.values() if r.get("distinct_messages")), None)
+    if r is None:
+        return ""
+    k = r["distinct_no_pii_messages"]
+    return (f"The documents are {r['distinct_messages']} distinct messages, each filled several times with "
+            f"different invented details; intervals resample whole messages. Only {k} distinct messages have "
+            f"no personal details, so the false alarm column is a rough indication, not a test of a target. ")
+
+
 def hidden_report(manifest: dict, results: dict, cfg: dict, out: Path) -> None:
     """Hidden suite: every model must have come in aggregate-only (no per-document rows)."""
     leaked = [m for m, r in results.items() if not r.get("aggregate_only")]
@@ -137,7 +147,7 @@ def hidden_report(manifest: dict, results: dict, cfg: dict, out: Path) -> None:
         f"{manifest['docs']} private documents ({manifest.get('no_pii_docs', '?')} with no personal details). "
         "Only these numbers leave the CI runner; the documents are never printed. Columns as in the dev "
         "table: exact F1 with 95% bootstrap interval, overlap F1, high-risk recall, character recall, false "
-        "alarm rate, exact F1 by script. " + sc.NOTE_UNMAPPED + " Scored on a GitHub Actions CPU runner.\n\n"
+        "alarm rate, exact F1 by script. " + distinct_note(results) + sc.NOTE_UNMAPPED + " Scored on a GitHub Actions CPU runner.\n\n"
         + table(results, cfg, sets={}) + "\n\n## Exact F1 by label (complete models)\n\n"
         + label_table(results, cfg) + "\n")
     print(table(results, cfg, sets={}))
