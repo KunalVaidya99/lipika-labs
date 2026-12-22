@@ -58,3 +58,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: on the private test CobuildX 58M and altslate small tie at 0.887 exact F1; Chitragupta 0.873; GLiNER2 0.757; Presidio 0.433. CobuildX's lead on the public test (its own dataset) is gone. False-alarm rates rest on only 36 no-PII messages, so they move in steps of about 0.03.
 - Problem: the session stopped with an execution error at 11:23 after the commit, before this entry; nothing was lost (work was committed and CI finished).
 - Next: reranker baselines on the private tests (Kaggle GPU, aggregates only), then docs/gate1_review.md and the Gate 1 email.
+
+## 2026-12-22 — corrections to the 21 Dec entry (build chat)
+- Wrong: "CobuildX's lead on the public test is gone". Chitragupta led the public test overall (0.897; CobuildX 58M 0.874). CobuildX 58M led only on IndicPIIDetX, its own team's set (0.876 vs 0.864).
+- Wrong: "false-alarm rates move in steps of about 0.03". The 36 no-PII documents are 6 messages repeated 6 times (no slots to fill), so there are only 6 distinct ones and rates move in steps of 1/6. Every measured rate is a multiple of 1/6. This is too few to test the "false alarms <= 15%" target.
+- Also check: the 360 documents come from 60 messages x 6 fills. If the 95% intervals resample documents rather than messages, they are too narrow. Fix both (more distinct no-PII messages; resample by message) before using this test for a Gate 1 target.
