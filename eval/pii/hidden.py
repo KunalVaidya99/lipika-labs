@@ -10,6 +10,8 @@ hi-Latn), notes.
 
 Each context is filled FILLS times with fresh invented values (synth/india_ids.py, seed from a
 random key that is never stored), so 50 contexts give 300 documents in the dev-suite format.
+Version 2 (2026-12-22) has about 1,000 messages and fills each once, so every document is a
+different message.
 Never prints text; only counts and hashes reach the repo.
 """
 from __future__ import annotations
@@ -76,7 +78,8 @@ def fill(context: str, rng: random.Random) -> tuple[str, list, list]:
     return "".join(out), spans, negs
 
 
-def build(sheet: Path, out_dir: Path, fills: int = FILLS, seed: int | None = None) -> dict:
+def build(sheet: Path, out_dir: Path, fills: int = FILLS, seed: int | None = None,
+          version: int = 1) -> dict:
     rng = random.Random(seed if seed is not None else secrets.randbits(64))
     rows = list(csv.DictReader(sheet.open(encoding="utf-8-sig")))
     docs, bad = [], Counter()
@@ -101,7 +104,7 @@ def build(sheet: Path, out_dir: Path, fills: int = FILLS, seed: int | None = Non
     out_dir.mkdir(parents=True, exist_ok=True)
     body = "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in docs)
     (out_dir / "suite_a.jsonl").write_text(body, encoding="utf-8")
-    manifest = {"suite": "pii_hidden_a", "version": 1, "contexts_used": len(rows) - sum(bad.values()),
+    manifest = {"suite": "pii_hidden_a", "version": version, "fills": fills, "contexts_used": len(rows) - sum(bad.values()),
                 "contexts_skipped": dict(bad), "docs": len(docs),
                 "spans": sum(len(d["spans"]) for d in docs),
                 "no_pii_docs": sum(1 for d in docs if not d["spans"]),
@@ -116,8 +119,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheet", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--fills", type=int, default=FILLS)
+    ap.add_argument("--version", type=int, default=1)
     a = ap.parse_args()
-    m = build(Path(a.sheet), Path(a.out))
+    m = build(Path(a.sheet), Path(a.out), fills=a.fills, version=a.version)
     print(json.dumps({k: m[k] for k in ("contexts_used", "contexts_skipped", "docs", "spans")}))
 
 

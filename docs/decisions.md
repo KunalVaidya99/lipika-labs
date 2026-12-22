@@ -58,3 +58,12 @@ mixed in ([Singh et al. 2018](https://arxiv.org/pdf/1804.00804), [PHINC](https:/
   `eval/manifests/hidden_generation_*.json`.
 - If Kunal ever writes his own examples, the same workflows accept them
   (`hinglish_sheet_filled.csv`, `pii_contexts.csv`), and they are used instead.
+
+**Extension (Kunal, 2026-12-22: "Yes, up to $3").** The first private personal-details test had 60
+distinct messages, 6 of them without personal details: too few to show a 0.02 lead or a false alarm
+rate of 15% or less. One paid run, capped at USD 3, extends it to about 1,000 distinct messages (30%
+without personal details, half of those with a look-alike code such as an order number). Changes from
+version 1: more situations, tones and lengths; a second model call checks every message, including the
+first 60; near-copies are dropped; each message is filled once, so every document is different.
+Workflow `hidden-pii-extend`; version 1 stays in the private dataset; scores from versions 1 and 2 must
+not be compared. The approval covers this one run only.

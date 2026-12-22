@@ -1,0 +1,84 @@
+# [P] protected. Kunal, 2026-12-22 ("Yes, up to $3"): extend the private personal-details test from 60
+# to about 1,000 distinct messages, because 60 were too few to measure small leads or false alarms.
+# A Claude model writes and checks them here; they go straight to the private dataset and are never
+# printed. Version 1 stays in the dataset. The approval covers one paid run: the step refuses to
+# spend again once the generation record is in the repo or the messages are in the dataset.
+name: hidden-pii-extend
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-pii-extend
+  cancel-in-progress: false
+
+jobs:
+  extend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LIPIKA_LLM_BUDGET_USD: "3"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q anthropic huggingface_hub pyyaml
+      - name: Extend and build (files stay in the runner's temp folder)
+        run: |
+          python - <<'EOF'
+          import json, os, shutil, subprocess, sys
+          from huggingface_hub import HfApi, hf_hub_download
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo, tmp = "lipika-labs/pii-hidden", os.environ["RUNNER_TEMP"]
+          record = "eval/manifests/hidden_generation_pii_v2.json"
+          assert api.repo_info(repo, repo_type="dataset").private, "hidden repo must be private"
+          files = set(api.list_repo_files(repo, repo_type="dataset"))
+          if "suite_a_v2.jsonl" in files:
+              sys.exit("Version 2 already exists.")
+
+          def get(name):
+              return hf_hub_download(repo, name, repo_type="dataset", local_dir=tmp)
+
+          def put(path, name, msg):
+              api.upload_file(path_or_fileobj=path, path_in_repo=name, repo_id=repo, repo_type="dataset",
+                              commit_message=msg)
+
+          if "pii_contexts_v2.csv" in files:
+              sheet = get("pii_contexts_v2.csv")
+          elif os.path.exists(record):
+              sys.exit("The approved run was already spent; ask Kunal before paying again.")
+          else:
+              sheet = os.path.join(tmp, "pii_contexts_v2.csv")
+              subprocess.run([sys.executable, "eval/hidden_gen/generate.py", "pii-more",
+                              "--sheet", get("pii_contexts.csv"), "--out", sheet, "--record", record], check=True)
+              kept = json.load(open(record))["counts"]["kept"]
+              put(sheet, "pii_contexts_v2.csv" if kept >= 500 else "pii_contexts_v2_partial.csv",
+                  "AI-written PII messages, version 2")
+              if kept < 500:
+                  sys.exit(f"only {kept} messages were kept; not building version 2")
+          out = os.path.join(tmp, "a2")
+          subprocess.run([sys.executable, "eval/pii/hidden.py", "--sheet", sheet, "--out", out,
+                          "--fills", "1", "--version", "2"], check=True)
+          put(os.path.join(out, "suite_a.jsonl"), "suite_a_v2.jsonl", "PII hidden Part A, version 2")
+          shutil.copy(os.path.join(out, "manifest_a.json"), "eval/manifests/pii_hidden_a.json")
+          EOF
+      - name: Remove private files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP"/*.csv "$RUNNER_TEMP"/a2
+      - name: Commit records (counts, cost and hashes only)
+        if: always()
+        run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add eval/manifests/
+          git commit -m "CI: private PII test, version 2 (records and manifest)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

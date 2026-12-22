@@ -66,8 +66,12 @@ jobs:
           api = HfApi(token=os.environ["HF_TOKEN"])
           assert api.repo_info(repo, repo_type="dataset").private, "hidden dataset must be private"
           d = os.path.join(os.environ["RUNNER_TEMP"], "hidden")
-          p = hf_hub_download(repo, "suite_a.jsonl", repo_type="dataset", local_dir=d, token=os.environ["HF_TOKEN"])
-          want = json.load(open("eval/manifests/pii_hidden_a.json"))["sha256"]
+          man = json.load(open("eval/manifests/pii_hidden_a.json"))
+          name = "suite_a.jsonl" if man["version"] == 1 else f"suite_a_v{man['version']}.jsonl"
+          p = hf_hub_download(repo, name, repo_type="dataset", local_dir=d, token=os.environ["HF_TOKEN"])
+          os.replace(p, os.path.join(d, "suite_a.jsonl"))
+          p = os.path.join(d, "suite_a.jsonl")
+          want = man["sha256"]
           got = hashlib.sha256(open(p, "rb").read()).hexdigest()
           assert got == want, "hidden suite does not match its manifest"
           print("hidden suite ok, sha256", got[:12])

@@ -14,6 +14,12 @@ private Hugging Face dataset. Nothing here prints example text; logs show counts
             not the model). Code rejects rows with missing/unknown slots or long digit runs.
             Output: pii_contexts.csv (input to eval/pii/hidden.py).
 
+  pii-more  (Kunal, 2026-12-22: "Yes, up to $3") Extend the PII messages to about 1,000 so that small
+            leads and false alarms can be measured. Same rules, more situations, 30% of messages with
+            no personal details (half of those with a look-alike code). A second call checks every
+            message, old and new; near-copies are dropped. It never starts a call that could take the
+            cost over the budget, and keeps what it has when it stops. Output: pii_contexts_v2.csv.
+
 Style guidance comes from published work on romanised Hindi (vowel dropping such as "kb", "nhi";
 several spellings for one word such as mai/main/mein; English words mixed in), see
 docs/decisions.md D2. Budget: refuses to start without LIPIKA_LLM_BUDGET_USD and stops when the
@@ -97,10 +103,10 @@ class Budget:
             raise SystemExit(f"budget reached: ${self.cost:.3f} of ${self.limit:.2f}; stopping")
 
 
-def ask(client, budget: Budget, system: str, user: str, schema: dict) -> dict | None:
+def ask(client, budget: Budget, system: str, user: str, schema: dict, max_tokens: int = 16000) -> dict | None:
     """One structured call. Returns parsed JSON, or None if the model declined."""
     resp = client.beta.messages.create(
-        model=MODEL, max_tokens=16000, system=system,
+        model=MODEL, max_tokens=max_tokens, system=system,
         messages=[{"role": "user", "content": user}],
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
@@ -213,10 +219,149 @@ def pii(client, budget: Budget, out: Path, rng: random.Random) -> dict:
     return {"planned": len(plan), "kept": len(rows), "rejected": rejected}
 
 
+# --- pii-more -----------------------------------------------------------------------------------
+MAX_OUT = 8000        # output cap per call in pii-more, used for the worst-case cost check
+MORE_SCENARIOS = SCENARIOS + [
+    "hospital discharge or test report message", "electricity or water bill complaint", "mobile SIM porting request",
+    "gas cylinder booking message", "wedding or family function planning chat", "tuition class group message",
+    "property dealer chat", "second-hand vehicle sale listing or chat", "farmer scheme or crop loan message",
+    "passport or visa appointment note", "cab or auto driver chat", "food delivery complaint",
+    "travel agent itinerary email", "bank branch letter or application", "police or lost-item report note",
+    "pension or provident fund query", "domestic help or driver hiring chat", "charity donation receipt message",
+    "vendor payment follow-up email", "internet or broadband support ticket", "exam registration help message",
+    "blood donation or medical help appeal", "ration card or voter list correction request", "credit card dispute email",
+]
+TONES = ["very casual, with typing shortcuts", "polite and formal", "hurried and short", "annoyed or complaining",
+         "neutral, like an official notice", "helpful, like a support agent"]
+LENGTHS = ["one short sentence", "one or two sentences", "two or three sentences"]
+
+MORE_SYSTEM = PII_SYSTEM + """
+Never write a person's name, a house or street address, an email address or a phone number as plain
+text; words such as bhai, sir, madam, didi are fine. A message with no blanks must be an ordinary
+message that contains no personal details at all; it may mention amounts, times, ordinary dates,
+shops, cities or products. Make every message clearly different from the others in topic and wording."""
+
+CHECK_SYSTEM = """You check test data for a tool that finds personal details in Indian messages.
+Blanks in curly braces mark where a personal detail will be filled in; blanks named NOT_... mark a
+code that only looks like an ID. For each message answer ok=true only if all of these hold:
+1. Outside the blanks there is no personal detail written out: no person's name, no postal address,
+   no phone number, email, ID or account number, and no date of birth.
+2. Each blank stands where that kind of detail would naturally appear, and each NOT_... blank is
+   clearly some other code (an order, ticket or reference number), not a personal ID.
+3. The message is in the stated language and reads like something a person or company would send.
+Otherwise answer ok=false."""
+
+
+def more_plan(rng: random.Random, n: int) -> list[dict]:
+    """The mix is fixed by code and shuffled, so stopping early keeps the same proportions."""
+    plan = []
+    for i in range(n):
+        lang, lang_desc = LANGS[i % 3]
+        if i % 10 < 3:                                    # 30% without personal details
+            slots = [rng.choice(NEAR)] if rng.random() < 0.5 else []
+        else:
+            slots = rng.sample(SLOTS, rng.choice([1, 2, 2, 3]))
+            if rng.random() < 0.2:
+                slots.append(rng.choice(NEAR))
+        plan.append({"lang": lang, "lang_desc": lang_desc, "slots": slots, "tone": rng.choice(TONES),
+                     "scenario": rng.choice(MORE_SCENARIOS), "length": rng.choice(LENGTHS)})
+    rng.shuffle(plan)
+    for i, p in enumerate(plan):
+        p["id"] = f"m{i:04d}"
+    return plan
+
+
+def words(text: str) -> frozenset:
+    return frozenset(re.findall(r"[^\W\d_]+", re.sub(r"\{[A-Z_]+\}", " ", text).lower()))
+
+
+def near_copy(w: frozenset, seen: list[frozenset], limit: float = 0.7) -> bool:
+    return any(len(w & s) / max(1, len(w | s)) >= limit for s in seen)
+
+
+class OutOfBudget(Exception):
+    pass
+
+
+def ask_within(client, budget: Budget, system: str, user: str, schema: dict) -> dict:
+    """Like ask(), but never starts a call whose worst case could pass the budget, and one failed
+    call costs one batch, not the run. Only the error class is ever printed."""
+    pin, pout = FALLBACK_PRICE
+    worst = (len((system + user).encode()) + 2000) * pin / 1e6 + MAX_OUT * pout / 1e6
+    if budget.cost + worst >= budget.limit:
+        raise OutOfBudget
+    try:
+        return ask(client, budget, system, user, schema, max_tokens=MAX_OUT) or {"items": []}
+    except Exception as e:  # network, API or cut-off JSON
+        print("one call failed:", type(e).__name__)
+        budget.failed = getattr(budget, "failed", 0) + 1
+        if budget.failed >= 5:
+            raise OutOfBudget from None
+        return {"items": []}
+
+
+def check(client, budget: Budget, rows: list[dict]) -> list[dict]:
+    desc = dict(LANGS)
+    user = "Messages:\n" + "\n".join(json.dumps(
+        {"id": str(i), "language": desc[r["lang"]], "message": r["context"]}, ensure_ascii=False)
+        for i, r in enumerate(rows))
+    got = ask_within(client, budget, CHECK_SYSTEM, user,
+                     items_schema({"id": {"type": "string"}, "ok": {"type": "boolean"}}))
+    ok = {x["id"] for x in got["items"] if x["ok"]}
+    return [r for i, r in enumerate(rows) if str(i) in ok]
+
+
+def pii_more(client, budget: Budget, old: Path, out: Path, rng: random.Random, n: int = 1000) -> dict:
+    first = list(csv.DictReader(old.open(encoding="utf-8-sig")))
+    rows, seen = [], []
+    c = {"planned": n, "asked": 0, "bad_form": 0, "near_copies": 0, "failed_check": 0, "stopped_early": False}
+    try:
+        for i in range(0, len(first), BATCH):
+            rows += check(client, budget, first[i:i + BATCH])
+        c["first_60_kept"] = len(rows)
+        seen = [words(r["context"]) for r in rows]
+        plan = more_plan(rng, n)
+        for i in range(0, n, BATCH):
+            part = plan[i:i + BATCH]
+            user = "Write one message per item:\n" + "\n".join(json.dumps({
+                "id": p["id"], "language": p["lang_desc"], "situation": p["scenario"], "tone": p["tone"],
+                "length": p["length"],
+                "blanks": ["{" + s + "}" for s in p["slots"]] or "none (a normal message with no personal details)"},
+                ensure_ascii=False) for p in part)
+            got = ask_within(client, budget, MORE_SYSTEM, user,
+                             items_schema({"id": {"type": "string"}, "message": {"type": "string"}}))
+            c["asked"] += len(part)
+            by_id = {x["id"]: x["message"].strip() for x in got["items"]}
+            fresh = []
+            for p in part:
+                text = by_id.get(p["id"], "")
+                if not valid_context(text, p["slots"]):
+                    c["bad_form"] += 1
+                    continue
+                w = words(text)
+                if near_copy(w, seen):
+                    c["near_copies"] += 1
+                    continue
+                seen.append(w)
+                fresh.append({"context": text, "lang": p["lang"], "notes": f"ai-written v2; {p['scenario']}"})
+            good = check(client, budget, fresh) if fresh else []
+            c["failed_check"] += len(fresh) - len(good)
+            rows += good
+    except OutOfBudget:
+        c["stopped_early"] = True  # unchecked messages from the last batch are not kept
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["context", "lang", "notes"], extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    personal = [any(s not in NEAR for s in re.findall(r"\{([A-Z_]+)\}", r["context"])) for r in rows]
+    return {**c, "kept": len(rows), "kept_without_personal_details": personal.count(False),
+            "by_lang": {k: sum(r["lang"] == k for r in rows) for k, _ in LANGS}}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["hinglish", "pii"])
-    ap.add_argument("--sheet", help="hinglish: the empty sheet")
+    ap.add_argument("step", choices=["hinglish", "pii", "pii-more"])
+    ap.add_argument("--sheet", help="hinglish: the empty sheet; pii-more: the first messages")
     ap.add_argument("--out", required=True)
     ap.add_argument("--record", required=True, help="run record JSON (no example text)")
     a = ap.parse_args()
@@ -231,6 +376,9 @@ def main() -> None:
     if a.step == "hinglish":
         counts = hinglish(client, budget, Path(a.sheet), Path(a.out), rng)
         prompts = HINGLISH_SYSTEM + VERIFY_SYSTEM + "".join(HINGLISH_STYLES)
+    elif a.step == "pii-more":
+        counts = pii_more(client, budget, Path(a.sheet), Path(a.out), rng)
+        prompts = MORE_SYSTEM + CHECK_SYSTEM + "".join(MORE_SCENARIOS + TONES + LENGTHS)
     else:
         counts = pii(client, budget, Path(a.out), rng)
         prompts = PII_SYSTEM + "".join(SCENARIOS)

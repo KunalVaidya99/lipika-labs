@@ -125,6 +125,8 @@ def distinct_note(results: dict) -> str:
     if r is None:
         return ""
     k = r["distinct_no_pii_messages"]
+    if r["distinct_messages"] == r.get("docs_scored"):
+        return f"Every document is a different message; {k} of them have no personal details. "
     return (f"The documents are {r['distinct_messages']} distinct messages, each filled several times with "
             f"different invented details; intervals resample whole messages. Only {k} distinct messages have "
             f"no personal details, so the false alarm column is a rough indication, not a test of a target. ")
