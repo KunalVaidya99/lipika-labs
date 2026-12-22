@@ -1,0 +1,403 @@
+{
+ "suites": [
+  "reranker_hidden v1",
+  "reranker_hinglish_hidden v1"
+ ],
+ "aggregate_only": true,
+ "metric": "nDCG@10, linear gain; macro over the 4 main groups; normal-approximation 95% intervals",
+ "models": {
+  "BAAI/bge-reranker-v2-m3": {
+   "complete": true,
+   "params": 567755777,
+   "device": "cpu",
+   "parts": 6,
+   "ndcg10_macro": 0.8443,
+   "macro_ci95": [
+    0.8273,
+    0.8614
+   ],
+   "pairs_per_second": 0.7,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.6809,
+     "se": 0.0286
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.9146,
+     "se": 0.0095
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.8193,
+     "se": 0.0166
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9626,
+     "se": 0.0052
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.8184,
+     "se": 0.0203
+    }
+   }
+  },
+  "Horizon-Labs/multilingual-reranker-base": {
+   "complete": true,
+   "params": 307531009,
+   "device": "cpu",
+   "parts": 3,
+   "ndcg10_macro": 0.8275,
+   "macro_ci95": [
+    0.8104,
+    0.8445
+   ],
+   "pairs_per_second": 1.2,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.7013,
+     "se": 0.0257
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.8804,
+     "se": 0.0113
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.8059,
+     "se": 0.019
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9222,
+     "se": 0.0082
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.8058,
+     "se": 0.024
+    }
+   }
+  },
+  "Horizon-Labs/multilingual-reranker-small": {
+   "complete": true,
+   "params": 140641921,
+   "device": "cpu",
+   "parts": 2,
+   "ndcg10_macro": 0.8041,
+   "macro_ci95": [
+    0.7861,
+    0.8221
+   ],
+   "pairs_per_second": 3.1,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.6539,
+     "se": 0.0284
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.8486,
+     "se": 0.0129
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.8024,
+     "se": 0.0173
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9115,
+     "se": 0.0087
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.7919,
+     "se": 0.0214
+    }
+   }
+  },
+  "altslate/indic-rerank-small": {
+   "complete": true,
+   "params": 140641921,
+   "device": "cpu",
+   "parts": 2,
+   "ndcg10_macro": 0.8631,
+   "macro_ci95": [
+    0.8468,
+    0.8794
+   ],
+   "pairs_per_second": 3.0,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.7844,
+     "se": 0.0248
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.9108,
+     "se": 0.0097
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.799,
+     "se": 0.0192
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9581,
+     "se": 0.0056
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.7981,
+     "se": 0.0234
+    }
+   }
+  },
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+   "complete": true,
+   "params": 117641089,
+   "device": "cpu",
+   "parts": 1,
+   "ndcg10_macro": 0.7603,
+   "macro_ci95": [
+    0.7415,
+    0.7791
+   ],
+   "pairs_per_second": 5.8,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.4926,
+     "se": 0.0299
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.8617,
+     "se": 0.0121
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.7671,
+     "se": 0.0192
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9198,
+     "se": 0.0078
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.7677,
+     "se": 0.0228
+    }
+   }
+  },
+  "cross-encoder/ms-marco-MiniLM-L6-v2": {
+   "complete": true,
+   "params": 22713601,
+   "device": "cpu",
+   "parts": 1,
+   "ndcg10_macro": 0.2621,
+   "macro_ci95": [
+    0.2429,
+    0.2812
+   ],
+   "pairs_per_second": 14.3,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.2155,
+     "se": 0.0239
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.2091,
+     "se": 0.0142
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.3218,
+     "se": 0.0224
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.3018,
+     "se": 0.0161
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.2999,
+     "se": 0.0264
+    }
+   }
+  },
+  "first-stage": {
+   "complete": true,
+   "params": null,
+   "device": null,
+   "parts": 1,
+   "ndcg10_macro": 0.5798,
+   "macro_ci95": [
+    0.5566,
+    0.6031
+   ],
+   "pairs_per_second": null,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.5457,
+     "se": 0.0303
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.5476,
+     "se": 0.0206
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.5378,
+     "se": 0.0252
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.6883,
+     "se": 0.0166
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.5457,
+     "se": 0.0303
+    }
+   }
+  },
+  "jinaai/jina-reranker-v2-base-multilingual": {
+   "complete": true,
+   "params": 278437633,
+   "device": "cpu",
+   "parts": 3,
+   "ndcg10_macro": 0.8438,
+   "macro_ci95": [
+    0.8262,
+    0.8615
+   ],
+   "pairs_per_second": 1.9,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.5728,
+     "se": 0.0319
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.9575,
+     "se": 0.007
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.8724,
+     "se": 0.0147
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9727,
+     "se": 0.0043
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.88,
+     "se": 0.0178
+    }
+   }
+  },
+  "quanfire-ai/rerank-gov-indic": {
+   "complete": true,
+   "params": 117654145,
+   "device": "cpu",
+   "parts": 1,
+   "ndcg10_macro": 0.657,
+   "macro_ci95": [
+    0.637,
+    0.677
+   ],
+   "pairs_per_second": 11.0,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.5188,
+     "se": 0.0266
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.6599,
+     "se": 0.0171
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.6377,
+     "se": 0.023
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.8116,
+     "se": 0.0115
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.6411,
+     "se": 0.0268
+    }
+   }
+  },
+  "tomaarsen/Qwen3-Reranker-0.6B-seq-cls": {
+   "complete": true,
+   "params": 595777536,
+   "device": "cpu",
+   "parts": 8,
+   "ndcg10_macro": 0.773,
+   "macro_ci95": [
+    0.7538,
+    0.7922
+   ],
+   "pairs_per_second": 0.3,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.6621,
+     "se": 0.0288
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.8013,
+     "se": 0.0144
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.7372,
+     "se": 0.0202
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.8914,
+     "se": 0.01
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.7301,
+     "se": 0.0247
+    }
+   }
+  }
+ },
+ "missing": [
+  "Alibaba-NLP/gte-multilingual-reranker-base"
+ ]
+}
