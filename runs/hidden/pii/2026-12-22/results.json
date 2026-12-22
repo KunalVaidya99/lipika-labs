@@ -1,8 +1,8 @@
 {
  "suite": "pii_hidden_a",
- "suite_sha256": "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314",
- "suite_version": 1,
- "docs": 360,
+ "suite_sha256": "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b",
+ "suite_version": 2,
+ "docs": 740,
  "aggregate_only": true,
  "metric": "entity-level typed micro F1, exact character spans (primary); see eval/scorers/pii.py",
  "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
@@ -15,240 +15,244 @@
    "device": "cpu",
    "params": 16696887,
    "model_note": "ModernBERT backbone + custom head: needs the card's own pii.py loader (public, in the model repo).",
-   "docs_per_second": 62.7,
+   "docs_per_second": 57.92,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.7985,
-   "p_exact": 0.7809,
-   "r_exact": 0.817,
-   "f1_overlap": 0.8829,
-   "p_overlap": 0.8634,
-   "r_overlap": 0.9033,
-   "high_risk_recall_exact": 0.8494,
-   "high_risk_recall_overlap": 0.9231,
-   "char_redaction_recall": 0.9363,
-   "false_alarm_rate": 0.1667,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.4167,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 703,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.8323,
+   "p_exact": 0.8102,
+   "r_exact": 0.8555,
+   "f1_overlap": 0.8912,
+   "p_overlap": 0.8676,
+   "r_overlap": 0.9161,
+   "high_risk_recall_exact": 0.8727,
+   "high_risk_recall_overlap": 0.9199,
+   "char_redaction_recall": 0.9458,
+   "false_alarm_rate": 0.2057,
+   "false_alarm_rate_any_label": 0.3206,
+   "hard_negative_flag_rate": 0.4074,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1133,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.7466,
-     0.8508
+     0.8112,
+     0.8532
     ],
     "f1_overlap": [
-     0.8437,
-     0.9196
+     0.876,
+     0.9055
     ],
     "high_risk_recall_exact": [
-     0.7833,
-     0.9042
+     0.8426,
+     0.9027
     ],
     "char_redaction_recall": [
-     0.9101,
-     0.9575
+     0.9353,
+     0.9568
     ],
     "false_alarm_rate": [
-     0.0,
-     0.5
+     0.149,
+     0.2627
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.7985,
-     "f1_overlap": 0.8829,
-     "high_risk_recall_exact": 0.8494,
-     "char_redaction_recall": 0.9363,
-     "false_alarm_rate": 0.1667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.8323,
+     "f1_overlap": 0.8912,
+     "high_risk_recall_exact": 0.8727,
+     "char_redaction_recall": 0.9458,
+     "false_alarm_rate": 0.2057,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.6667,
-     "f1_overlap": 0.6667,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.8158,
+     "f1_overlap": 0.9211,
+     "high_risk_recall_exact": 0.9444,
+     "char_redaction_recall": 0.8917,
+     "false_alarm_rate": 0.0541,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.8793,
-     "f1_overlap": 0.9339,
-     "high_risk_recall_exact": 0.875,
-     "char_redaction_recall": 0.9555,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8542,
+     "f1_overlap": 0.9013,
+     "high_risk_recall_exact": 0.8741,
+     "char_redaction_recall": 0.9677,
+     "false_alarm_rate": 0.2,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.7838,
-     "f1_overlap": 0.8514,
-     "high_risk_recall_exact": 0.8472,
-     "char_redaction_recall": 0.9567,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8575,
+     "f1_overlap": 0.8906,
+     "high_risk_recall_exact": 0.8941,
+     "char_redaction_recall": 0.9616,
+     "false_alarm_rate": 0.2254,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.7412,
-     "f1_overlap": 0.8696,
-     "high_risk_recall_exact": 0.825,
-     "char_redaction_recall": 0.8963,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.782,
+     "f1_overlap": 0.8782,
+     "high_risk_recall_exact": 0.8397,
+     "char_redaction_recall": 0.9095,
+     "false_alarm_rate": 0.3333,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.7257,
-     "p_exact": 0.6308,
-     "r_exact": 0.8542,
-     "f1_overlap": 0.8142,
-     "r_overlap": 0.9583,
-     "n_gold": 48,
-     "n_pred": 65
+     "f1_exact": 0.8848,
+     "p_exact": 0.8348,
+     "r_exact": 0.9412,
+     "f1_overlap": 0.9217,
+     "r_overlap": 0.9804,
+     "n_gold": 102,
+     "n_pred": 115
     },
     "ADDRESS": {
-     "f1_exact": 0.6237,
-     "p_exact": 0.5686,
-     "r_exact": 0.6905,
-     "f1_overlap": 0.9032,
+     "f1_exact": 0.7613,
+     "p_exact": 0.7284,
+     "r_exact": 0.7973,
+     "f1_overlap": 0.9548,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 51
+     "n_gold": 74,
+     "n_pred": 81
     },
     "PHONE": {
-     "f1_exact": 0.7532,
+     "f1_exact": 0.748,
      "p_exact": 1.0,
-     "r_exact": 0.6042,
-     "f1_overlap": 0.7532,
-     "r_overlap": 0.6042,
-     "n_gold": 48,
-     "n_pred": 29
-    },
-    "EMAIL": {
-     "f1_exact": 0.8036,
-     "p_exact": 0.9783,
-     "r_exact": 0.6818,
-     "f1_overlap": 0.8214,
-     "r_overlap": 0.697,
-     "n_gold": 66,
+     "r_exact": 0.5974,
+     "f1_overlap": 0.748,
+     "r_overlap": 0.5974,
+     "n_gold": 77,
      "n_pred": 46
     },
+    "EMAIL": {
+     "f1_exact": 0.8344,
+     "p_exact": 0.9692,
+     "r_exact": 0.7326,
+     "f1_overlap": 0.8609,
+     "r_overlap": 0.7558,
+     "n_gold": 86,
+     "n_pred": 65
+    },
     "AADHAAR": {
-     "f1_exact": 0.9057,
-     "p_exact": 0.8276,
+     "f1_exact": 0.8725,
+     "p_exact": 0.7739,
      "r_exact": 1.0,
-     "f1_overlap": 0.9057,
+     "f1_overlap": 0.8725,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 58
+     "n_gold": 89,
+     "n_pred": 115
     },
     "PAN": {
-     "f1_exact": 0.8504,
-     "p_exact": 0.8852,
-     "r_exact": 0.8182,
-     "f1_overlap": 0.9606,
-     "r_overlap": 0.9242,
-     "n_gold": 66,
-     "n_pred": 61
+     "f1_exact": 0.8571,
+     "p_exact": 0.8684,
+     "r_exact": 0.8462,
+     "f1_overlap": 0.9221,
+     "r_overlap": 0.9103,
+     "n_gold": 78,
+     "n_pred": 76
     },
     "GSTIN": {
-     "f1_exact": 0.7843,
-     "p_exact": 0.6452,
+     "f1_exact": 0.6926,
+     "p_exact": 0.5298,
      "r_exact": 1.0,
-     "f1_overlap": 0.7843,
+     "f1_overlap": 0.6926,
      "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 93
+     "n_gold": 80,
+     "n_pred": 151
     },
     "IFSC": {
-     "f1_exact": 0.9048,
-     "p_exact": 0.9048,
-     "r_exact": 0.9048,
-     "f1_overlap": 1.0,
-     "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "f1_exact": 0.9427,
+     "p_exact": 0.9487,
+     "r_exact": 0.9367,
+     "f1_overlap": 0.9809,
+     "r_overlap": 0.9747,
+     "n_gold": 79,
+     "n_pred": 78
     },
     "UPI_ID": {
-     "f1_exact": 0.5938,
-     "p_exact": 0.5135,
-     "r_exact": 0.7037,
-     "f1_overlap": 0.8438,
-     "r_overlap": 1.0,
-     "n_gold": 54,
-     "n_pred": 74
+     "f1_exact": 0.71,
+     "p_exact": 0.6455,
+     "r_exact": 0.7889,
+     "f1_overlap": 0.89,
+     "r_overlap": 0.9889,
+     "n_gold": 90,
+     "n_pred": 110
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.8201,
-     "p_exact": 0.8507,
-     "r_exact": 0.7917,
-     "f1_overlap": 0.964,
-     "r_overlap": 0.9306,
-     "n_gold": 72,
-     "n_pred": 67
+     "f1_exact": 0.7722,
+     "p_exact": 0.8243,
+     "r_exact": 0.7262,
+     "f1_overlap": 0.9367,
+     "r_overlap": 0.881,
+     "n_gold": 84,
+     "n_pred": 74
     },
     "DATE_OF_BIRTH": {
-     "f1_exact": 0.96,
-     "p_exact": 0.9231,
+     "f1_exact": 0.9932,
+     "p_exact": 0.9865,
      "r_exact": 1.0,
-     "f1_overlap": 0.96,
+     "f1_overlap": 0.9932,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 39
+     "n_gold": 73,
+     "n_pred": 74
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.9016,
-     "p_exact": 0.9821,
-     "r_exact": 0.8333,
-     "f1_overlap": 0.9016,
-     "r_overlap": 0.8333,
-     "n_gold": 66,
-     "n_pred": 56
+     "f1_exact": 0.9057,
+     "p_exact": 0.96,
+     "r_exact": 0.8571,
+     "f1_overlap": 0.9182,
+     "r_overlap": 0.869,
+     "n_gold": 84,
+     "n_pred": 75
     },
     "VOTER_ID": {
-     "f1_exact": 0.8261,
-     "p_exact": 0.8636,
-     "r_exact": 0.7917,
-     "f1_overlap": 0.913,
-     "r_overlap": 0.875,
-     "n_gold": 24,
-     "n_pred": 22
+     "f1_exact": 0.9067,
+     "p_exact": 0.9315,
+     "r_exact": 0.8831,
+     "f1_overlap": 0.96,
+     "r_overlap": 0.9351,
+     "n_gold": 77,
+     "n_pred": 73
     }
    },
    "high_risk_recall_by_label": {
     "AADHAAR": 1.0,
-    "PAN": 0.8182,
-    "UPI_ID": 0.7037,
-    "PHONE": 0.6042,
+    "PAN": 0.8462,
+    "UPI_ID": 0.7889,
+    "PHONE": 0.5974,
     "GSTIN": 1.0,
     "DATE_OF_BIRTH": 1.0
    },
    "unmapped_pred_labels": {
-    "AMOUNT": 24,
-    "CUSTOMER_ID": 4,
+    "AMOUNT": 54,
+    "CUSTOMER_ID": 7,
+    "SECRET": 6,
+    "PAYMENT_CARD": 4,
+    "DATE": 4,
     "RATION_CARD": 3,
-    "DATE": 1
+    "NATIONAL_ID": 2,
+    "EMPLOYEE_ID": 1
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -260,128 +264,128 @@
    "device": "cpu",
    "params": 57570871,
    "model_note": "ModernBERT backbone + custom head: needs the card's own pii.py loader (public, in the model repo).",
-   "docs_per_second": 29.36,
+   "docs_per_second": 29.64,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.8875,
-   "p_exact": 0.8511,
-   "r_exact": 0.9271,
-   "f1_overlap": 0.9188,
-   "p_overlap": 0.8811,
-   "r_overlap": 0.9598,
-   "high_risk_recall_exact": 0.9423,
-   "high_risk_recall_overlap": 0.9455,
-   "char_redaction_recall": 0.9736,
-   "false_alarm_rate": 0.1667,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.5139,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 732,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.8687,
+   "p_exact": 0.812,
+   "r_exact": 0.9338,
+   "f1_overlap": 0.9016,
+   "p_overlap": 0.8428,
+   "r_overlap": 0.9692,
+   "high_risk_recall_exact": 0.9405,
+   "high_risk_recall_overlap": 0.9548,
+   "char_redaction_recall": 0.9767,
+   "false_alarm_rate": 0.2871,
+   "false_alarm_rate_any_label": 0.4354,
+   "hard_negative_flag_rate": 0.5093,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1234,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.8477,
-     0.9235
+     0.8525,
+     0.8853
     ],
     "f1_overlap": [
-     0.891,
-     0.9456
+     0.8893,
+     0.9141
     ],
     "high_risk_recall_exact": [
-     0.9037,
-     0.9792
+     0.9197,
+     0.961
     ],
     "char_redaction_recall": [
-     0.9584,
-     0.9868
+     0.9696,
+     0.9834
     ],
     "false_alarm_rate": [
-     0.0,
-     0.5
+     0.2232,
+     0.3474
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.8875,
-     "f1_overlap": 0.9188,
-     "high_risk_recall_exact": 0.9423,
-     "char_redaction_recall": 0.9736,
-     "false_alarm_rate": 0.1667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.8687,
+     "f1_overlap": 0.9016,
+     "high_risk_recall_exact": 0.9405,
+     "char_redaction_recall": 0.9767,
+     "false_alarm_rate": 0.2871,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.9231,
-     "f1_overlap": 0.9231,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.8158,
+     "f1_overlap": 0.9211,
+     "high_risk_recall_exact": 0.9444,
+     "char_redaction_recall": 0.9193,
+     "false_alarm_rate": 0.0541,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.9339,
-     "f1_overlap": 0.9476,
-     "high_risk_recall_exact": 0.9333,
-     "char_redaction_recall": 0.9731,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8917,
+     "f1_overlap": 0.906,
+     "high_risk_recall_exact": 0.9371,
+     "char_redaction_recall": 0.9901,
+     "false_alarm_rate": 0.2769,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.884,
-     "f1_overlap": 0.8884,
-     "high_risk_recall_exact": 0.9167,
-     "char_redaction_recall": 0.9837,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8878,
+     "f1_overlap": 0.9049,
+     "high_risk_recall_exact": 0.9353,
+     "char_redaction_recall": 0.984,
+     "false_alarm_rate": 0.2817,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.8485,
-     "f1_overlap": 0.9212,
-     "high_risk_recall_exact": 0.9667,
-     "char_redaction_recall": 0.9632,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.8293,
+     "f1_overlap": 0.8914,
+     "high_risk_recall_exact": 0.9487,
+     "char_redaction_recall": 0.9598,
+     "false_alarm_rate": 0.5556,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.7273,
-     "p_exact": 0.5714,
-     "r_exact": 1.0,
-     "f1_overlap": 0.7273,
+     "f1_exact": 0.7407,
+     "p_exact": 0.5952,
+     "r_exact": 0.9804,
+     "f1_overlap": 0.7556,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 84
+     "n_gold": 102,
+     "n_pred": 168
     },
     "ADDRESS": {
-     "f1_exact": 0.8095,
-     "p_exact": 0.8095,
-     "r_exact": 0.8095,
-     "f1_overlap": 1.0,
+     "f1_exact": 0.8054,
+     "p_exact": 0.8,
+     "r_exact": 0.8108,
+     "f1_overlap": 0.9933,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "n_gold": 74,
+     "n_pred": 75
     },
     "PHONE": {
-     "f1_exact": 0.7595,
-     "p_exact": 0.9677,
-     "r_exact": 0.625,
-     "f1_overlap": 0.7848,
-     "r_overlap": 0.6458,
-     "n_gold": 48,
-     "n_pred": 31
+     "f1_exact": 0.7368,
+     "p_exact": 0.875,
+     "r_exact": 0.6364,
+     "f1_overlap": 0.8271,
+     "r_overlap": 0.7143,
+     "n_gold": 77,
+     "n_pred": 56
     },
     "EMAIL": {
      "f1_exact": 1.0,
@@ -389,44 +393,44 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 66
+     "n_gold": 86,
+     "n_pred": 86
     },
     "AADHAAR": {
-     "f1_exact": 0.8807,
-     "p_exact": 0.7869,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8807,
+     "f1_exact": 0.88,
+     "p_exact": 0.7928,
+     "r_exact": 0.9888,
+     "f1_overlap": 0.89,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 61
+     "n_gold": 89,
+     "n_pred": 111
     },
     "PAN": {
-     "f1_exact": 0.9565,
-     "p_exact": 0.9167,
+     "f1_exact": 0.8342,
+     "p_exact": 0.7156,
      "r_exact": 1.0,
-     "f1_overlap": 0.9565,
+     "f1_overlap": 0.8342,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 72
+     "n_gold": 78,
+     "n_pred": 109
     },
     "GSTIN": {
-     "f1_exact": 0.7895,
-     "p_exact": 0.6522,
+     "f1_exact": 0.6867,
+     "p_exact": 0.5229,
      "r_exact": 1.0,
-     "f1_overlap": 0.7895,
+     "f1_overlap": 0.6867,
      "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 92
+     "n_gold": 80,
+     "n_pred": 153
     },
     "IFSC": {
-     "f1_exact": 0.9756,
+     "f1_exact": 0.9936,
      "p_exact": 1.0,
-     "r_exact": 0.9524,
-     "f1_overlap": 0.9756,
-     "r_overlap": 0.9524,
-     "n_gold": 42,
-     "n_pred": 40
+     "r_exact": 0.9873,
+     "f1_overlap": 0.9936,
+     "r_overlap": 0.9873,
+     "n_gold": 79,
+     "n_pred": 78
     },
     "UPI_ID": {
      "f1_exact": 1.0,
@@ -434,17 +438,17 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 54,
-     "n_pred": 54
+     "n_gold": 90,
+     "n_pred": 90
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.831,
-     "p_exact": 0.8429,
-     "r_exact": 0.8194,
-     "f1_overlap": 0.9859,
-     "r_overlap": 0.9722,
-     "n_gold": 72,
-     "n_pred": 70
+     "f1_exact": 0.8263,
+     "p_exact": 0.8313,
+     "r_exact": 0.8214,
+     "f1_overlap": 0.994,
+     "r_overlap": 0.9881,
+     "n_gold": 84,
+     "n_pred": 83
     },
     "DATE_OF_BIRTH": {
      "f1_exact": 1.0,
@@ -452,46 +456,51 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 36
+     "n_gold": 73,
+     "n_pred": 73
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.9606,
+     "f1_exact": 0.963,
      "p_exact": 1.0,
-     "r_exact": 0.9242,
-     "f1_overlap": 0.9606,
-     "r_overlap": 0.9242,
-     "n_gold": 66,
-     "n_pred": 61
+     "r_exact": 0.9286,
+     "f1_overlap": 0.963,
+     "r_overlap": 0.9286,
+     "n_gold": 84,
+     "n_pred": 78
     },
     "VOTER_ID": {
-     "f1_exact": 0.8936,
-     "p_exact": 0.913,
-     "r_exact": 0.875,
-     "f1_overlap": 0.9787,
-     "r_overlap": 0.9583,
-     "n_gold": 24,
-     "n_pred": 23
+     "f1_exact": 0.9669,
+     "p_exact": 0.9865,
+     "r_exact": 0.9481,
+     "f1_overlap": 0.9801,
+     "r_overlap": 0.961,
+     "n_gold": 77,
+     "n_pred": 74
     }
    },
    "high_risk_recall_by_label": {
-    "AADHAAR": 1.0,
+    "AADHAAR": 0.9888,
     "PAN": 1.0,
     "UPI_ID": 1.0,
-    "PHONE": 0.625,
+    "PHONE": 0.6364,
     "GSTIN": 1.0,
     "DATE_OF_BIRTH": 1.0
    },
    "unmapped_pred_labels": {
-    "AMOUNT": 30,
-    "CUSTOMER_ID": 2
+    "AMOUNT": 57,
+    "DATE": 11,
+    "SECRET": 11,
+    "EMPLOYEE_ID": 4,
+    "PAYMENT_CARD": 2,
+    "CUSTOMER_ID": 2,
+    "NATIONAL_ID": 1
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -504,137 +513,137 @@
    "adapter": "pipeline",
    "device": "cpu",
    "params": 140664251,
-   "docs_per_second": 31.39,
-   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.3383,
-   "p_exact": 0.4592,
-   "r_exact": 0.2679,
-   "f1_overlap": 0.3947,
-   "p_overlap": 0.5357,
-   "r_overlap": 0.3125,
-   "high_risk_recall_exact": 0.1122,
-   "high_risk_recall_overlap": 0.1346,
-   "char_redaction_recall": 0.9724,
-   "false_alarm_rate": 0.1667,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.1667,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 392,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "docs_per_second": 39.15,
+   "machine": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+   "f1_exact": 0.3533,
+   "p_exact": 0.4374,
+   "r_exact": 0.2964,
+   "f1_overlap": 0.4,
+   "p_overlap": 0.4952,
+   "r_overlap": 0.3355,
+   "high_risk_recall_exact": 0.1602,
+   "high_risk_recall_overlap": 0.1848,
+   "char_redaction_recall": 0.9665,
+   "false_alarm_rate": 0.2057,
+   "false_alarm_rate_any_label": 0.622,
+   "hard_negative_flag_rate": 0.2083,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 727,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.2612,
-     0.4173
+     0.3248,
+     0.3843
     ],
     "f1_overlap": [
-     0.3194,
-     0.4691
+     0.3713,
+     0.4297
     ],
     "high_risk_recall_exact": [
-     0.0556,
-     0.1806
+     0.1286,
+     0.1899
     ],
     "char_redaction_recall": [
-     0.9571,
-     0.9867
+     0.959,
+     0.9737
     ],
     "false_alarm_rate": [
-     0.0,
-     0.5
+     0.1538,
+     0.2593
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.3383,
-     "f1_overlap": 0.3947,
-     "high_risk_recall_exact": 0.1122,
-     "char_redaction_recall": 0.9724,
-     "false_alarm_rate": 0.1667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.3533,
+     "f1_overlap": 0.4,
+     "high_risk_recall_exact": 0.1602,
+     "char_redaction_recall": 0.9665,
+     "false_alarm_rate": 0.2057,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.0,
-     "f1_overlap": 0.0,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.1053,
+     "f1_overlap": 0.2895,
+     "high_risk_recall_exact": 0.1111,
+     "char_redaction_recall": 0.9213,
+     "false_alarm_rate": 0.1892,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.2753,
-     "f1_overlap": 0.3584,
-     "high_risk_recall_exact": 0.1417,
-     "char_redaction_recall": 0.9758,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.4146,
+     "f1_overlap": 0.4478,
+     "high_risk_recall_exact": 0.2378,
+     "char_redaction_recall": 0.9691,
+     "false_alarm_rate": 0.2154,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.5108,
-     "f1_overlap": 0.5231,
-     "high_risk_recall_exact": 0.1528,
-     "char_redaction_recall": 0.9794,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.3726,
+     "f1_overlap": 0.3981,
+     "high_risk_recall_exact": 0.1647,
+     "char_redaction_recall": 0.9804,
+     "false_alarm_rate": 0.2535,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.2581,
-     "f1_overlap": 0.3284,
-     "high_risk_recall_exact": 0.0583,
-     "char_redaction_recall": 0.9613,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.2921,
+     "f1_overlap": 0.3611,
+     "high_risk_recall_exact": 0.0897,
+     "char_redaction_recall": 0.9521,
+     "false_alarm_rate": 0.1111,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.8108,
-     "p_exact": 0.7143,
-     "r_exact": 0.9375,
-     "f1_overlap": 0.8649,
-     "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 63
+     "f1_exact": 0.7635,
+     "p_exact": 0.6619,
+     "r_exact": 0.902,
+     "f1_overlap": 0.8299,
+     "r_overlap": 0.9804,
+     "n_gold": 102,
+     "n_pred": 139
     },
     "ADDRESS": {
-     "f1_exact": 0.5812,
-     "p_exact": 0.4533,
-     "r_exact": 0.8095,
-     "f1_overlap": 0.7179,
+     "f1_exact": 0.5581,
+     "p_exact": 0.4255,
+     "r_exact": 0.8108,
+     "f1_overlap": 0.6884,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 75
+     "n_gold": 74,
+     "n_pred": 141
     },
     "PHONE": {
-     "f1_exact": 0.4027,
-     "p_exact": 0.297,
-     "r_exact": 0.625,
-     "f1_overlap": 0.4698,
-     "r_overlap": 0.7292,
-     "n_gold": 48,
-     "n_pred": 101
+     "f1_exact": 0.4336,
+     "p_exact": 0.2967,
+     "r_exact": 0.8052,
+     "f1_overlap": 0.4615,
+     "r_overlap": 0.8571,
+     "n_gold": 77,
+     "n_pred": 209
     },
     "EMAIL": {
-     "f1_exact": 0.8148,
-     "p_exact": 0.6875,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8148,
+     "f1_exact": 0.7763,
+     "p_exact": 0.6391,
+     "r_exact": 0.9884,
+     "f1_overlap": 0.7854,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 96
+     "n_gold": 86,
+     "n_pred": 133
     },
     "AADHAAR": {
      "f1_exact": 0.0,
@@ -642,7 +651,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 48,
+     "n_gold": 89,
      "n_pred": 0
     },
     "PAN": {
@@ -651,7 +660,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 78,
      "n_pred": 0
     },
     "GSTIN": {
@@ -660,7 +669,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 60,
+     "n_gold": 80,
      "n_pred": 0
     },
     "IFSC": {
@@ -669,7 +678,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 79,
      "n_pred": 0
     },
     "UPI_ID": {
@@ -678,35 +687,35 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 54,
+     "n_gold": 90,
      "n_pred": 0
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.0,
-     "p_exact": 0.0,
-     "r_exact": 0.0,
-     "f1_overlap": 0.2316,
-     "r_overlap": 0.1528,
-     "n_gold": 72,
-     "n_pred": 23
+     "f1_exact": 0.0288,
+     "p_exact": 0.0364,
+     "r_exact": 0.0238,
+     "f1_overlap": 0.1295,
+     "r_overlap": 0.1071,
+     "n_gold": 84,
+     "n_pred": 55
     },
     "DATE_OF_BIRTH": {
-     "f1_exact": 0.2326,
-     "p_exact": 0.7143,
-     "r_exact": 0.1389,
-     "f1_overlap": 0.3256,
-     "r_overlap": 0.1944,
-     "n_gold": 36,
-     "n_pred": 7
+     "f1_exact": 0.3232,
+     "p_exact": 0.6154,
+     "r_exact": 0.2192,
+     "f1_overlap": 0.4848,
+     "r_overlap": 0.3288,
+     "n_gold": 73,
+     "n_pred": 26
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.0,
-     "p_exact": 0.0,
-     "r_exact": 0.0,
-     "f1_overlap": 0.0215,
-     "r_overlap": 0.0152,
-     "n_gold": 66,
-     "n_pred": 27
+     "f1_exact": 0.0185,
+     "p_exact": 0.0417,
+     "r_exact": 0.0119,
+     "f1_overlap": 0.0185,
+     "r_overlap": 0.0119,
+     "n_gold": 84,
+     "n_pred": 24
     },
     "VOTER_ID": {
      "f1_exact": 0.0,
@@ -714,7 +723,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 24,
+     "n_gold": 77,
      "n_pred": 0
     }
    },
@@ -722,26 +731,31 @@
     "AADHAAR": 0.0,
     "PAN": 0.0,
     "UPI_ID": 0.0,
-    "PHONE": 0.625,
+    "PHONE": 0.8052,
     "GSTIN": 0.0,
-    "DATE_OF_BIRTH": 0.1389
+    "DATE_OF_BIRTH": 0.2192
    },
    "unmapped_pred_labels": {
-    "DRIVER_LICENSE": 263,
-    "NATIONAL_ID": 225,
-    "TAX_ID": 78,
-    "CREDIT_CARD": 70,
-    "DATE": 28,
-    "PASSPORT": 14,
-    "PASSWORD": 11,
-    "ACCOUNT_ID": 5
+    "DRIVER_LICENSE": 454,
+    "NATIONAL_ID": 383,
+    "TAX_ID": 134,
+    "CREDIT_CARD": 105,
+    "DATE": 68,
+    "AGE": 27,
+    "PASSPORT": 21,
+    "PASSWORD": 13,
+    "LOCATION": 13,
+    "ACCOUNT_ID": 8,
+    "SECRET": 3,
+    "USERNAME": 2,
+    "DEVICE_ID": 2
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -753,182 +767,182 @@
    "device": "cpu",
    "params": 558878757,
    "model_note": "Scored with the card's own Chitragupta class (tagger + rules), not the bare pipeline.",
-   "docs_per_second": 6.03,
+   "docs_per_second": 6.55,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.873,
-   "p_exact": 0.8179,
-   "r_exact": 0.936,
-   "f1_overlap": 0.9257,
-   "p_overlap": 0.8674,
-   "r_overlap": 0.9926,
-   "high_risk_recall_exact": 0.9776,
-   "high_risk_recall_overlap": 0.984,
-   "char_redaction_recall": 0.9459,
-   "false_alarm_rate": 0.0,
-   "false_alarm_rate_any_label": 0.0,
-   "hard_negative_flag_rate": 0.7917,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 769,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.8275,
+   "p_exact": 0.744,
+   "r_exact": 0.932,
+   "f1_overlap": 0.8846,
+   "p_overlap": 0.7954,
+   "r_overlap": 0.9963,
+   "high_risk_recall_exact": 0.9897,
+   "high_risk_recall_overlap": 0.9979,
+   "char_redaction_recall": 0.9269,
+   "false_alarm_rate": 0.4641,
+   "false_alarm_rate_any_label": 0.4641,
+   "hard_negative_flag_rate": 0.8843,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1344,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.8167,
-     0.9221
+     0.8067,
+     0.8463
     ],
     "f1_overlap": [
-     0.8962,
-     0.9496
+     0.871,
+     0.8971
     ],
     "high_risk_recall_exact": [
-     0.949,
-     1.0
+     0.9802,
+     0.998
     ],
     "char_redaction_recall": [
-     0.9032,
-     0.9821
+     0.9083,
+     0.944
     ],
     "false_alarm_rate": [
-     0.0,
-     0.0
+     0.3981,
+     0.5323
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.873,
-     "f1_overlap": 0.9257,
-     "high_risk_recall_exact": 0.9776,
-     "char_redaction_recall": 0.9459,
-     "false_alarm_rate": 0.0,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.8275,
+     "f1_overlap": 0.8846,
+     "high_risk_recall_exact": 0.9897,
+     "char_redaction_recall": 0.9269,
+     "false_alarm_rate": 0.4641,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.8,
-     "f1_overlap": 0.8,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.7765,
+     "f1_overlap": 0.8471,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.878,
+     "false_alarm_rate": 0.2432,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.8731,
-     "f1_overlap": 0.9399,
-     "high_risk_recall_exact": 0.9417,
-     "char_redaction_recall": 0.9361,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8163,
+     "f1_overlap": 0.8898,
+     "high_risk_recall_exact": 0.972,
+     "char_redaction_recall": 0.9276,
+     "false_alarm_rate": 0.4308,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.8452,
-     "f1_overlap": 0.9038,
-     "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9392,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8174,
+     "f1_overlap": 0.8721,
+     "high_risk_recall_exact": 0.9941,
+     "char_redaction_recall": 0.9234,
+     "false_alarm_rate": 0.493,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.9018,
-     "f1_overlap": 0.9379,
+     "f1_exact": 0.8571,
+     "f1_overlap": 0.8988,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9607,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "char_redaction_recall": 0.936,
+     "false_alarm_rate": 0.6944,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.9057,
-     "p_exact": 0.8276,
-     "r_exact": 1.0,
-     "f1_overlap": 0.9057,
+     "f1_exact": 0.8596,
+     "p_exact": 0.7594,
+     "r_exact": 0.9902,
+     "f1_overlap": 0.8681,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 58
+     "n_gold": 102,
+     "n_pred": 133
     },
     "ADDRESS": {
-     "f1_exact": 0.1579,
-     "p_exact": 0.125,
-     "r_exact": 0.2143,
-     "f1_overlap": 0.7368,
+     "f1_exact": 0.1523,
+     "p_exact": 0.122,
+     "r_exact": 0.2027,
+     "f1_overlap": 0.7513,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 72
+     "n_gold": 74,
+     "n_pred": 123
     },
     "PHONE": {
-     "f1_exact": 0.9462,
-     "p_exact": 0.9778,
-     "r_exact": 0.9167,
-     "f1_overlap": 0.9677,
-     "r_overlap": 0.9375,
-     "n_gold": 48,
-     "n_pred": 45
+     "f1_exact": 0.9935,
+     "p_exact": 1.0,
+     "r_exact": 0.987,
+     "f1_overlap": 0.9935,
+     "r_overlap": 0.987,
+     "n_gold": 77,
+     "n_pred": 76
     },
     "EMAIL": {
-     "f1_exact": 0.9701,
-     "p_exact": 0.9559,
-     "r_exact": 0.9848,
-     "f1_overlap": 0.9851,
-     "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 68
+     "f1_exact": 0.9467,
+     "p_exact": 0.9639,
+     "r_exact": 0.9302,
+     "f1_overlap": 0.9822,
+     "r_overlap": 0.9651,
+     "n_gold": 86,
+     "n_pred": 83
     },
     "AADHAAR": {
-     "f1_exact": 0.9697,
-     "p_exact": 0.9412,
-     "r_exact": 1.0,
-     "f1_overlap": 0.9697,
-     "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 51
-    },
-    "PAN": {
-     "f1_exact": 0.88,
-     "p_exact": 0.7857,
-     "r_exact": 1.0,
-     "f1_overlap": 0.88,
-     "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 84
-    },
-    "GSTIN": {
-     "f1_exact": 0.8,
-     "p_exact": 0.6667,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8,
-     "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 90
-    },
-    "IFSC": {
      "f1_exact": 1.0,
      "p_exact": 1.0,
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "n_gold": 89,
+     "n_pred": 89
+    },
+    "PAN": {
+     "f1_exact": 0.6872,
+     "p_exact": 0.5235,
+     "r_exact": 1.0,
+     "f1_overlap": 0.6872,
+     "r_overlap": 1.0,
+     "n_gold": 78,
+     "n_pred": 149
+    },
+    "GSTIN": {
+     "f1_exact": 0.6723,
+     "p_exact": 0.5063,
+     "r_exact": 1.0,
+     "f1_overlap": 0.6723,
+     "r_overlap": 1.0,
+     "n_gold": 80,
+     "n_pred": 158
+    },
+    "IFSC": {
+     "f1_exact": 0.9873,
+     "p_exact": 0.9873,
+     "r_exact": 0.9873,
+     "f1_overlap": 1.0,
+     "r_overlap": 1.0,
+     "n_gold": 79,
+     "n_pred": 79
     },
     "UPI_ID": {
-     "f1_exact": 0.9811,
-     "p_exact": 1.0,
-     "r_exact": 0.963,
-     "f1_overlap": 0.9811,
-     "r_overlap": 0.963,
-     "n_gold": 54,
-     "n_pred": 52
+     "f1_exact": 0.9836,
+     "p_exact": 0.9677,
+     "r_exact": 1.0,
+     "f1_overlap": 0.9836,
+     "r_overlap": 1.0,
+     "n_gold": 90,
+     "n_pred": 93
     },
     "VEHICLE_REG": {
      "f1_exact": 1.0,
@@ -936,26 +950,26 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 72,
-     "n_pred": 72
+     "n_gold": 84,
+     "n_pred": 84
     },
     "DATE_OF_BIRTH": {
-     "f1_exact": 0.9722,
-     "p_exact": 0.9722,
-     "r_exact": 0.9722,
+     "f1_exact": 0.9452,
+     "p_exact": 0.9452,
+     "r_exact": 0.9452,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 36
+     "n_gold": 73,
+     "n_pred": 73
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.9078,
-     "p_exact": 0.8533,
-     "r_exact": 0.9697,
-     "f1_overlap": 0.9362,
+     "f1_exact": 0.7867,
+     "p_exact": 0.6535,
+     "r_exact": 0.9881,
+     "f1_overlap": 0.7962,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 75
+     "n_gold": 84,
+     "n_pred": 127
     },
     "VOTER_ID": {
      "f1_exact": 1.0,
@@ -963,17 +977,17 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 24,
-     "n_pred": 24
+     "n_gold": 77,
+     "n_pred": 77
     }
    },
    "high_risk_recall_by_label": {
     "AADHAAR": 1.0,
     "PAN": 1.0,
-    "UPI_ID": 0.963,
-    "PHONE": 0.9167,
+    "UPI_ID": 1.0,
+    "PHONE": 0.987,
     "GSTIN": 1.0,
-    "DATE_OF_BIRTH": 0.9722
+    "DATE_OF_BIRTH": 0.9452
    },
    "unmapped_pred_labels": {},
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
@@ -981,7 +995,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -994,137 +1008,137 @@
    "adapter": "pipeline",
    "device": "cpu",
    "params": 149635624,
-   "docs_per_second": 8.37,
+   "docs_per_second": 4.64,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.0298,
-   "p_exact": 0.052,
-   "r_exact": 0.0208,
-   "f1_overlap": 0.1318,
-   "p_overlap": 0.2305,
-   "r_overlap": 0.0923,
-   "high_risk_recall_exact": 0.0449,
-   "high_risk_recall_overlap": 0.0769,
-   "char_redaction_recall": 0.4362,
-   "false_alarm_rate": 0.0,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.3056,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 269,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.0252,
+   "p_exact": 0.0388,
+   "r_exact": 0.0186,
+   "f1_overlap": 0.1435,
+   "p_overlap": 0.2209,
+   "r_overlap": 0.1062,
+   "high_risk_recall_exact": 0.037,
+   "high_risk_recall_overlap": 0.0862,
+   "char_redaction_recall": 0.4476,
+   "false_alarm_rate": 0.2153,
+   "false_alarm_rate_any_label": 0.5311,
+   "hard_negative_flag_rate": 0.3009,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 516,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.0084,
-     0.0555
+     0.015,
+     0.0356
     ],
     "f1_overlap": [
-     0.0782,
-     0.19
+     0.1199,
+     0.1665
     ],
     "high_risk_recall_exact": [
-     0.0139,
-     0.0816
+     0.0211,
+     0.054
     ],
     "char_redaction_recall": [
-     0.3773,
-     0.4993
+     0.4232,
+     0.4724
     ],
     "false_alarm_rate": [
-     0.0,
-     0.0
+     0.1614,
+     0.2732
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.0298,
-     "f1_overlap": 0.1318,
-     "high_risk_recall_exact": 0.0449,
-     "char_redaction_recall": 0.4362,
-     "false_alarm_rate": 0.0,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.0252,
+     "f1_overlap": 0.1435,
+     "high_risk_recall_exact": 0.037,
+     "char_redaction_recall": 0.4476,
+     "false_alarm_rate": 0.2153,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
      "f1_exact": 0.0,
-     "f1_overlap": 0.0,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 0.9846,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_overlap": 0.1235,
+     "high_risk_recall_exact": 0.0,
+     "char_redaction_recall": 0.6654,
+     "false_alarm_rate": 0.2432,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.0779,
-     "f1_overlap": 0.2013,
-     "high_risk_recall_exact": 0.1,
-     "char_redaction_recall": 0.586,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.0531,
+     "f1_overlap": 0.2286,
+     "high_risk_recall_exact": 0.0769,
+     "char_redaction_recall": 0.5111,
+     "false_alarm_rate": 0.1538,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.0148,
-     "f1_overlap": 0.1476,
-     "high_risk_recall_exact": 0.0278,
-     "char_redaction_recall": 0.3586,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.0183,
+     "f1_overlap": 0.117,
+     "high_risk_recall_exact": 0.0294,
+     "char_redaction_recall": 0.4358,
+     "false_alarm_rate": 0.2113,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.0,
-     "f1_overlap": 0.0629,
-     "high_risk_recall_exact": 0.0,
-     "char_redaction_recall": 0.3676,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.0085,
+     "f1_overlap": 0.0892,
+     "high_risk_recall_exact": 0.0128,
+     "char_redaction_recall": 0.3682,
+     "false_alarm_rate": 0.3056,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.0,
-     "p_exact": 0.0,
-     "r_exact": 0.0,
-     "f1_overlap": 0.0,
-     "r_overlap": 0.0,
-     "n_gold": 48,
-     "n_pred": 0
+     "f1_exact": 0.036,
+     "p_exact": 0.2222,
+     "r_exact": 0.0196,
+     "f1_overlap": 0.1261,
+     "r_overlap": 0.0686,
+     "n_gold": 102,
+     "n_pred": 9
     },
     "ADDRESS": {
      "f1_exact": 0.0,
      "p_exact": 0.0,
      "r_exact": 0.0,
-     "f1_overlap": 0.2917,
-     "r_overlap": 0.8333,
-     "n_gold": 42,
-     "n_pred": 198
+     "f1_overlap": 0.263,
+     "r_overlap": 0.7838,
+     "n_gold": 74,
+     "n_pred": 367
     },
     "PHONE": {
-     "f1_exact": 0.25,
-     "p_exact": 0.2188,
-     "r_exact": 0.2917,
-     "f1_overlap": 0.4286,
-     "r_overlap": 0.5,
-     "n_gold": 48,
-     "n_pred": 64
+     "f1_exact": 0.1748,
+     "p_exact": 0.1395,
+     "r_exact": 0.2338,
+     "f1_overlap": 0.4078,
+     "r_overlap": 0.5455,
+     "n_gold": 77,
+     "n_pred": 129
     },
     "EMAIL": {
      "f1_exact": 0.0,
      "p_exact": 0.0,
      "r_exact": 0.0,
-     "f1_overlap": 0.0822,
-     "r_overlap": 0.0455,
-     "n_gold": 66,
-     "n_pred": 7
+     "f1_overlap": 0.1443,
+     "r_overlap": 0.0814,
+     "n_gold": 86,
+     "n_pred": 11
     },
     "AADHAAR": {
      "f1_exact": 0.0,
@@ -1132,7 +1146,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 48,
+     "n_gold": 89,
      "n_pred": 0
     },
     "PAN": {
@@ -1141,7 +1155,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 78,
      "n_pred": 0
     },
     "GSTIN": {
@@ -1150,7 +1164,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 60,
+     "n_gold": 80,
      "n_pred": 0
     },
     "IFSC": {
@@ -1159,7 +1173,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 79,
      "n_pred": 0
     },
     "UPI_ID": {
@@ -1168,7 +1182,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 54,
+     "n_gold": 90,
      "n_pred": 0
     },
     "VEHICLE_REG": {
@@ -1177,7 +1191,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 72,
+     "n_gold": 84,
      "n_pred": 0
     },
     "DATE_OF_BIRTH": {
@@ -1186,7 +1200,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 36,
+     "n_gold": 73,
      "n_pred": 0
     },
     "BANK_ACCOUNT": {
@@ -1195,7 +1209,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 84,
      "n_pred": 0
     },
     "VOTER_ID": {
@@ -1204,7 +1218,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 24,
+     "n_gold": 77,
      "n_pred": 0
     }
    },
@@ -1212,26 +1226,28 @@
     "AADHAAR": 0.0,
     "PAN": 0.0,
     "UPI_ID": 0.0,
-    "PHONE": 0.2917,
+    "PHONE": 0.2338,
     "GSTIN": 0.0,
     "DATE_OF_BIRTH": 0.0
    },
    "unmapped_pred_labels": {
-    "SOCIALNUM": 294,
-    "AGE": 131,
-    "TAXNUM": 81,
-    "DRIVERLICENSENUM": 69,
-    "DATE": 18,
-    "SEX": 15,
-    "CITY": 4,
-    "IDCARDNUM": 1
+    "SOCIALNUM": 576,
+    "AGE": 239,
+    "TAXNUM": 148,
+    "DRIVERLICENSENUM": 122,
+    "DATE": 40,
+    "SEX": 37,
+    "CITY": 9,
+    "TIME": 3,
+    "IDCARDNUM": 1,
+    "TITLE": 1
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -1244,128 +1260,128 @@
    "adapter": "pipeline",
    "device": "cpu",
    "params": 307555617,
-   "docs_per_second": 13.76,
+   "docs_per_second": 9.48,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.8682,
-   "p_exact": 0.8095,
-   "r_exact": 0.936,
-   "f1_overlap": 0.8903,
-   "p_overlap": 0.8301,
-   "r_overlap": 0.9598,
+   "f1_exact": 0.8296,
+   "p_exact": 0.7428,
+   "r_exact": 0.9394,
+   "f1_overlap": 0.8453,
+   "p_overlap": 0.7568,
+   "r_overlap": 0.9571,
    "high_risk_recall_exact": 1.0,
    "high_risk_recall_overlap": 1.0,
-   "char_redaction_recall": 0.9853,
-   "false_alarm_rate": 0.1667,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.8333,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 777,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "char_redaction_recall": 0.9873,
+   "false_alarm_rate": 0.4545,
+   "false_alarm_rate_any_label": 0.4545,
+   "hard_negative_flag_rate": 0.9167,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1357,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.8199,
-     0.9128
+     0.8084,
+     0.8514
     ],
     "f1_overlap": [
-     0.8514,
-     0.9267
+     0.8254,
+     0.8663
     ],
     "high_risk_recall_exact": [
      1.0,
      1.0
     ],
     "char_redaction_recall": [
-     0.9673,
-     0.9995
+     0.9822,
+     0.9919
     ],
     "false_alarm_rate": [
-     0.0,
-     0.5
+     0.3875,
+     0.5216
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.8682,
-     "f1_overlap": 0.8903,
+     "f1_exact": 0.8296,
+     "f1_overlap": 0.8453,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9853,
-     "false_alarm_rate": 0.1667,
-     "docs": 360,
-     "gold_spans": 672
+     "char_redaction_recall": 0.9873,
+     "false_alarm_rate": 0.4545,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.9231,
-     "f1_overlap": 0.9231,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.8861,
+     "f1_overlap": 0.8861,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.9823,
+     "false_alarm_rate": 0.1622,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.8779,
-     "f1_overlap": 0.9079,
+     "f1_exact": 0.8296,
+     "f1_overlap": 0.8349,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9986,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "char_redaction_recall": 0.9994,
+     "false_alarm_rate": 0.4923,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.8008,
-     "f1_overlap": 0.8337,
+     "f1_exact": 0.8109,
+     "f1_overlap": 0.8383,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9893,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "char_redaction_recall": 0.9848,
+     "false_alarm_rate": 0.4507,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.9253,
-     "f1_overlap": 0.9295,
+     "f1_exact": 0.8464,
+     "f1_overlap": 0.8603,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9686,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "char_redaction_recall": 0.978,
+     "false_alarm_rate": 0.6944,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.7191,
-     "p_exact": 0.7805,
-     "r_exact": 0.6667,
-     "f1_overlap": 0.7865,
-     "r_overlap": 0.7292,
-     "n_gold": 48,
-     "n_pred": 41
+     "f1_exact": 0.86,
+     "p_exact": 0.8776,
+     "r_exact": 0.8431,
+     "f1_overlap": 0.92,
+     "r_overlap": 0.902,
+     "n_gold": 102,
+     "n_pred": 98
     },
     "ADDRESS": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
+     "f1_exact": 0.9867,
+     "p_exact": 0.9737,
      "r_exact": 1.0,
-     "f1_overlap": 1.0,
+     "f1_overlap": 0.9867,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "n_gold": 74,
+     "n_pred": 76
     },
     "PHONE": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
+     "f1_exact": 0.9935,
+     "p_exact": 0.9872,
      "r_exact": 1.0,
-     "f1_overlap": 1.0,
+     "f1_overlap": 0.9935,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 48
+     "n_gold": 77,
+     "n_pred": 78
     },
     "EMAIL": {
      "f1_exact": 1.0,
@@ -1373,44 +1389,44 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 66
+     "n_gold": 86,
+     "n_pred": 86
     },
     "AADHAAR": {
-     "f1_exact": 0.8889,
-     "p_exact": 0.8,
+     "f1_exact": 0.7739,
+     "p_exact": 0.6312,
      "r_exact": 1.0,
-     "f1_overlap": 0.8889,
+     "f1_overlap": 0.7739,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 60
+     "n_gold": 89,
+     "n_pred": 141
     },
     "PAN": {
-     "f1_exact": 0.8516,
-     "p_exact": 0.7416,
+     "f1_exact": 0.6446,
+     "p_exact": 0.4756,
      "r_exact": 1.0,
-     "f1_overlap": 0.8516,
+     "f1_overlap": 0.6446,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 89
+     "n_gold": 78,
+     "n_pred": 164
     },
     "GSTIN": {
-     "f1_exact": 0.7843,
-     "p_exact": 0.6452,
+     "f1_exact": 0.6557,
+     "p_exact": 0.4878,
      "r_exact": 1.0,
-     "f1_overlap": 0.7843,
+     "f1_overlap": 0.6557,
      "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 93
+     "n_gold": 80,
+     "n_pred": 164
     },
     "IFSC": {
-     "f1_exact": 0.4186,
-     "p_exact": 0.4091,
-     "r_exact": 0.4286,
-     "f1_overlap": 0.7209,
-     "r_overlap": 0.7381,
-     "n_gold": 42,
-     "n_pred": 44
+     "f1_exact": 0.4627,
+     "p_exact": 0.5636,
+     "r_exact": 0.3924,
+     "f1_overlap": 0.6567,
+     "r_overlap": 0.557,
+     "n_gold": 79,
+     "n_pred": 55
     },
     "UPI_ID": {
      "f1_exact": 1.0,
@@ -1418,17 +1434,17 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 54,
-     "n_pred": 54
+     "n_gold": 90,
+     "n_pred": 90
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.8675,
-     "p_exact": 0.766,
+     "f1_exact": 0.8038,
+     "p_exact": 0.672,
      "r_exact": 1.0,
-     "f1_overlap": 0.8675,
+     "f1_overlap": 0.8038,
      "r_overlap": 1.0,
-     "n_gold": 72,
-     "n_pred": 94
+     "n_gold": 84,
+     "n_pred": 125
     },
     "DATE_OF_BIRTH": {
      "f1_exact": 1.0,
@@ -1436,26 +1452,26 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 36
+     "n_gold": 73,
+     "n_pred": 73
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.9545,
-     "p_exact": 0.9545,
-     "r_exact": 0.9545,
-     "f1_overlap": 0.9545,
-     "r_overlap": 0.9545,
-     "n_gold": 66,
-     "n_pred": 66
+     "f1_exact": 0.9071,
+     "p_exact": 0.8384,
+     "r_exact": 0.9881,
+     "f1_overlap": 0.9071,
+     "r_overlap": 0.9881,
+     "n_gold": 84,
+     "n_pred": 99
     },
     "VOTER_ID": {
-     "f1_exact": 0.7059,
-     "p_exact": 0.5455,
+     "f1_exact": 0.8324,
+     "p_exact": 0.713,
      "r_exact": 1.0,
-     "f1_overlap": 0.7059,
+     "f1_overlap": 0.8324,
      "r_overlap": 1.0,
-     "n_gold": 24,
-     "n_pred": 44
+     "n_gold": 77,
+     "n_pred": 108
     }
    },
    "high_risk_recall_by_label": {
@@ -1472,7 +1488,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -1485,173 +1501,173 @@
    "adapter": "pipeline",
    "device": "cpu",
    "params": 140654241,
-   "docs_per_second": 50.72,
-   "machine": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
-   "f1_exact": 0.8873,
-   "p_exact": 0.8422,
-   "r_exact": 0.9375,
-   "f1_overlap": 0.9239,
-   "p_overlap": 0.877,
-   "r_overlap": 0.9762,
-   "high_risk_recall_exact": 0.9808,
-   "high_risk_recall_overlap": 0.9936,
-   "char_redaction_recall": 0.9777,
-   "false_alarm_rate": 0.1667,
-   "false_alarm_rate_any_label": 0.1667,
-   "hard_negative_flag_rate": 0.5972,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 748,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "docs_per_second": 30.08,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "f1_exact": 0.8831,
+   "p_exact": 0.8246,
+   "r_exact": 0.9506,
+   "f1_overlap": 0.9091,
+   "p_overlap": 0.8488,
+   "r_overlap": 0.9786,
+   "high_risk_recall_exact": 0.9918,
+   "high_risk_recall_overlap": 0.9979,
+   "char_redaction_recall": 0.9747,
+   "false_alarm_rate": 0.3445,
+   "false_alarm_rate_any_label": 0.3445,
+   "hard_negative_flag_rate": 0.6667,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1237,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.8334,
-     0.9314
+     0.8652,
+     0.9004
     ],
     "f1_overlap": [
-     0.8935,
-     0.9516
+     0.8958,
+     0.9226
     ],
     "high_risk_recall_exact": [
-     0.9404,
-     1.0
+     0.982,
+     0.998
     ],
     "char_redaction_recall": [
-     0.9586,
-     0.9929
+     0.9653,
+     0.9834
     ],
     "false_alarm_rate": [
-     0.0,
-     0.5
+     0.2815,
+     0.4121
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.8873,
-     "f1_overlap": 0.9239,
-     "high_risk_recall_exact": 0.9808,
-     "char_redaction_recall": 0.9777,
-     "false_alarm_rate": 0.1667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.8831,
+     "f1_overlap": 0.9091,
+     "high_risk_recall_exact": 0.9918,
+     "char_redaction_recall": 0.9747,
+     "false_alarm_rate": 0.3445,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.75,
-     "f1_overlap": 0.75,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.7901,
+     "f1_overlap": 0.8395,
+     "high_risk_recall_exact": 1.0,
+     "char_redaction_recall": 0.9173,
+     "false_alarm_rate": 0.1892,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.9262,
-     "f1_overlap": 0.953,
-     "high_risk_recall_exact": 0.95,
-     "char_redaction_recall": 0.9938,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8806,
+     "f1_overlap": 0.9083,
+     "high_risk_recall_exact": 0.979,
+     "char_redaction_recall": 0.9895,
+     "false_alarm_rate": 0.3231,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.8865,
-     "f1_overlap": 0.9122,
-     "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.9926,
-     "false_alarm_rate": 0.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.9007,
+     "f1_overlap": 0.9201,
+     "high_risk_recall_exact": 0.9941,
+     "char_redaction_recall": 0.9919,
+     "false_alarm_rate": 0.3521,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.8571,
-     "f1_overlap": 0.9143,
+     "f1_exact": 0.8755,
+     "f1_overlap": 0.9048,
      "high_risk_recall_exact": 1.0,
-     "char_redaction_recall": 0.947,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "char_redaction_recall": 0.9446,
+     "false_alarm_rate": 0.5278,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.7692,
-     "p_exact": 0.814,
-     "r_exact": 0.7292,
-     "f1_overlap": 0.8132,
-     "r_overlap": 0.7708,
-     "n_gold": 48,
-     "n_pred": 43
-    },
-    "ADDRESS": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
-     "r_exact": 1.0,
-     "f1_overlap": 1.0,
-     "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
-    },
-    "PHONE": {
-     "f1_exact": 0.8866,
-     "p_exact": 0.8776,
-     "r_exact": 0.8958,
-     "f1_overlap": 0.9485,
-     "r_overlap": 0.9583,
-     "n_gold": 48,
-     "n_pred": 49
-    },
-    "EMAIL": {
-     "f1_exact": 0.8841,
-     "p_exact": 0.8472,
-     "r_exact": 0.9242,
-     "f1_overlap": 0.9565,
-     "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 72
-    },
-    "AADHAAR": {
-     "f1_exact": 0.8727,
-     "p_exact": 0.7742,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8727,
-     "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 62
-    },
-    "PAN": {
-     "f1_exact": 0.8609,
-     "p_exact": 0.7647,
-     "r_exact": 0.9848,
-     "f1_overlap": 0.8742,
-     "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 85
-    },
-    "GSTIN": {
-     "f1_exact": 0.8,
-     "p_exact": 0.6667,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8,
-     "r_overlap": 1.0,
-     "n_gold": 60,
+     "f1_exact": 0.8438,
+     "p_exact": 0.9,
+     "r_exact": 0.7941,
+     "f1_overlap": 0.9062,
+     "r_overlap": 0.8529,
+     "n_gold": 102,
      "n_pred": 90
     },
-    "IFSC": {
-     "f1_exact": 0.8539,
-     "p_exact": 0.8085,
-     "r_exact": 0.9048,
-     "f1_overlap": 0.9438,
+    "ADDRESS": {
+     "f1_exact": 0.8667,
+     "p_exact": 0.8553,
+     "r_exact": 0.8784,
+     "f1_overlap": 0.9867,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 47
+     "n_gold": 74,
+     "n_pred": 76
+    },
+    "PHONE": {
+     "f1_exact": 0.9434,
+     "p_exact": 0.9146,
+     "r_exact": 0.974,
+     "f1_overlap": 0.9686,
+     "r_overlap": 1.0,
+     "n_gold": 77,
+     "n_pred": 82
+    },
+    "EMAIL": {
+     "f1_exact": 0.9827,
+     "p_exact": 0.977,
+     "r_exact": 0.9884,
+     "f1_overlap": 0.9942,
+     "r_overlap": 1.0,
+     "n_gold": 86,
+     "n_pred": 87
+    },
+    "AADHAAR": {
+     "f1_exact": 0.7807,
+     "p_exact": 0.6403,
+     "r_exact": 1.0,
+     "f1_overlap": 0.7807,
+     "r_overlap": 1.0,
+     "n_gold": 89,
+     "n_pred": 139
+    },
+    "PAN": {
+     "f1_exact": 0.761,
+     "p_exact": 0.6142,
+     "r_exact": 1.0,
+     "f1_overlap": 0.761,
+     "r_overlap": 1.0,
+     "n_gold": 78,
+     "n_pred": 127
+    },
+    "GSTIN": {
+     "f1_exact": 0.7143,
+     "p_exact": 0.5556,
+     "r_exact": 1.0,
+     "f1_overlap": 0.7143,
+     "r_overlap": 1.0,
+     "n_gold": 80,
+     "n_pred": 144
+    },
+    "IFSC": {
+     "f1_exact": 0.878,
+     "p_exact": 0.8471,
+     "r_exact": 0.9114,
+     "f1_overlap": 0.9634,
+     "r_overlap": 1.0,
+     "n_gold": 79,
+     "n_pred": 85
     },
     "UPI_ID": {
      "f1_exact": 1.0,
@@ -1659,53 +1675,53 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 54,
-     "n_pred": 54
+     "n_gold": 90,
+     "n_pred": 90
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.9655,
-     "p_exact": 0.9589,
-     "r_exact": 0.9722,
-     "f1_overlap": 0.9931,
-     "r_overlap": 1.0,
-     "n_gold": 72,
-     "n_pred": 73
-    },
-    "DATE_OF_BIRTH": {
      "f1_exact": 1.0,
      "p_exact": 1.0,
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 36
+     "n_gold": 84,
+     "n_pred": 84
+    },
+    "DATE_OF_BIRTH": {
+     "f1_exact": 0.9793,
+     "p_exact": 0.9861,
+     "r_exact": 0.9726,
+     "f1_overlap": 0.9931,
+     "r_overlap": 0.9863,
+     "n_gold": 73,
+     "n_pred": 72
     },
     "BANK_ACCOUNT": {
+     "f1_exact": 0.9524,
+     "p_exact": 0.9524,
+     "r_exact": 0.9524,
+     "f1_overlap": 0.9762,
+     "r_overlap": 0.9762,
+     "n_gold": 84,
+     "n_pred": 84
+    },
+    "VOTER_ID": {
      "f1_exact": 0.9091,
      "p_exact": 0.9091,
      "r_exact": 0.9091,
-     "f1_overlap": 0.9545,
-     "r_overlap": 0.9545,
-     "n_gold": 66,
-     "n_pred": 66
-    },
-    "VOTER_ID": {
-     "f1_exact": 0.6792,
-     "p_exact": 0.6207,
-     "r_exact": 0.75,
-     "f1_overlap": 0.9057,
-     "r_overlap": 1.0,
-     "n_gold": 24,
-     "n_pred": 29
+     "f1_overlap": 0.9351,
+     "r_overlap": 0.9351,
+     "n_gold": 77,
+     "n_pred": 77
     }
    },
    "high_risk_recall_by_label": {
     "AADHAAR": 1.0,
-    "PAN": 0.9848,
+    "PAN": 1.0,
     "UPI_ID": 1.0,
-    "PHONE": 0.8958,
+    "PHONE": 0.974,
     "GSTIN": 1.0,
-    "DATE_OF_BIRTH": 1.0
+    "DATE_OF_BIRTH": 0.9726
    },
    "unmapped_pred_labels": {},
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
@@ -1713,7 +1729,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -1738,191 +1754,191 @@
    "adapter": "gliner2",
    "device": "cpu",
    "params": 307098645,
-   "docs_per_second": 4.05,
+   "docs_per_second": 5.41,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.7573,
-   "p_exact": 0.7443,
-   "r_exact": 0.7708,
-   "f1_overlap": 0.8056,
-   "p_overlap": 0.7917,
-   "r_overlap": 0.8199,
-   "high_risk_recall_exact": 0.7853,
-   "high_risk_recall_overlap": 0.8429,
-   "char_redaction_recall": 0.7911,
-   "false_alarm_rate": 0.6667,
-   "false_alarm_rate_any_label": 0.6667,
-   "hard_negative_flag_rate": 0.4583,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 696,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.7643,
+   "p_exact": 0.7552,
+   "r_exact": 0.7735,
+   "f1_overlap": 0.8158,
+   "p_overlap": 0.8062,
+   "r_overlap": 0.8257,
+   "high_risk_recall_exact": 0.7926,
+   "high_risk_recall_overlap": 0.8583,
+   "char_redaction_recall": 0.7847,
+   "false_alarm_rate": 0.2057,
+   "false_alarm_rate_any_label": 0.2057,
+   "hard_negative_flag_rate": 0.338,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1099,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.6973,
-     0.8129
+     0.7434,
+     0.7861
     ],
     "f1_overlap": [
-     0.7412,
-     0.8628
+     0.7969,
+     0.8346
     ],
     "high_risk_recall_exact": [
-     0.6928,
-     0.8729
+     0.759,
+     0.8259
     ],
     "char_redaction_recall": [
-     0.7011,
-     0.8819
+     0.7534,
+     0.8164
     ],
     "false_alarm_rate": [
-     0.2458,
-     1.0
+     0.1527,
+     0.2627
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.7573,
-     "f1_overlap": 0.8056,
-     "high_risk_recall_exact": 0.7853,
-     "char_redaction_recall": 0.7911,
-     "false_alarm_rate": 0.6667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.7643,
+     "f1_overlap": 0.8158,
+     "high_risk_recall_exact": 0.7926,
+     "char_redaction_recall": 0.7847,
+     "false_alarm_rate": 0.2057,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.1111,
-     "f1_overlap": 0.6667,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.5,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.75,
+     "f1_overlap": 0.8333,
+     "high_risk_recall_exact": 0.8889,
+     "char_redaction_recall": 0.7559,
+     "false_alarm_rate": 0.1081,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.7574,
-     "f1_overlap": 0.8118,
-     "high_risk_recall_exact": 0.7,
-     "char_redaction_recall": 0.8135,
-     "false_alarm_rate": 1.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.8018,
+     "f1_overlap": 0.8316,
+     "high_risk_recall_exact": 0.8112,
+     "char_redaction_recall": 0.7803,
+     "false_alarm_rate": 0.2769,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.7547,
-     "f1_overlap": 0.7547,
-     "high_risk_recall_exact": 0.8333,
-     "char_redaction_recall": 0.7267,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.7285,
+     "f1_overlap": 0.7947,
+     "high_risk_recall_exact": 0.7882,
+     "char_redaction_recall": 0.7675,
+     "false_alarm_rate": 0.1549,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.7835,
-     "f1_overlap": 0.8495,
-     "high_risk_recall_exact": 0.8417,
-     "char_redaction_recall": 0.8325,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.7685,
+     "f1_overlap": 0.822,
+     "high_risk_recall_exact": 0.7692,
+     "char_redaction_recall": 0.8133,
+     "false_alarm_rate": 0.2778,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.5755,
-     "p_exact": 0.4396,
-     "r_exact": 0.8333,
-     "f1_overlap": 0.5755,
-     "r_overlap": 0.8333,
-     "n_gold": 48,
-     "n_pred": 91
+     "f1_exact": 0.7822,
+     "p_exact": 0.7154,
+     "r_exact": 0.8627,
+     "f1_overlap": 0.8356,
+     "r_overlap": 0.9216,
+     "n_gold": 102,
+     "n_pred": 123
     },
     "ADDRESS": {
      "f1_exact": 0.0,
      "p_exact": 0.0,
      "r_exact": 0.0,
-     "f1_overlap": 0.0,
-     "r_overlap": 0.0,
-     "n_gold": 42,
-     "n_pred": 0
+     "f1_overlap": 0.0506,
+     "r_overlap": 0.027,
+     "n_gold": 74,
+     "n_pred": 5
     },
     "PHONE": {
-     "f1_exact": 0.7647,
-     "p_exact": 0.7222,
-     "r_exact": 0.8125,
-     "f1_overlap": 0.7647,
-     "r_overlap": 0.8125,
-     "n_gold": 48,
-     "n_pred": 54
+     "f1_exact": 0.8519,
+     "p_exact": 0.8118,
+     "r_exact": 0.8961,
+     "f1_overlap": 0.8519,
+     "r_overlap": 0.8961,
+     "n_gold": 77,
+     "n_pred": 85
     },
     "EMAIL": {
-     "f1_exact": 0.8302,
-     "p_exact": 0.7097,
+     "f1_exact": 0.7167,
+     "p_exact": 0.5584,
      "r_exact": 1.0,
-     "f1_overlap": 0.8302,
+     "f1_overlap": 0.7167,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 93
+     "n_gold": 86,
+     "n_pred": 154
     },
     "AADHAAR": {
-     "f1_exact": 0.9495,
-     "p_exact": 0.9216,
-     "r_exact": 0.9792,
-     "f1_overlap": 0.9495,
-     "r_overlap": 0.9792,
-     "n_gold": 48,
-     "n_pred": 51
+     "f1_exact": 0.9016,
+     "p_exact": 0.8365,
+     "r_exact": 0.9775,
+     "f1_overlap": 0.9016,
+     "r_overlap": 0.9775,
+     "n_gold": 89,
+     "n_pred": 104
     },
     "PAN": {
-     "f1_exact": 0.9474,
-     "p_exact": 0.9403,
-     "r_exact": 0.9545,
-     "f1_overlap": 0.9474,
-     "r_overlap": 0.9545,
-     "n_gold": 66,
-     "n_pred": 67
+     "f1_exact": 0.8254,
+     "p_exact": 0.7027,
+     "r_exact": 1.0,
+     "f1_overlap": 0.8254,
+     "r_overlap": 1.0,
+     "n_gold": 78,
+     "n_pred": 111
     },
     "GSTIN": {
-     "f1_exact": 0.8392,
-     "p_exact": 0.7229,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8392,
-     "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 83
+     "f1_exact": 0.9518,
+     "p_exact": 0.9186,
+     "r_exact": 0.9875,
+     "f1_overlap": 0.9518,
+     "r_overlap": 0.9875,
+     "n_gold": 80,
+     "n_pred": 86
     },
     "IFSC": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
-     "r_exact": 1.0,
-     "f1_overlap": 1.0,
+     "f1_exact": 0.9222,
+     "p_exact": 0.875,
+     "r_exact": 0.9747,
+     "f1_overlap": 0.9461,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "n_gold": 79,
+     "n_pred": 88
     },
     "UPI_ID": {
      "f1_exact": 0.0,
      "p_exact": 0.0,
      "r_exact": 0.0,
-     "f1_overlap": 0.48,
-     "r_overlap": 0.3333,
-     "n_gold": 54,
-     "n_pred": 21
+     "f1_overlap": 0.512,
+     "r_overlap": 0.3556,
+     "n_gold": 90,
+     "n_pred": 35
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.7778,
-     "p_exact": 0.7778,
-     "r_exact": 0.7778,
-     "f1_overlap": 0.7778,
-     "r_overlap": 0.7778,
-     "n_gold": 72,
-     "n_pred": 72
+     "f1_exact": 0.7059,
+     "p_exact": 0.6977,
+     "r_exact": 0.7143,
+     "f1_overlap": 0.7294,
+     "r_overlap": 0.7381,
+     "n_gold": 84,
+     "n_pred": 86
     },
     "DATE_OF_BIRTH": {
      "f1_exact": 1.0,
@@ -1930,34 +1946,34 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 36
+     "n_gold": 73,
+     "n_pred": 73
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.7031,
-     "p_exact": 0.7258,
-     "r_exact": 0.6818,
-     "f1_overlap": 0.9375,
-     "r_overlap": 0.9091,
-     "n_gold": 66,
-     "n_pred": 62
+     "f1_exact": 0.7308,
+     "p_exact": 0.7917,
+     "r_exact": 0.6786,
+     "f1_overlap": 0.8846,
+     "r_overlap": 0.8214,
+     "n_gold": 84,
+     "n_pred": 72
     },
     "VOTER_ID": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
-     "r_exact": 1.0,
-     "f1_overlap": 1.0,
-     "r_overlap": 1.0,
-     "n_gold": 24,
-     "n_pred": 24
+     "f1_exact": 0.987,
+     "p_exact": 0.987,
+     "r_exact": 0.987,
+     "f1_overlap": 0.987,
+     "r_overlap": 0.987,
+     "n_gold": 77,
+     "n_pred": 77
     }
    },
    "high_risk_recall_by_label": {
-    "AADHAAR": 0.9792,
-    "PAN": 0.9545,
+    "AADHAAR": 0.9775,
+    "PAN": 1.0,
     "UPI_ID": 0.0,
-    "PHONE": 0.8125,
-    "GSTIN": 1.0,
+    "PHONE": 0.8961,
+    "GSTIN": 0.9875,
     "DATE_OF_BIRTH": 1.0
    },
    "unmapped_pred_labels": {},
@@ -1966,7 +1982,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -1980,128 +1996,128 @@
    "device": "cpu",
    "params": 57453347,
    "model_note": "Card: structured IDs (Aadhaar, PAN, IFSC, GSTIN, vehicle, voter ID, +91 phones, email) come from a separate regex layer that is not on HF; scored as the HF model alone.",
-   "docs_per_second": 72.81,
+   "docs_per_second": 51.37,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.3141,
-   "p_exact": 0.3511,
-   "r_exact": 0.2842,
-   "f1_overlap": 0.3289,
-   "p_overlap": 0.3676,
-   "r_overlap": 0.2976,
-   "high_risk_recall_exact": 0.1442,
-   "high_risk_recall_overlap": 0.1506,
-   "char_redaction_recall": 0.8519,
-   "false_alarm_rate": 0.3333,
-   "false_alarm_rate_any_label": 0.3333,
-   "hard_negative_flag_rate": 0.3333,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 544,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.3023,
+   "p_exact": 0.3136,
+   "r_exact": 0.2917,
+   "f1_overlap": 0.3158,
+   "p_overlap": 0.3277,
+   "r_overlap": 0.3048,
+   "high_risk_recall_exact": 0.1561,
+   "high_risk_recall_overlap": 0.1581,
+   "char_redaction_recall": 0.8641,
+   "false_alarm_rate": 0.4115,
+   "false_alarm_rate_any_label": 0.7321,
+   "hard_negative_flag_rate": 0.3056,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 998,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.2423,
-     0.3932
+     0.2776,
+     0.3288
     ],
     "f1_overlap": [
-     0.2558,
-     0.4087
+     0.2904,
+     0.3421
     ],
     "high_risk_recall_exact": [
-     0.0567,
-     0.2415
+     0.1264,
+     0.1874
     ],
     "char_redaction_recall": [
-     0.8109,
-     0.8946
+     0.8488,
+     0.8794
     ],
     "false_alarm_rate": [
-     0.0,
-     0.8
+     0.3476,
+     0.4806
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.3141,
-     "f1_overlap": 0.3289,
-     "high_risk_recall_exact": 0.1442,
-     "char_redaction_recall": 0.8519,
-     "false_alarm_rate": 0.3333,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.3023,
+     "f1_overlap": 0.3158,
+     "high_risk_recall_exact": 0.1561,
+     "char_redaction_recall": 0.8641,
+     "false_alarm_rate": 0.4115,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.6316,
-     "f1_overlap": 0.6316,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.4516,
+     "f1_overlap": 0.4516,
+     "high_risk_recall_exact": 0.1667,
+     "char_redaction_recall": 0.937,
+     "false_alarm_rate": 0.3514,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.3679,
-     "f1_overlap": 0.399,
-     "high_risk_recall_exact": 0.225,
-     "char_redaction_recall": 0.923,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.3239,
+     "f1_overlap": 0.3406,
+     "high_risk_recall_exact": 0.1818,
+     "char_redaction_recall": 0.8734,
+     "false_alarm_rate": 0.2923,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.3053,
-     "f1_overlap": 0.3206,
-     "high_risk_recall_exact": 0.1667,
-     "char_redaction_recall": 0.7909,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.2957,
+     "f1_overlap": 0.3106,
+     "high_risk_recall_exact": 0.1941,
+     "char_redaction_recall": 0.8671,
+     "false_alarm_rate": 0.6761,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.2584,
-     "f1_overlap": 0.2584,
-     "high_risk_recall_exact": 0.05,
-     "char_redaction_recall": 0.8465,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.2648,
+     "f1_overlap": 0.2753,
+     "high_risk_recall_exact": 0.0897,
+     "char_redaction_recall": 0.8421,
+     "false_alarm_rate": 0.1667,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.3623,
-     "p_exact": 0.2212,
-     "r_exact": 1.0,
-     "f1_overlap": 0.3623,
+     "f1_exact": 0.396,
+     "p_exact": 0.2494,
+     "r_exact": 0.9608,
+     "f1_overlap": 0.4121,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 217
+     "n_gold": 102,
+     "n_pred": 393
     },
     "ADDRESS": {
-     "f1_exact": 0.5324,
-     "p_exact": 0.3814,
-     "r_exact": 0.881,
-     "f1_overlap": 0.6043,
+     "f1_exact": 0.4662,
+     "p_exact": 0.3108,
+     "r_exact": 0.9324,
+     "f1_overlap": 0.5,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 97
+     "n_gold": 74,
+     "n_pred": 222
     },
     "PHONE": {
-     "f1_exact": 0.5294,
-     "p_exact": 0.3689,
-     "r_exact": 0.9375,
-     "f1_overlap": 0.5529,
-     "r_overlap": 0.9792,
-     "n_gold": 48,
-     "n_pred": 122
+     "f1_exact": 0.4935,
+     "p_exact": 0.329,
+     "r_exact": 0.987,
+     "f1_overlap": 0.5,
+     "r_overlap": 1.0,
+     "n_gold": 77,
+     "n_pred": 231
     },
     "EMAIL": {
      "f1_exact": 0.0,
@@ -2109,7 +2125,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 86,
      "n_pred": 0
     },
     "AADHAAR": {
@@ -2118,7 +2134,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 48,
+     "n_gold": 89,
      "n_pred": 0
     },
     "PAN": {
@@ -2127,7 +2143,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 78,
      "n_pred": 0
     },
     "GSTIN": {
@@ -2136,7 +2152,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 60,
+     "n_gold": 80,
      "n_pred": 0
     },
     "IFSC": {
@@ -2145,7 +2161,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 79,
      "n_pred": 0
     },
     "UPI_ID": {
@@ -2154,7 +2170,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 54,
+     "n_gold": 90,
      "n_pred": 0
     },
     "VEHICLE_REG": {
@@ -2163,7 +2179,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 72,
+     "n_gold": 84,
      "n_pred": 0
     },
     "DATE_OF_BIRTH": {
@@ -2172,17 +2188,17 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 36,
+     "n_gold": 73,
      "n_pred": 0
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.7011,
-     "p_exact": 0.5648,
-     "r_exact": 0.9242,
-     "f1_overlap": 0.7241,
-     "r_overlap": 0.9545,
-     "n_gold": 66,
-     "n_pred": 108
+     "f1_exact": 0.5932,
+     "p_exact": 0.4605,
+     "r_exact": 0.8333,
+     "f1_overlap": 0.6271,
+     "r_overlap": 0.881,
+     "n_gold": 84,
+     "n_pred": 152
     },
     "VOTER_ID": {
      "f1_exact": 0.0,
@@ -2190,7 +2206,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 24,
+     "n_gold": 77,
      "n_pred": 0
     }
    },
@@ -2198,21 +2214,21 @@
     "AADHAAR": 0.0,
     "PAN": 0.0,
     "UPI_ID": 0.0,
-    "PHONE": 0.9375,
+    "PHONE": 0.987,
     "GSTIN": 0.0,
     "DATE_OF_BIRTH": 0.0
    },
    "unmapped_pred_labels": {
-    "GOVERNMENT_ID": 347,
-    "CITY": 65,
-    "DRIVERS_LICENSE": 35
+    "GOVERNMENT_ID": 593,
+    "CITY": 135,
+    "DRIVERS_LICENSE": 60
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -2249,110 +2265,110 @@
    "device": "cpu",
    "params": null,
    "model_note": "Presidio 2.2.366 default recognizers + InAadhaar, InPan, InGstin, InVehicleRegistration, InVoter, InPassport; language en; default score threshold (0).",
-   "docs_per_second": 151.08,
+   "docs_per_second": 95.86,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.4334,
-   "p_exact": 0.379,
-   "r_exact": 0.506,
-   "f1_overlap": 0.4563,
-   "p_overlap": 0.3991,
-   "r_overlap": 0.5327,
-   "high_risk_recall_exact": 0.6827,
-   "high_risk_recall_overlap": 0.6827,
-   "char_redaction_recall": 0.7535,
-   "false_alarm_rate": 0.6667,
-   "false_alarm_rate_any_label": 1.0,
-   "hard_negative_flag_rate": 0.7639,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 897,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.3724,
+   "p_exact": 0.2975,
+   "r_exact": 0.4977,
+   "f1_overlap": 0.3982,
+   "p_overlap": 0.3181,
+   "r_overlap": 0.5322,
+   "high_risk_recall_exact": 0.653,
+   "high_risk_recall_overlap": 0.653,
+   "char_redaction_recall": 0.7432,
+   "false_alarm_rate": 0.6316,
+   "false_alarm_rate_any_label": 0.8469,
+   "hard_negative_flag_rate": 0.787,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1795,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.3659,
-     0.5092
+     0.349,
+     0.3967
     ],
     "f1_overlap": [
-     0.3861,
-     0.5307
+     0.3752,
+     0.4214
     ],
     "high_risk_recall_exact": [
-     0.568,
-     0.7955
+     0.6146,
+     0.6944
     ],
     "char_redaction_recall": [
-     0.6946,
-     0.8156
+     0.7193,
+     0.7677
     ],
     "false_alarm_rate": [
-     0.2804,
-     1.0
+     0.5654,
+     0.6945
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.4334,
-     "f1_overlap": 0.4563,
-     "high_risk_recall_exact": 0.6827,
-     "char_redaction_recall": 0.7535,
-     "false_alarm_rate": 0.6667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.3724,
+     "f1_overlap": 0.3982,
+     "high_risk_recall_exact": 0.653,
+     "char_redaction_recall": 0.7432,
+     "false_alarm_rate": 0.6316,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.0,
-     "f1_overlap": 0.0,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 1.0,
-     "false_alarm_rate": 0.5,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.3385,
+     "f1_overlap": 0.3385,
+     "high_risk_recall_exact": 0.6111,
+     "char_redaction_recall": 0.7224,
+     "false_alarm_rate": 0.1892,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.5298,
-     "f1_overlap": 0.5585,
-     "high_risk_recall_exact": 0.7,
-     "char_redaction_recall": 0.7573,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.5534,
+     "f1_overlap": 0.5594,
+     "high_risk_recall_exact": 0.6573,
+     "char_redaction_recall": 0.747,
+     "false_alarm_rate": 0.4462,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.2963,
-     "f1_overlap": 0.3305,
-     "high_risk_recall_exact": 0.6389,
-     "char_redaction_recall": 0.7482,
+     "f1_exact": 0.2362,
+     "f1_overlap": 0.2752,
+     "high_risk_recall_exact": 0.6647,
+     "char_redaction_recall": 0.7709,
      "false_alarm_rate": 1.0,
-     "docs": 120,
-     "gold_spans": 216
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.58,
-     "f1_overlap": 0.58,
-     "high_risk_recall_exact": 0.6917,
-     "char_redaction_recall": 0.7504,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.5031,
+     "f1_overlap": 0.5216,
+     "high_risk_recall_exact": 0.641,
+     "char_redaction_recall": 0.708,
+     "false_alarm_rate": 0.6944,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.0702,
-     "p_exact": 0.039,
-     "r_exact": 0.3542,
-     "f1_overlap": 0.1446,
-     "r_overlap": 0.7292,
-     "n_gold": 48,
-     "n_pred": 436
+     "f1_exact": 0.0746,
+     "p_exact": 0.0412,
+     "r_exact": 0.3922,
+     "f1_overlap": 0.1437,
+     "r_overlap": 0.7549,
+     "n_gold": 102,
+     "n_pred": 970
     },
     "ADDRESS": {
      "f1_exact": 0.0,
@@ -2360,17 +2376,17 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 74,
      "n_pred": 0
     },
     "PHONE": {
-     "f1_exact": 0.7132,
-     "p_exact": 0.5679,
-     "r_exact": 0.9583,
-     "f1_overlap": 0.7132,
-     "r_overlap": 0.9583,
-     "n_gold": 48,
-     "n_pred": 81
+     "f1_exact": 0.6923,
+     "p_exact": 0.5496,
+     "r_exact": 0.9351,
+     "f1_overlap": 0.6923,
+     "r_overlap": 0.9351,
+     "n_gold": 77,
+     "n_pred": 131
     },
     "EMAIL": {
      "f1_exact": 1.0,
@@ -2378,35 +2394,35 @@
      "r_exact": 1.0,
      "f1_overlap": 1.0,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 66
+     "n_gold": 86,
+     "n_pred": 86
     },
     "AADHAAR": {
-     "f1_exact": 0.9697,
-     "p_exact": 0.9412,
+     "f1_exact": 0.9944,
+     "p_exact": 0.9889,
      "r_exact": 1.0,
-     "f1_overlap": 0.9697,
+     "f1_overlap": 0.9944,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 51
+     "n_gold": 89,
+     "n_pred": 90
     },
     "PAN": {
-     "f1_exact": 0.6051,
-     "p_exact": 0.4574,
-     "r_exact": 0.8939,
-     "f1_overlap": 0.6051,
-     "r_overlap": 0.8939,
-     "n_gold": 66,
-     "n_pred": 129
+     "f1_exact": 0.4425,
+     "p_exact": 0.2852,
+     "r_exact": 0.9872,
+     "f1_overlap": 0.4425,
+     "r_overlap": 0.9872,
+     "n_gold": 78,
+     "n_pred": 270
     },
     "GSTIN": {
-     "f1_exact": 0.8,
-     "p_exact": 0.6667,
+     "f1_exact": 0.6723,
+     "p_exact": 0.5063,
      "r_exact": 1.0,
-     "f1_overlap": 0.8,
+     "f1_overlap": 0.6723,
      "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 90
+     "n_gold": 80,
+     "n_pred": 158
     },
     "IFSC": {
      "f1_exact": 0.0,
@@ -2414,7 +2430,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 79,
      "n_pred": 0
     },
     "UPI_ID": {
@@ -2423,16 +2439,16 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 54,
+     "n_gold": 90,
      "n_pred": 0
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.5,
+     "f1_exact": 0.4444,
      "p_exact": 1.0,
-     "r_exact": 0.3333,
-     "f1_overlap": 0.5,
-     "r_overlap": 0.3333,
-     "n_gold": 72,
+     "r_exact": 0.2857,
+     "f1_overlap": 0.4444,
+     "r_overlap": 0.2857,
+     "n_gold": 84,
      "n_pred": 24
     },
     "DATE_OF_BIRTH": {
@@ -2441,7 +2457,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 36,
+     "n_gold": 73,
      "n_pred": 0
     },
     "BANK_ACCOUNT": {
@@ -2450,45 +2466,46 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 84,
      "n_pred": 0
     },
     "VOTER_ID": {
-     "f1_exact": 0.9091,
+     "f1_exact": 0.9231,
      "p_exact": 1.0,
-     "r_exact": 0.8333,
-     "f1_overlap": 0.9091,
-     "r_overlap": 0.8333,
-     "n_gold": 24,
-     "n_pred": 20
+     "r_exact": 0.8571,
+     "f1_overlap": 0.9231,
+     "r_overlap": 0.8571,
+     "n_gold": 77,
+     "n_pred": 66
     }
    },
    "high_risk_recall_by_label": {
     "AADHAAR": 1.0,
-    "PAN": 0.8939,
+    "PAN": 0.9872,
     "UPI_ID": 0.0,
-    "PHONE": 0.9583,
+    "PHONE": 0.9351,
     "GSTIN": 1.0,
     "DATE_OF_BIRTH": 0.0
    },
    "unmapped_pred_labels": {
-    "US_DRIVER_LICENSE": 181,
-    "DATE_TIME": 165,
-    "US_BANK_NUMBER": 149,
-    "URL": 95,
-    "LOCATION": 92,
-    "US_PASSPORT": 13,
-    "US_SSN": 13,
-    "NRP": 9,
-    "UK_NHS": 5,
-    "MEDICAL_LICENSE": 3
+    "DATE_TIME": 347,
+    "US_DRIVER_LICENSE": 298,
+    "US_BANK_NUMBER": 242,
+    "LOCATION": 160,
+    "URL": 139,
+    "NRP": 38,
+    "US_PASSPORT": 7,
+    "US_SSN": 7,
+    "UK_NHS": 4,
+    "CREDIT_CARD": 2,
+    "MEDICAL_LICENSE": 2
    },
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
    "complete": true,
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -2502,119 +2519,119 @@
    "device": "cpu",
    "params": 236971015,
    "model_note": "Card: IDs (Aadhaar, PAN, IFSC, mobile, account) come from an upstream regex layer that is not on HF; scored as the HF model alone (PERSON, ADDRESS, DOB).",
-   "docs_per_second": 36.42,
-   "machine": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
-   "f1_exact": 0.2079,
-   "p_exact": 0.285,
-   "r_exact": 0.1637,
-   "f1_overlap": 0.2382,
-   "p_overlap": 0.3264,
-   "r_overlap": 0.1875,
-   "high_risk_recall_exact": 0.1154,
-   "high_risk_recall_overlap": 0.1154,
-   "char_redaction_recall": 0.2595,
-   "false_alarm_rate": 0.8333,
-   "false_alarm_rate_any_label": 0.8333,
+   "docs_per_second": 16.49,
+   "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+   "f1_exact": 0.2091,
+   "p_exact": 0.2381,
+   "r_exact": 0.1864,
+   "f1_overlap": 0.2603,
+   "p_overlap": 0.2964,
+   "r_overlap": 0.2321,
+   "high_risk_recall_exact": 0.1478,
+   "high_risk_recall_overlap": 0.1499,
+   "char_redaction_recall": 0.3037,
+   "false_alarm_rate": 0.5789,
+   "false_alarm_rate_any_label": 0.5789,
    "hard_negative_flag_rate": 0.0,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 386,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 840,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.1411,
-     0.2736
+     0.1839,
+     0.2331
     ],
     "f1_overlap": [
-     0.1668,
-     0.3069
+     0.2343,
+     0.2845
     ],
     "high_risk_recall_exact": [
-     0.0392,
-     0.1964
+     0.1187,
+     0.1803
     ],
     "char_redaction_recall": [
-     0.1753,
-     0.3512
+     0.2728,
+     0.3349
     ],
     "false_alarm_rate": [
-     0.5,
-     1.0
+     0.5096,
+     0.6507
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.2079,
-     "f1_overlap": 0.2382,
-     "high_risk_recall_exact": 0.1154,
-     "char_redaction_recall": 0.2595,
-     "false_alarm_rate": 0.8333,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.2091,
+     "f1_overlap": 0.2603,
+     "high_risk_recall_exact": 0.1478,
+     "char_redaction_recall": 0.3037,
+     "false_alarm_rate": 0.5789,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.0,
-     "f1_overlap": 0.0,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 0.0,
-     "false_alarm_rate": 1.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.3,
+     "f1_overlap": 0.375,
+     "high_risk_recall_exact": 0.3889,
+     "char_redaction_recall": 0.4075,
+     "false_alarm_rate": 0.3784,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.2293,
-     "f1_overlap": 0.2293,
-     "high_risk_recall_exact": 0.05,
-     "char_redaction_recall": 0.2317,
-     "false_alarm_rate": 0.5,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.2621,
+     "f1_overlap": 0.2873,
+     "high_risk_recall_exact": 0.1608,
+     "char_redaction_recall": 0.3412,
+     "false_alarm_rate": 0.5538,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.1902,
-     "f1_overlap": 0.2341,
-     "high_risk_recall_exact": 0.1667,
-     "char_redaction_recall": 0.3027,
-     "false_alarm_rate": 1.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.1523,
+     "f1_overlap": 0.2138,
+     "high_risk_recall_exact": 0.1235,
+     "char_redaction_recall": 0.2935,
+     "false_alarm_rate": 0.8169,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.2258,
-     "f1_overlap": 0.271,
-     "high_risk_recall_exact": 0.15,
-     "char_redaction_recall": 0.2458,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.2294,
+     "f1_overlap": 0.29,
+     "high_risk_recall_exact": 0.1346,
+     "char_redaction_recall": 0.2634,
+     "false_alarm_rate": 0.3611,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.2654,
-     "p_exact": 0.1558,
-     "r_exact": 0.8958,
-     "f1_overlap": 0.2963,
+     "f1_exact": 0.2597,
+     "p_exact": 0.1532,
+     "r_exact": 0.8529,
+     "f1_overlap": 0.3045,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 276
+     "n_gold": 102,
+     "n_pred": 568
     },
     "ADDRESS": {
-     "f1_exact": 0.7294,
-     "p_exact": 0.7209,
-     "r_exact": 0.7381,
-     "f1_overlap": 0.9882,
+     "f1_exact": 0.5325,
+     "p_exact": 0.5125,
+     "r_exact": 0.5541,
+     "f1_overlap": 0.961,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 43
+     "n_gold": 74,
+     "n_pred": 80
     },
     "PHONE": {
      "f1_exact": 0.0,
@@ -2622,7 +2639,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 48,
+     "n_gold": 77,
      "n_pred": 0
     },
     "EMAIL": {
@@ -2631,7 +2648,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 86,
      "n_pred": 0
     },
     "AADHAAR": {
@@ -2640,7 +2657,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 48,
+     "n_gold": 89,
      "n_pred": 0
     },
     "PAN": {
@@ -2649,7 +2666,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 78,
      "n_pred": 0
     },
     "GSTIN": {
@@ -2658,7 +2675,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 60,
+     "n_gold": 80,
      "n_pred": 0
     },
     "IFSC": {
@@ -2667,7 +2684,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 42,
+     "n_gold": 79,
      "n_pred": 0
     },
     "UPI_ID": {
@@ -2676,7 +2693,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 54,
+     "n_gold": 90,
      "n_pred": 0
     },
     "VEHICLE_REG": {
@@ -2685,17 +2702,17 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 72,
+     "n_gold": 84,
      "n_pred": 0
     },
     "DATE_OF_BIRTH": {
-     "f1_exact": 0.699,
-     "p_exact": 0.5373,
-     "r_exact": 1.0,
-     "f1_overlap": 0.699,
+     "f1_exact": 0.5434,
+     "p_exact": 0.375,
+     "r_exact": 0.9863,
+     "f1_overlap": 0.5509,
      "r_overlap": 1.0,
-     "n_gold": 36,
-     "n_pred": 67
+     "n_gold": 73,
+     "n_pred": 192
     },
     "BANK_ACCOUNT": {
      "f1_exact": 0.0,
@@ -2703,7 +2720,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 66,
+     "n_gold": 84,
      "n_pred": 0
     },
     "VOTER_ID": {
@@ -2712,7 +2729,7 @@
      "r_exact": 0.0,
      "f1_overlap": 0.0,
      "r_overlap": 0.0,
-     "n_gold": 24,
+     "n_gold": 77,
      "n_pred": 0
     }
    },
@@ -2722,7 +2739,7 @@
     "UPI_ID": 0.0,
     "PHONE": 0.0,
     "GSTIN": 0.0,
-    "DATE_OF_BIRTH": 1.0
+    "DATE_OF_BIRTH": 0.9863
    },
    "unmapped_pred_labels": {},
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
@@ -2730,7 +2747,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   },
@@ -2755,227 +2772,227 @@
    "adapter": "gliner",
    "device": "cpu",
    "params": 288949504,
-   "docs_per_second": 3.65,
+   "docs_per_second": 5.79,
    "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-   "f1_exact": 0.6676,
-   "p_exact": 0.6255,
-   "r_exact": 0.7158,
-   "f1_overlap": 0.7051,
-   "p_overlap": 0.6606,
-   "r_overlap": 0.756,
-   "high_risk_recall_exact": 0.7244,
-   "high_risk_recall_overlap": 0.7756,
-   "char_redaction_recall": 0.8709,
-   "false_alarm_rate": 0.6667,
-   "false_alarm_rate_any_label": 0.6667,
-   "hard_negative_flag_rate": 0.2778,
-   "docs": 360,
-   "gold_spans": 672,
-   "pred_spans_counted": 769,
-   "no_pii_docs": 36,
-   "hard_negatives": 72,
+   "f1_exact": 0.6707,
+   "p_exact": 0.6225,
+   "r_exact": 0.7269,
+   "f1_overlap": 0.7274,
+   "p_overlap": 0.6752,
+   "r_overlap": 0.7884,
+   "high_risk_recall_exact": 0.7105,
+   "high_risk_recall_overlap": 0.7926,
+   "char_redaction_recall": 0.8519,
+   "false_alarm_rate": 0.4163,
+   "false_alarm_rate_any_label": 0.4163,
+   "hard_negative_flag_rate": 0.1111,
+   "docs": 740,
+   "gold_spans": 1073,
+   "pred_spans_counted": 1253,
+   "no_pii_docs": 209,
+   "hard_negatives": 216,
    "pred_ignored_on_out_of_scope_gold": 0,
-   "distinct_messages": 60,
-   "distinct_no_pii_messages": 6,
+   "distinct_messages": 740,
+   "distinct_no_pii_messages": 209,
    "ci95": {
     "n": 1000,
     "seed": 0,
     "f1_exact": [
-     0.6039,
-     0.7278
+     0.6483,
+     0.6929
     ],
     "f1_overlap": [
-     0.6399,
-     0.7671
+     0.7067,
+     0.7495
     ],
     "high_risk_recall_exact": [
-     0.6111,
-     0.8333
+     0.6706,
+     0.7485
     ],
     "char_redaction_recall": [
-     0.8156,
-     0.9175
+     0.8287,
+     0.8736
     ],
     "false_alarm_rate": [
-     0.2458,
-     1.0
+     0.3472,
+     0.486
     ]
    },
    "by_set": {
     "pii_hidden_a": {
-     "f1_exact": 0.6676,
-     "f1_overlap": 0.7051,
-     "high_risk_recall_exact": 0.7244,
-     "char_redaction_recall": 0.8709,
-     "false_alarm_rate": 0.6667,
-     "docs": 360,
-     "gold_spans": 672
+     "f1_exact": 0.6707,
+     "f1_overlap": 0.7274,
+     "high_risk_recall_exact": 0.7105,
+     "char_redaction_recall": 0.8519,
+     "false_alarm_rate": 0.4163,
+     "docs": 740,
+     "gold_spans": 1073
     }
    },
    "by_script": {
     "Devanagari": {
-     "f1_exact": 0.2,
-     "f1_overlap": 0.2,
-     "high_risk_recall_exact": null,
-     "char_redaction_recall": 0.2154,
-     "false_alarm_rate": 0.0,
-     "docs": 18,
-     "gold_spans": 6
+     "f1_exact": 0.5079,
+     "f1_overlap": 0.5714,
+     "high_risk_recall_exact": 0.8889,
+     "char_redaction_recall": 0.4587,
+     "false_alarm_rate": 0.1351,
+     "docs": 61,
+     "gold_spans": 36
     },
     "Latin-English": {
-     "f1_exact": 0.7516,
-     "f1_overlap": 0.7975,
-     "high_risk_recall_exact": 0.7083,
-     "char_redaction_recall": 0.9817,
-     "false_alarm_rate": 1.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.7391,
+     "f1_overlap": 0.7724,
+     "high_risk_recall_exact": 0.7552,
+     "char_redaction_recall": 0.9784,
+     "false_alarm_rate": 0.4769,
+     "docs": 232,
+     "gold_spans": 329
     },
     "Latin-Hinglish": {
-     "f1_exact": 0.7088,
-     "f1_overlap": 0.7088,
-     "high_risk_recall_exact": 0.8333,
-     "char_redaction_recall": 0.95,
-     "false_alarm_rate": 1.0,
-     "docs": 120,
-     "gold_spans": 216
+     "f1_exact": 0.6697,
+     "f1_overlap": 0.738,
+     "high_risk_recall_exact": 0.7588,
+     "char_redaction_recall": 0.8808,
+     "false_alarm_rate": 0.5493,
+     "docs": 257,
+     "gold_spans": 383
     },
     "mixed": {
-     "f1_exact": 0.5349,
-     "f1_overlap": 0.6093,
-     "high_risk_recall_exact": 0.675,
-     "char_redaction_recall": 0.7009,
-     "false_alarm_rate": null,
-     "docs": 102,
-     "gold_spans": 234
+     "f1_exact": 0.6003,
+     "f1_overlap": 0.67,
+     "high_risk_recall_exact": 0.5962,
+     "char_redaction_recall": 0.7257,
+     "false_alarm_rate": 0.3333,
+     "docs": 190,
+     "gold_spans": 325
     }
    },
    "per_label": {
     "PERSON": {
-     "f1_exact": 0.2975,
-     "p_exact": 0.1856,
-     "r_exact": 0.75,
-     "f1_overlap": 0.3223,
-     "r_overlap": 0.8125,
-     "n_gold": 48,
-     "n_pred": 194
+     "f1_exact": 0.3416,
+     "p_exact": 0.2216,
+     "r_exact": 0.7451,
+     "f1_overlap": 0.382,
+     "r_overlap": 0.8333,
+     "n_gold": 102,
+     "n_pred": 343
     },
     "ADDRESS": {
-     "f1_exact": 0.7083,
-     "p_exact": 0.6296,
-     "r_exact": 0.8095,
-     "f1_overlap": 0.8542,
-     "r_overlap": 0.9762,
-     "n_gold": 42,
-     "n_pred": 54
+     "f1_exact": 0.6345,
+     "p_exact": 0.6479,
+     "r_exact": 0.6216,
+     "f1_overlap": 0.8138,
+     "r_overlap": 0.7973,
+     "n_gold": 74,
+     "n_pred": 71
     },
     "PHONE": {
-     "f1_exact": 0.7407,
-     "p_exact": 0.9091,
-     "r_exact": 0.625,
-     "f1_overlap": 0.7407,
-     "r_overlap": 0.625,
-     "n_gold": 48,
-     "n_pred": 33
+     "f1_exact": 0.8175,
+     "p_exact": 0.9333,
+     "r_exact": 0.7273,
+     "f1_overlap": 0.8175,
+     "r_overlap": 0.7273,
+     "n_gold": 77,
+     "n_pred": 60
     },
     "EMAIL": {
-     "f1_exact": 0.8025,
-     "p_exact": 0.6771,
-     "r_exact": 0.9848,
-     "f1_overlap": 0.8148,
+     "f1_exact": 0.6805,
+     "p_exact": 0.529,
+     "r_exact": 0.9535,
+     "f1_overlap": 0.7137,
      "r_overlap": 1.0,
-     "n_gold": 66,
-     "n_pred": 96
+     "n_gold": 86,
+     "n_pred": 155
     },
     "AADHAAR": {
-     "f1_exact": 0.9412,
-     "p_exact": 0.8889,
+     "f1_exact": 0.957,
+     "p_exact": 0.9175,
      "r_exact": 1.0,
-     "f1_overlap": 0.9412,
+     "f1_overlap": 0.957,
      "r_overlap": 1.0,
-     "n_gold": 48,
-     "n_pred": 54
+     "n_gold": 89,
+     "n_pred": 97
     },
     "PAN": {
-     "f1_exact": 0.848,
-     "p_exact": 0.8983,
-     "r_exact": 0.803,
-     "f1_overlap": 0.864,
-     "r_overlap": 0.8182,
-     "n_gold": 66,
-     "n_pred": 59
+     "f1_exact": 0.7532,
+     "p_exact": 0.7632,
+     "r_exact": 0.7436,
+     "f1_overlap": 0.8701,
+     "r_overlap": 0.859,
+     "n_gold": 78,
+     "n_pred": 76
     },
     "GSTIN": {
-     "f1_exact": 0.8636,
-     "p_exact": 0.7917,
-     "r_exact": 0.95,
-     "f1_overlap": 0.9091,
-     "r_overlap": 1.0,
-     "n_gold": 60,
-     "n_pred": 72
+     "f1_exact": 0.869,
+     "p_exact": 0.8295,
+     "r_exact": 0.9125,
+     "f1_overlap": 0.9405,
+     "r_overlap": 0.9875,
+     "n_gold": 80,
+     "n_pred": 88
     },
     "IFSC": {
-     "f1_exact": 1.0,
-     "p_exact": 1.0,
+     "f1_exact": 0.9693,
+     "p_exact": 0.9405,
      "r_exact": 1.0,
-     "f1_overlap": 1.0,
+     "f1_overlap": 0.9693,
      "r_overlap": 1.0,
-     "n_gold": 42,
-     "n_pred": 42
+     "n_gold": 79,
+     "n_pred": 84
     },
     "UPI_ID": {
-     "f1_exact": 0.1395,
-     "p_exact": 0.1875,
-     "r_exact": 0.1111,
-     "f1_overlap": 0.3953,
-     "r_overlap": 0.3148,
-     "n_gold": 54,
-     "n_pred": 32
+     "f1_exact": 0.0308,
+     "p_exact": 0.05,
+     "r_exact": 0.0222,
+     "f1_overlap": 0.4154,
+     "r_overlap": 0.3,
+     "n_gold": 90,
+     "n_pred": 40
     },
     "VEHICLE_REG": {
-     "f1_exact": 0.4554,
-     "p_exact": 0.7931,
-     "r_exact": 0.3194,
-     "f1_overlap": 0.4554,
-     "r_overlap": 0.3194,
-     "n_gold": 72,
-     "n_pred": 29
+     "f1_exact": 0.5714,
+     "p_exact": 0.8571,
+     "r_exact": 0.4286,
+     "f1_overlap": 0.5714,
+     "r_overlap": 0.4286,
+     "n_gold": 84,
+     "n_pred": 42
     },
     "DATE_OF_BIRTH": {
-     "f1_exact": 0.9275,
-     "p_exact": 0.9697,
-     "r_exact": 0.8889,
-     "f1_overlap": 0.9565,
-     "r_overlap": 0.9167,
-     "n_gold": 36,
-     "n_pred": 33
+     "f1_exact": 0.9645,
+     "p_exact": 1.0,
+     "r_exact": 0.9315,
+     "f1_overlap": 0.9645,
+     "r_overlap": 0.9315,
+     "n_gold": 73,
+     "n_pred": 68
     },
     "BANK_ACCOUNT": {
-     "f1_exact": 0.5794,
-     "p_exact": 0.7561,
-     "r_exact": 0.4697,
-     "f1_overlap": 0.5794,
-     "r_overlap": 0.4697,
-     "n_gold": 66,
-     "n_pred": 41
+     "f1_exact": 0.6176,
+     "p_exact": 0.8077,
+     "r_exact": 0.5,
+     "f1_overlap": 0.6176,
+     "r_overlap": 0.5,
+     "n_gold": 84,
+     "n_pred": 52
     },
     "VOTER_ID": {
-     "f1_exact": 0.8889,
-     "p_exact": 0.8,
-     "r_exact": 1.0,
-     "f1_overlap": 0.8889,
-     "r_overlap": 1.0,
-     "n_gold": 24,
-     "n_pred": 30
+     "f1_exact": 0.9481,
+     "p_exact": 0.9481,
+     "r_exact": 0.9481,
+     "f1_overlap": 0.9481,
+     "r_overlap": 0.9481,
+     "n_gold": 77,
+     "n_pred": 77
     }
    },
    "high_risk_recall_by_label": {
     "AADHAAR": 1.0,
-    "PAN": 0.803,
-    "UPI_ID": 0.1111,
-    "PHONE": 0.625,
-    "GSTIN": 0.95,
-    "DATE_OF_BIRTH": 0.8889
+    "PAN": 0.7436,
+    "UPI_ID": 0.0222,
+    "PHONE": 0.7273,
+    "GSTIN": 0.9125,
+    "DATE_OF_BIRTH": 0.9315
    },
    "unmapped_pred_labels": {},
    "note": "Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label.",
@@ -2983,7 +3000,7 @@
    "missing_sets": [],
    "limited": false,
    "suite_sha256": [
-    "9ea17b3d1b9f84c6909e067a8b51f3fd525bdb24f77828463c6a14636f588314"
+    "061da93d555412e7e8f0190ad41375a56cfe3363e665f77c44f216235326da2b"
    ],
    "aggregate_only": true
   }
