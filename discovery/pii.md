@@ -390,26 +390,27 @@ So the target stands: on the hidden test, beat CobuildX 58M by 0.02 with non-ove
 
 The targets are proposals. The table above is measured on the public test.
 
-**Private test, measured 2026-12-22** (`runs/hidden/pii/2026-12-22/table.md`; 60 messages written by an
-AI model, each filled 6 times with invented details = 360 documents):
+**Private test, version 2, measured 2026-12-22** (`runs/hidden/pii/2026-12-22/table.md`; 740 different
+messages written and checked by an AI model, 209 of them without personal details; Kunal approved the
+spend, USD 2.80). Version 1 (60 messages) was too small and is replaced; do not compare the two.
 
-| Model | Size | Exact F1 [95% CI] | High-risk recall |
-| --- | --- | --- | --- |
-| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | 0.887 [0.848, 0.923] | 0.942 |
-| `altslate/indic-pii-redactor-small` | 141M | 0.887 [0.833, 0.931] | 0.981 |
-| `LatentAILabs/chitragupta-pii-indic` | 559M | 0.873 [0.817, 0.922] | 0.978 |
-| `altslate/indic-pii-redactor-base` | 308M | 0.868 [0.820, 0.913] | 1.000 |
-| Presidio with India recognizers | – | 0.433 [0.366, 0.509] | 0.683 |
+| Model | Size | Exact F1 [95% CI] | High-risk recall | False alarms [95% CI] | Look-alike codes flagged |
+| --- | --- | --- | --- | --- | --- |
+| `altslate/indic-pii-redactor-small` | 141M | 0.883 [0.865, 0.900] | 0.992 | 0.344 [0.282, 0.412] | 0.667 |
+| `CobuildX-AI/cbx-indic-pii-extractor-58M` | 58M | 0.869 [0.853, 0.885] | 0.941 | 0.287 [0.223, 0.347] | 0.509 |
+| `CobuildX-AI/cbx-indic-pii-extractor-17M` | 17M | 0.832 [0.811, 0.853] | 0.873 | 0.206 [0.149, 0.263] | 0.407 |
+| `altslate/indic-pii-redactor-base` | 308M | 0.830 [0.808, 0.851] | 1.000 | 0.455 [0.388, 0.522] | 0.917 |
+| `LatentAILabs/chitragupta-pii-indic` | 559M | 0.828 [0.807, 0.846] | 0.990 | 0.464 [0.398, 0.532] | 0.884 |
+| Presidio with India recognizers | – | 0.372 [0.349, 0.397] | 0.653 | 0.632 [0.565, 0.695] | 0.787 |
 
-- The first four cannot be told apart on this test: their intervals overlap almost entirely.
-- **The private test is too small for the targets above.** The best models' intervals are about ±0.04
-  to ±0.05 wide. A 0.02 lead with non-overlapping intervals needs about ±0.01, which is roughly 800 or
-  more distinct messages (estimate: interval width shrinks with the square root of the message count).
-  Comparing two models message by message would need fewer; how many was not worked out.
-- **False alarms cannot be judged on it.** Only 6 distinct messages have no personal details, so one
-  message moves the rate by 0.17. The 15% target needs many more such messages.
-- Open question for the Gate 1 review: write more messages (needs Kunal's go-ahead for paid model calls;
-  the first 60 cost USD 0.12) or loosen the target.
+- **The model to beat (≤ 150M) is now altslate small, not CobuildX 58M**, but their intervals overlap, so
+  the order of those two is not settled.
+- **False alarms are the clearest gap.** None of the 12 models meets the 15% target; the five most accurate
+  are at 21% to 46%. About half of the no-PII messages hold a look-alike code, which makes this
+  test harder on purpose than ordinary messages.
+- **Still open for Gate 1.** Intervals are about ±0.017, so "0.02 lead with non-overlapping intervals"
+  still cannot be shown; it would take a lead of about 0.035. Proposal: compare the two models on the
+  same messages (paired bootstrap of the difference), which needs no more spending. Not built yet.
 
 ---
 

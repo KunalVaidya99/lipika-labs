@@ -69,3 +69,9 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Did: PII intervals now resample whole messages; re-ran the private PII test (scores unchanged, intervals about twice as wide; use runs/hidden/pii/2026-12-22, not 2026-12-21). Built hidden-baselines-reranker (group sums only, planted per-question rows are refused, tests added) and started it: CI run 50974287921, 11 models in 30 jobs. It runs on GitHub's CPU machines, not Kaggle as planned, so the private questions are not copied to another service. Kaggle GPU hours: 0.
 - Finding: 60 distinct messages (6 without personal details) are too few for the PII targets (lead of 0.02, false alarms <= 15%). Written into discovery/pii.md as a Gate 1 question. More messages need paid model calls, so nothing was generated.
 - Next: read run 50974287921 (not finished when this was written), add its table to discovery/reranker.md, write docs/gate1_review.md, open the Gate 1 issue.
+
+## 2026-12-22 — private PII test extended (build chat)
+- Saw: Kunal approved up to USD 3 in chat ("Yes, up to $3") for more private test messages.
+- Did: hidden-pii-extend wrote and checked messages in CI: 740 kept (55 of the first 60, 685 new; 35 new ones failed the check), USD 2.80. It stopped early at the budget guard, short of the planned 1,000. That approval is spent. Re-scored all 12 models: runs/hidden/pii/2026-12-22 now holds version 2 (the version 1 table is in git history).
+- Finding: best small model is altslate small 0.883, CobuildX 58M 0.869 (intervals overlap). No model is at or below 15% false alarms.
+- Next: reranker run 50974287921 was still going (read it, add its table to discovery/reranker.md); build the paired comparison of two models for the PII target; then docs/gate1_review.md and the Gate 1 issue.

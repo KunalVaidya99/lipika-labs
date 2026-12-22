@@ -1,6 +1,6 @@
 # PII baselines — hidden suite pii_hidden_a v2 (061da93d5554)
 
-740 private documents (209 with no personal details). Only these numbers leave the CI runner; the documents are never printed. Columns as in the dev table: exact F1 with 95% bootstrap interval, overlap F1, high-risk recall, character recall, false alarm rate, exact F1 by script. The documents are 740 distinct messages, each filled several times with different invented details; intervals resample whole messages. Only 209 distinct messages have no personal details, so the false alarm column is a rough indication, not a test of a target. Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label. Scored on a GitHub Actions CPU runner.
+740 private documents (209 with no personal details). Only these numbers leave the CI runner; the documents are never printed. Columns as in the dev table: exact F1 with 95% bootstrap interval, overlap F1, high-risk recall, character recall, false alarm rate, exact F1 by script. Every document is a different message; 209 of them have no personal details. Predicted labels with no v1 equivalent are ignored (not counted as false positives); they count only in char_redaction_recall and false_alarm_rate_any_label. Scored on a GitHub Actions CPU runner.
 
 | Model | Params | Exact F1 [95% CI] | Overlap F1 | High-risk R | Char R | False alarm | Devanagari | Hinglish | English | Mixed | Docs/s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

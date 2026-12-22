@@ -46,7 +46,7 @@
   "title": "Build PII dev split and hidden split",
   "area": "pii",
   "status": "done",
-  "notes": "Dev suite (4,500 docs). Hidden Part A: 60 AI-written messages x 6 fills = 360 docs (D2), private."
+  "notes": "Dev suite (4,500 docs). Hidden Part A version 2: 740 different AI-written, AI-checked messages, 209 without personal details (D2 extension, USD 2.80), private."
  },
  {
   "id": "P1-08",

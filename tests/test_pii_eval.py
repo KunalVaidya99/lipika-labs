@@ -280,3 +280,9 @@ def test_nan_output_is_an_error():
         m(torch.ones(2))
     with pytest.raises(RuntimeError, match="NaN"):
         sc._check_score("toy", float("nan"))
+
+
+def test_distinct_note_wording():
+    r = {"m": {"distinct_messages": 740, "distinct_no_pii_messages": 209}}
+    assert "different message" in report.distinct_note(r, 740) and "several times" not in report.distinct_note(r, 740)
+    assert "several times" in report.distinct_note(r, 4440)
