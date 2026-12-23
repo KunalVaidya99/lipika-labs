@@ -60,13 +60,20 @@
   "title": "Score open alternatives on the private tests",
   "area": "all",
   "status": "in_progress",
-  "notes": "PII done (runs/hidden/pii/2026-12-22, corrected intervals). Reranker: CI run 50974287921 started 2026-12-22; it commits runs/hidden/reranker/<date>/. If a model is missing or incomplete, re-run hidden-baselines-reranker with only=<model>."
+  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/."
  },
  {
   "id": "P1-10",
   "title": "Gate 1 review document and issue",
   "area": "all",
+  "status": "in_progress",
+  "notes": "Draft in docs/gate1_review.md. Left: gte numbers, one real PUBLIC example per area (needs a small CI job: per-question rows are not kept), then remove the DRAFT mark and open the issue with notify-kunal."
+ },
+ {
+  "id": "P2-01",
+  "title": "Paired comparison of two rerankers on the private tests",
+  "area": "reranker",
   "status": "todo",
-  "notes": "docs/gate1_review.md in plain words (BUILD_PROGRAM section 5). Must raise: PII private test too small for the +0.02 and false-alarm targets (discovery/pii.md); more messages need paid model calls, so Kunal's go-ahead; hidden text is AI-written; MIRACL training questions are public, so existing rerankers may have trained on them."
+  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate."
  }
 ]

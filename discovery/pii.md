@@ -408,9 +408,12 @@ spend, USD 2.80). Version 1 (60 messages) was too small and is replaced; do not 
 - **False alarms are the clearest gap.** None of the 12 models meets the 15% target; the five most accurate
   are at 21% to 46%. About half of the no-PII messages hold a look-alike code, which makes this
   test harder on purpose than ordinary messages.
-- **Still open for Gate 1.** Intervals are about ±0.017, so "0.02 lead with non-overlapping intervals"
-  still cannot be shown; it would take a lead of about 0.035. Proposal: compare the two models on the
-  same messages (paired bootstrap of the difference), which needs no more spending. Not built yet.
+- **Same-message comparison, 2026-12-23** (`eval/pii/paired.py`; `runs/hidden/pii-paired/`): altslate small minus
+  CobuildX 58M is +0.015 exact F1 [-0.007, +0.036], so this test does not separate them on F1. altslate finds more
+  high-risk values (+0.051 [+0.030, +0.074]); its false alarms look higher (+0.057, interval just touching 0).
+- **For Gate 1.** The interval of a difference is about ±0.022. A rule "lead of at least 0.02 and the interval of the
+  difference above 0" therefore needs a measured lead of about 0.022, against about 0.035 for "non-overlapping
+  intervals". Proposal: use the first rule. Not decided; Kunal decides at Gate 1.
 
 ---
 

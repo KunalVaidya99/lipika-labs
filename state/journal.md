@@ -75,3 +75,10 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Did: hidden-pii-extend wrote and checked messages in CI: 740 kept (55 of the first 60, 685 new; 35 new ones failed the check), USD 2.80. It stopped early at the budget guard, short of the planned 1,000. That approval is spent. Re-scored all 12 models: runs/hidden/pii/2026-12-22 now holds version 2 (the version 1 table is in git history).
 - Finding: best small model is altslate small 0.883, CobuildX 58M 0.869 (intervals overlap). No model is at or below 15% false alarms.
 - Next: reranker run 50974287921 was still going (read it, add its table to discovery/reranker.md); build the paired comparison of two models for the PII target; then docs/gate1_review.md and the Gate 1 issue.
+
+## 2026-12-23 — daily build session
+- Saw: no open issues, nothing new from Kunal. Reranker run 50974287921 finished with 10 of 11 models; gte hit the 350-minute limit (2 parts).
+- Did: split gte into 10 parts and started it again (CI run 51252801072, first fix attempt; still running when this was written). Private reranker table added to discovery/reranker.md. Built the paired PII comparison (eval/pii/paired.py, workflow hidden-paired-pii, tests with planted rows) and ran it. Drafted docs/gate1_review.md. Kaggle GPU hours: 0. Paid calls: 0.
+- Finding: the best small reranker differs by test (altslate 0.863 private, mMiniLM 0.822 public); mMiniLM falls from 0.858 to 0.493 on the private romanised questions. altslate already meets our "0.10 above bge on romanised" target, so that target needs changing.
+- Finding: altslate small and CobuildX 58M are not separable on PII F1 (+0.015 [-0.007, +0.036]). Pairing narrowed the interval very little for this pair; the gain comes from testing the difference instead of asking for non-overlapping intervals.
+- Next: read the gte run; add its row to the card and the review; make one real public example per area (small CI job); open the Gate 1 issue.

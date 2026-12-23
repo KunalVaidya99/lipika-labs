@@ -257,6 +257,33 @@ What this says:
 **Base (≤ 310M):** macro ≥ 0.853 (gte + 0.02; 0.861 if jina v2 counts, but its licence is non-commercial) and native ≥ 0.853.
 jina v2 is the weakest on romanised queries (0.646), below bge.
 
+**Private test, measured 2026-12-22** (`runs/hidden/reranker/2026-12-22/table.md`; nDCG@10, GitHub CPU
+runners; 178 Hindi, 260 Bengali and 524 Telugu held-out MIRACL questions, plus 119 romanised Hindi
+questions written by an AI model). "Average" gives the four groups equal weight.
+
+| Model | Size | Average [95% CI] | Hindi | Bengali | Telugu | Romanised Hindi |
+| --- | --- | --- | --- | --- | --- | --- |
+| `altslate/indic-rerank-small` | 141M | 0.863 [0.847, 0.879] | 0.799 | 0.911 | 0.958 | 0.784 |
+| `BAAI/bge-reranker-v2-m3` | 568M | 0.844 [0.827, 0.861] | 0.819 | 0.915 | 0.963 | 0.681 |
+| `jinaai/jina-reranker-v2-base-multilingual` (non-commercial licence) | 278M | 0.844 [0.826, 0.862] | 0.872 | 0.958 | 0.973 | 0.573 |
+| `Horizon-Labs/multilingual-reranker-base` | 308M | 0.828 [0.810, 0.845] | 0.806 | 0.880 | 0.922 | 0.701 |
+| `Horizon-Labs/multilingual-reranker-small` | 141M | 0.804 [0.786, 0.822] | 0.802 | 0.849 | 0.911 | 0.654 |
+| `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | 0.760 [0.742, 0.779] | 0.767 | 0.862 | 0.920 | 0.493 |
+
+`gte-multilingual-reranker-base` ran out of time and is being scored again in smaller parts.
+
+- **The small model to beat differs between the two tests.** On the private test it is altslate (0.863); on the
+  public test it was mMiniLM (0.822, against 0.783 for altslate). The two tests cover different languages and
+  question styles, so a win has to be shown on both.
+- **The public romanised test looks too easy.** mMiniLM scores 0.858 there but 0.493 on the private romanised
+  questions, below plain keyword search on the Devanagari originals (0.546). Do not rely on the public set
+  alone for a romanised claim.
+- **altslate already does what target 5 asks:** it is 0.103 above bge on romanised questions (0.784 against
+  0.681; 119 questions, standard error about 0.03 each). Its romanised score is only 0.014 below its score on the same
+  questions in Devanagari (0.798), so little is left to gain there without better Hindi overall.
+- **The native-script groups may favour existing models.** They are MIRACL training questions; bge's,
+  Horizon's and altslate's training data include MIRACL train (section 3).
+
 **Target to publish, small (≤ 150M).**
 1. Beat the best ≤ 150M model by ≥ 0.02 nDCG@10 on the dev macro average (all languages).
 2. Beat it by ≥ 0.05 on the romanised-query slice.
