@@ -76,8 +76,13 @@ adding languages: "Let's continue on plan … Start in scope, and then the next 
 **How we read it** (told to Kunal the same day; he can correct it)
 - The personal-details model is the lab's first model. This replaces the order in brief §11 (Phase 3 = reranker,
   Phase 5 = PII): Phase 3 is now the PII model.
-- The reranker is paused, not dropped. Its tests and baselines stay as they are.
+- The reranker was first recorded here as paused. **Changed the same day:** it stays in the plan as the second model
+  (see the update below).
 - First release: Hindi, Hinglish and English, as `discovery/pii.md` already planned. Later releases add Indian
   languages a few at a time; each needs its own private test before training. Those tests need paid model calls, so
   Kunal gets a price first.
 - "Best" means against tools of any size, not only small ones. The exact target is a Gate 1 question.
+
+**Update (Kunal, 2026-12-23):** "I think, based on the recent results, the search model is a very important driver in this
+market. We keep the plan as it is." So the reranker is not paused: both models are built. PII is trained first and
+the reranker follows; its preparation (baselines, its own review, shared tools) goes on meanwhile. Kunal can swap the order.

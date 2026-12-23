@@ -89,3 +89,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Finding: IndiaPII's chat logs leave 699 customer names unlabelled. Ignoring them moves Chitragupta from 0.911 to 0.935 and CobuildX 58M from 0.878 to 0.901 in scope; altslate small stays at 0.896.
 - Finding: the public test cannot measure false alarms well (351 in-scope documents without personal details, 73 different texts). Use the private test.
 - Next: wait for Kunal at Gate 1; meanwhile Phase 2 infrastructure, starting with the budget guard. When gte (CI run 51252801072) ends, add its row to discovery/reranker.md only.
+
+## 2026-12-23 — the reranker stays in the plan (build chat)
+- Saw: Kunal said the search model is an important driver and to keep the plan. My "paused" was wrong; D3 updated.
+- Did: program, tasks, card and Gate 1 review now say: PII first, reranker second, its preparation continues.
+- Next: gte row into discovery/reranker.md, then docs/reranker_review.md and its issue.

@@ -10,7 +10,8 @@ before the message is stored or shared.
 
 - **First release:** Hindi, Hinglish (Hindi typed in English letters) and English.
 - **Next releases:** more Indian languages, a few at a time.
-- **Paused:** the search model. Its test results are kept in `discovery/reranker.md`.
+- **Second model:** the search model stays in the plan and gets its own review. Its results so far are in
+  `discovery/reranker.md`.
 
 ## Real examples (from public tests; the details in them are invented)
 

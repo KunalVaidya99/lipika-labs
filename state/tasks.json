@@ -60,7 +60,7 @@
   "title": "Score open alternatives on the private tests",
   "area": "all",
   "status": "in_progress",
-  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/. Reranker is paused (D3): when the gte run ends, add its row to discovery/reranker.md and stop there."
+  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/. When the gte run ends, add its row to discovery/reranker.md."
  },
  {
   "id": "P1-10",
@@ -73,8 +73,8 @@
   "id": "P2-01",
   "title": "Paired comparison of two rerankers on the private tests",
   "area": "reranker",
-  "status": "paused",
-  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate. Paused with the reranker (D3)."
+  "status": "todo",
+  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate."
  },
  {
   "id": "PII-LANG",
@@ -82,5 +82,12 @@
   "area": "pii",
   "status": "todo",
   "notes": "After the first release (D3). Pick languages, give Kunal a price for the paid model calls, wait for his yes. First look at today's tools: runs/baselines/pii/2026-12-20/scope.md."
+ },
+ {
+  "id": "P1-11",
+  "title": "Reranker review document and issue",
+  "area": "reranker",
+  "status": "todo",
+  "notes": "docs/reranker_review.md, plain words, after the gte numbers. Start from the search part of docs/gate1_review.md at commit 24624ba. Add one real public example."
  }
 ]
