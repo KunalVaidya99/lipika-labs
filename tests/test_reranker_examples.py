@@ -32,3 +32,10 @@ def test_pick_keeps_every_relevant_passage_and_caps_candidates():
     cands = [(str(i), f"t{i}", 1 if i == 90 else 0) for i in range(100)]
     got = rex.pick([task(cands=cands)], 5)
     assert len(got) == 1 and len(got[0]["cands"]) == 20 and any(c[2] for c in got[0]["cands"])
+
+
+def test_load_keeps_unicode_line_breaks_inside_a_record(tmp_path):
+    p = tmp_path / "s.jsonl"
+    t = task(cands=(("a", "one\u2028two\x85three", 1),))
+    p.write_text(json.dumps(t, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert rex.load(p) == [t]

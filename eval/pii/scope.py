@@ -115,7 +115,7 @@ def main() -> None:
     ap.add_argument("--results", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    suite = [json.loads(x) for x in a.suite.read_text(encoding="utf-8").splitlines()]
+    suite = [json.loads(x) for x in a.suite.read_text(encoding="utf-8").split("\n") if x.strip()]
     results = []
     for p in sorted(a.results.rglob("*.json")):
         r = json.loads(p.read_text(encoding="utf-8"))

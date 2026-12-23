@@ -24,7 +24,7 @@ PICK = (("hinglish", "hi-Latn"), ("miracl", "hi"))
 
 
 def load(path: Path) -> list[dict]:
-    tasks = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    tasks = [json.loads(x) for x in path.read_text(encoding="utf-8").split("\n") if x.strip()]
     if any(t["set"] not in PUBLIC_SETS or str(t["qid"]).startswith("hl-") for t in tasks):
         raise SystemExit("not the public suite: refusing to print it")
     return tasks
