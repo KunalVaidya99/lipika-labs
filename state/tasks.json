@@ -73,8 +73,8 @@
   "id": "P2-01",
   "title": "Paired comparison of two rerankers on the private tests",
   "area": "reranker",
-  "status": "todo",
-  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate. Needed first for the reranker's target; do it while the review waits."
+  "status": "in_progress",
+  "notes": "eval/reranker/paired.py + hidden-paired-reranker built 2026-12-23. First run: altslate small vs bge-v2-m3; read runs/hidden/reranker-paired/<date>-*/table.md and put it in discovery/reranker.md."
  },
  {
   "id": "PII-LANG",
@@ -87,7 +87,21 @@
   "id": "P1-11",
   "title": "Reranker review document and issue",
   "area": "reranker",
-  "status": "in_progress",
-  "notes": "docs/reranker_review.md final 2026-12-23; issue opened with notify-kunal. Waiting for Kunal. When gte ends, fill its two cells in the review and the row in discovery/reranker.md."
+  "status": "done",
+  "notes": "Approved by Kunal on issue 3, 2026-12-23 (D5). When gte ends, fill its two cells in docs/reranker_review.md and the row in discovery/reranker.md."
+ },
+ {
+  "id": "P2-02",
+  "title": "Reranker infrastructure, in this order: budget guard, gatekeeper, overlap check, gate (reads config/goals.yaml), Kaggle runner, card checker, private publisher",
+  "area": "reranker",
+  "status": "todo",
+  "notes": "One piece per session, each with the acceptance test in brief section 6, including planted violations. Then a dry run with a tiny model, then the Gate 2 review for Kunal."
+ },
+ {
+  "id": "P2-03",
+  "title": "Reranker training data recipe",
+  "area": "reranker",
+  "status": "todo",
+  "notes": "Approved to build (D5). Free sources only first: MIRACL train minus the held-out questions (eval/reranker/hidden.py exclusions), rule-based romanisation (Aksharantar, Dakshina), bge-v2-m3 as teacher. Must pass the overlap check. Paid synthetic questions: write a price for Kunal first."
  }
 ]

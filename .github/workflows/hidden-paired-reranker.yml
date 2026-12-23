@@ -1,0 +1,104 @@
+# [P] protected. Compares two rerankers on the same PRIVATE questions (lipika-labs/reranker-hidden).
+# Same rules as hidden-baselines-reranker: the HF token is given only to the download step, the log is
+# never printed, the suites are deleted before the upload, and only group sums leave a job.
+name: hidden-paired-reranker
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_a:
+        description: "Model A"
+        default: "altslate/indic-rerank-small"
+      model_b:
+        description: "Model B"
+        default: "BAAI/bge-reranker-v2-m3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-paired-reranker
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      max-parallel: 10
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers "sentence-transformers>=5" einops huggingface_hub
+      - name: Download the hidden suites (token only here)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import hashlib, json, os
+          from huggingface_hub import HfApi, hf_hub_download
+          repo, tok = "lipika-labs/reranker-hidden", os.environ["HF_TOKEN"]
+          assert HfApi(token=tok).repo_info(repo, repo_type="dataset").private, "hidden dataset must be private"
+          d = os.path.join(os.environ["RUNNER_TEMP"], "hidden")
+          for name, man in (("suite.jsonl", "reranker_hidden"), ("hinglish_suite.jsonl", "reranker_hinglish_hidden")):
+              p = hf_hub_download(repo, name, repo_type="dataset", local_dir=d, token=tok)
+              want = json.load(open(f"eval/manifests/{man}.json"))["sha256"]
+              got = hashlib.sha256(open(p, "rb").read()).hexdigest()
+              assert got == want, f"{name} does not match its manifest"
+              print(name, "ok, sha256", got[:12])
+          EOF
+          rm -rf ~/.cache/huggingface/token
+      - name: Score both models (sums only; the log is never printed)
+        env:
+          MODEL_A: ${{ inputs.model_a }}
+          MODEL_B: ${{ inputs.model_b }}
+          PART: ${{ matrix.part }}/14
+        run: |
+          h="$RUNNER_TEMP/hidden"; log="$RUNNER_TEMP/score.log"; mkdir -p out
+          trap 'rm -rf "$h" "$log"' EXIT
+          if python eval/reranker/paired.py score --suite "$h/suite.jsonl" "$h/hinglish_suite.jsonl" \
+               --a "$MODEL_A" --b "$MODEL_B" --part "$PART" --out "out/part-${PART%/*}.json" > "$log" 2>&1; then
+            echo "scored part $PART"
+          else
+            echo "scorer failed: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1)"
+            rm -rf out
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "paired-${{ matrix.part }}", path: out, retention-days: 7}
+
+  commit:
+    needs: score
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "paired-*", path: parts}
+      - name: Merge, check and commit
+        env:
+          MODEL_A: ${{ inputs.model_a }}
+          MODEL_B: ${{ inputs.model_b }}
+        run: |
+          safe=$(printf '%s-vs-%s' "${MODEL_A##*/}" "${MODEL_B##*/}" | tr -c 'A-Za-z0-9._-' '_')
+          dir="runs/hidden/reranker-paired/$(date -u +%F)-$safe"
+          python eval/reranker/paired.py merge --results parts --out "$dir"
+          python eval/reranker/paired.py check "$dir/result.json"
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$dir"
+          git commit -m "CI: two rerankers compared on the hidden tests ($dir)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

@@ -96,3 +96,9 @@ model starts with Hindi, Hinglish and English and is judged against tools of any
 **What follows.** The reranker needs its own approval (`docs/reranker_review.md`) before any training data or training.
 The personal-details review (issue 2) can be approved any time; its training waits until the first reranker is done,
 because there is one free GPU quota.
+
+## D5 — Reranker tests, goals and stop rule approved (Kunal, 2026-12-23, GitHub issue 3: "Approved.")
+
+All four points of `docs/reranker_review.md` as recommended; the values are in `config/goals.yaml`. The public and private
+reranker tests, the scorer and these goals are now frozen: changing them needs Kunal. Still ahead before real training: the
+fixed safety checks and the training tools, then Kunal's review of them (Gate 2). Paid model calls still need a separate yes.

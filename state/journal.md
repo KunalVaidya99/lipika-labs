@@ -101,3 +101,8 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Finding: the public romanised set is too easy (7.7 of 20 passages relevant). MIRACL marks some right answers as not relevant.
 - Watch: gte run 51252801072: part 0 took 6 minutes, the other 9 parts were still running after 100 minutes. This is the second attempt; if it times out, publish the review without gte's private score and do not try a third time without a new idea.
 - Next: paired comparison of two rerankers (P2-01), then Phase 2 infrastructure for the reranker.
+
+## 2026-12-23 — reranker approved (build chat)
+- Saw: Kunal wrote "Approved." on issue 3. Issue 2 (personal details) has no answer yet; nothing changes there.
+- Did: decision D5; config/goals.yaml with the approved goals and stop rule; paired comparison of two rerankers on the private questions (sums only, tests with planted leaks); started it for altslate small against bge-v2-m3.
+- Next: read that run and the gte run; then P2-02, starting with the budget guard.

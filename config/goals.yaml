@@ -1,0 +1,33 @@
+# [P] protected: only Kunal may change this file (brief section 5). Targets, stop rules and limits.
+# Reranker values: approved by Kunal on GitHub issue 3, 2026-12-23 (docs/reranker_review.md, decision D5).
+publishing:
+  public: false            # Kunal flips this at the last gate
+
+order: [reranker, pii]     # decision D4
+
+reranker:
+  approved: 2026-12-23
+  max_params: 150_000_000
+  metric: ndcg10           # nDCG@10, eval/scorers/reranker.py
+  private:                 # average of Hindi, Bengali, Telugu and romanised Hindi
+    rival: altslate/indic-rerank-small
+    min_lead: 0.02         # and the paired 95% interval of the lead must stay above 0
+    romanised_min_lead: 0.0
+  public:                  # macro average of the public suite
+    rival: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+    min_lead: 0.02
+  claims:
+    best_small: "meets private and public above"
+    best_any_size: {also_public_macro_at_least: 0.856}   # BAAI/bge-reranker-v2-m3
+  not_evidence: [hinglish/hi-Latn/romanised]   # too easy: 7.7 of 20 candidates relevant
+  stop_after: {full_runs: 3, gpu_hours: 60}
+
+pii:
+  approved: null           # issue 2 is open
+
+budgets:                   # brief section 12, decision D1
+  gpu_hours_per_week: 30   # Kaggle free quota; no paid GPU
+  paid_gpu_usd: 0
+  api_usd_per_month: 60
+  api_usd_per_ci_job: 3
+  api_needs_kunal_yes: true
