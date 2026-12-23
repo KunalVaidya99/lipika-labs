@@ -1,0 +1,47 @@
+# Public data only: checks the public reranker suite's labels and shows what a few models rank first
+# on a seeded sample of public questions (for plain-words reviews). No secrets, commits nothing.
+name: reranker-examples
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q "datasets>=4" huggingface_hub
+      - run: python eval/reranker/suite.py --out suite
+      - run: python eval/reranker/examples.py --suite suite/suite.jsonl --audit audit.json
+      - uses: actions/upload-artifact@v4
+        with: {name: examples-audit, path: audit.json, retention-days: 30}
+      - uses: actions/upload-artifact@v4
+        with: {name: suite, path: suite, retention-days: 2}
+  rank:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [altslate/indic-rerank-small, cross-encoder/mmarco-mMiniLMv2-L12-H384-v1, BAAI/bge-reranker-v2-m3, first-stage]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q transformers sentence-transformers einops
+      - uses: actions/download-artifact@v4
+        with: {name: suite, path: suite}
+      - env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          safe=$(echo "$MODEL" | tr '/' '_'); echo "SAFE=$safe" >> "$GITHUB_ENV"
+          python eval/reranker/examples.py --suite suite/suite.jsonl --model "$MODEL" --out "$safe.json"
+      - uses: actions/upload-artifact@v4
+        with: {name: "examples-${{ env.SAFE }}", path: "${{ env.SAFE }}.json", retention-days: 30}

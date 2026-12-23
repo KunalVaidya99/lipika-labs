@@ -1,6 +1,6 @@
 # Discovery: Small cross-encoder reranker for Hindi / Indic / Hinglish search
 
-Date: 2026-12-19 · Status: draft; second model, after personal details (decision D3, updated 2026-12-23)
+Date: 2026-12-19 · Status: draft; first model to train (decision D4, 2026-12-23)
 
 Builds on `docs/day_one_checks.md` (licences of Hindi-BEIR, IndicMSMARCO and MIRACL, and the first
 competitor list). Every download count below is the `downloads` field (30 days) of

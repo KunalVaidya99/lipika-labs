@@ -1,7 +1,7 @@
-# Review 1: are these the right test and the right goals for our first model?
+# Review: are these the right test and the right goals for our personal-details model?
 
 **In one sentence:** the test and the comparison with existing tools are done, and your approval is the last step
-before we write training examples and train our own model.
+before this model can be trained. It is our second model; the search model goes first.
 
 ## What this is
 The goal you set on 23 December 2026: build the best model for finding personal details in Indian languages.
@@ -10,8 +10,7 @@ before the message is stored or shared.
 
 - **First release:** Hindi, Hinglish (Hindi typed in English letters) and English.
 - **Next releases:** more Indian languages, a few at a time.
-- **Second model:** the search model stays in the plan and gets its own review. Its results so far are in
-  `discovery/reranker.md`.
+- **Order:** the search model is trained first and has its own review (`docs/reranker_review.md`).
 
 ## Real examples (from public tests; the details in them are invented)
 

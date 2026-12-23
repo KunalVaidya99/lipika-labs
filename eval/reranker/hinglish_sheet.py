@@ -84,7 +84,7 @@ def merge(hidden_suite: Path, filled_csv: Path, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     body = "".join(json.dumps(t, ensure_ascii=False) + "\n" for t in out)
     (out_dir / "hinglish_suite.jsonl").write_text(body, encoding="utf-8")
-    manifest = {"suite": "reranker_hinglish_hidden", "version": 1, "option": "C (Kunal-written)",
+    manifest = {"suite": "reranker_hinglish_hidden", "version": 1, "option": "C (romanised questions; written by an AI model unless Kunal fills the sheet, decision D2)",
                 "tasks": len(out), "pairs": sum(len(t["cands"]) for t in out), "skipped": skipped,
                 "sha256": hashlib.sha256(body.encode()).hexdigest()}
     (out_dir / "hinglish_manifest.json").write_text(json.dumps(manifest, indent=1))

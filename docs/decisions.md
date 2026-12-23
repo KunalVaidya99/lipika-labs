@@ -86,3 +86,13 @@ adding languages: "Let's continue on plan … Start in scope, and then the next 
 **Update (Kunal, 2026-12-23):** "I think, based on the recent results, the search model is a very important driver in this
 market. We keep the plan as it is." So the reranker is not paused: both models are built. PII is trained first and
 the reranker follows; its preparation (baselines, its own review, shared tools) goes on meanwhile. Kunal can swap the order.
+
+## D4 — Search reranker first, personal details second (Kunal, 2026-12-23)
+
+**Decision.** Asked which model to train first, Kunal answered: "Search model first". This replaces the order in D3 and
+matches the brief's original order (§11 Phase 3 = reranker). The rest of D3 stands: both models are built; the personal-details
+model starts with Hindi, Hinglish and English and is judged against tools of any size.
+
+**What follows.** The reranker needs its own approval (`docs/reranker_review.md`) before any training data or training.
+The personal-details review (issue 2) can be approved any time; its training waits until the first reranker is done,
+because there is one free GPU quota.

@@ -1,7 +1,7 @@
 {
  "suite": "reranker_hinglish_hidden",
  "version": 1,
- "option": "C (Kunal-written)",
+ "option": "C (romanised questions; written by an AI model, decision D2)",
  "tasks": 119,
  "pairs": 3570,
  "skipped": {
