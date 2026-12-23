@@ -60,20 +60,27 @@
   "title": "Score open alternatives on the private tests",
   "area": "all",
   "status": "in_progress",
-  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/."
+  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/. Reranker is paused (D3): when the gte run ends, add its row to discovery/reranker.md and stop there."
  },
  {
   "id": "P1-10",
-  "title": "Gate 1 review document and issue",
-  "area": "all",
+  "title": "Gate 1 review document and issue (PII only, D3)",
+  "area": "pii",
   "status": "in_progress",
-  "notes": "Draft in docs/gate1_review.md. Left: gte numbers, one real PUBLIC example per area (needs a small CI job: per-question rows are not kept), then remove the DRAFT mark and open the issue with notify-kunal."
+  "notes": "docs/gate1_review.md final 2026-12-23, with two real public examples; issue opened with notify-kunal. Waiting for Kunal's comment."
  },
  {
   "id": "P2-01",
   "title": "Paired comparison of two rerankers on the private tests",
   "area": "reranker",
+  "status": "paused",
+  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate. Paused with the reranker (D3)."
+ },
+ {
+  "id": "PII-LANG",
+  "title": "Private test for the next Indian languages",
+  "area": "pii",
   "status": "todo",
-  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate."
+  "notes": "After the first release (D3). Pick languages, give Kunal a price for the paid model calls, wait for his yes. First look at today's tools: runs/baselines/pii/2026-12-20/scope.md."
  }
 ]

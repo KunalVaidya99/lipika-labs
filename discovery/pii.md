@@ -95,7 +95,8 @@ Later candidates (not v1): voter ID (EPIC), passport, driving licence, bank acco
 (`VOTER_ID`, EPIC) are in v1.
 
 **Scripts and languages.** v1: Latin (Hinglish first, then Indian English) and Devanagari
-(Hindi). Later: 2–3 more scripts (Bengali, Tamil, Telugu are the likely picks).
+(Hindi). Next releases add Indian languages a few at a time (decision D3, 2026-12-23); each needs
+its own private test first. First look at how today's tools do on them: section 6.
 
 **Size.** ≤ 150M parameters. Likely base: `jhu-clsp/mmBERT-small` (MIT, 141M as fine-tuned
 by others). Note: two competitors already use that exact base (`altslate/indic-pii-redactor-small`,
@@ -414,6 +415,26 @@ spend, USD 2.80). Version 1 (60 messages) was too small and is replaced; do not 
 - **For Gate 1.** The interval of a difference is about ±0.022. A rule "lead of at least 0.02 and the interval of the
   difference above 0" therefore needs a measured lead of about 0.022, against about 0.035 for "non-overlapping
   intervals". Proposal: use the first rule. Not decided; Kunal decides at Gate 1.
+
+**Public test by release scope, 2026-12-23** (`eval/pii/scope.py`; `runs/baselines/pii/2026-12-20/scope.md`; no model was
+re-run). About a quarter of the public suite (1,153 of 4,500 documents) is in languages outside the first release.
+
+| Model | All | First release (hi, Hinglish, en) | First release, names fixed | Later languages |
+| --- | --- | --- | --- | --- |
+| Chitragupta (559M) | 0.897 | 0.911 | 0.935 | 0.847 |
+| CobuildX 58M | 0.874 | 0.878 | 0.901 | 0.855 |
+| altslate small (141M) | 0.815 | 0.896 | 0.896 | 0.439 |
+
+- **IndiaPII's answers have a gap.** Its chat logs never label the customer's name in front of each line (699 names in
+  210 documents), so models that mark it lose precision. "Names fixed" ignores those predictions. We report both numbers.
+- **False alarms cannot be judged on the public test.** In scope it has 351 documents without personal details but only
+  73 different texts (Ylemis: 289 documents, 11 texts). Use the private test (209 different messages). The public false
+  alarm column higher up should not be used for a target.
+- **Later languages have room:** the best is 0.855 against 0.935 in scope. Each language has only 86 to 176 documents,
+  nearly all from the CobuildX team's own set, so this is a first look, not a ranking.
+- **"Best" now means any size** (D3). Proposed for Gate 1, replacing the first and last rules of the target list above:
+  private test ≥ 0.02 ahead of the best tool of any size, paired on the same messages with the interval above 0; public
+  first-release score (names fixed) at least level with the best tool of any size (0.935).
 
 ---
 

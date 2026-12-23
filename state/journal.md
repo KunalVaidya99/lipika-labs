@@ -82,3 +82,10 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Finding: the best small reranker differs by test (altslate 0.863 private, mMiniLM 0.822 public); mMiniLM falls from 0.858 to 0.493 on the private romanised questions. altslate already meets our "0.10 above bge on romanised" target, so that target needs changing.
 - Finding: altslate small and CobuildX 58M are not separable on PII F1 (+0.015 [-0.007, +0.036]). Pairing narrowed the interval very little for this pair; the gain comes from testing the difference instead of asking for non-overlapping intervals.
 - Next: read the gte run; add its row to the card and the review; make one real public example per area (small CI job); open the Gate 1 issue.
+
+## 2026-12-23 — personal details first (build chat)
+- Saw: Kunal set the goal: the best model for personal details in Indian languages; first release stays Hindi, Hinglish, English; more languages next. Recorded as decision D3. The reranker is paused.
+- Did: eval/pii/scope.py splits the public test by release scope from the kept predictions (no model re-run, no spend). Card, daily program and Gate 1 review rewritten for PII only; two real public examples added; Gate 1 issue opened.
+- Finding: IndiaPII's chat logs leave 699 customer names unlabelled. Ignoring them moves Chitragupta from 0.911 to 0.935 and CobuildX 58M from 0.878 to 0.901 in scope; altslate small stays at 0.896.
+- Finding: the public test cannot measure false alarms well (351 in-scope documents without personal details, 73 different texts). Use the private test.
+- Next: wait for Kunal at Gate 1; meanwhile Phase 2 infrastructure, starting with the budget guard. When gte (CI run 51252801072) ends, add its row to discovery/reranker.md only.

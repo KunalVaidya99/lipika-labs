@@ -67,3 +67,17 @@ version 1: more situations, tones and lengths; a second model call checks every 
 first 60; near-copies are dropped; each message is filled once, so every document is different.
 Workflow `hidden-pii-extend`; version 1 stays in the private dataset; scores from versions 1 and 2 must
 not be compared. The approval covers this one run only.
+
+## D3 — Personal details first; Hindi, Hinglish and English first, more languages next (Kunal, 2026-12-23)
+
+**Decision.** Kunal: "Goal here is to build the best model for identifying PI information in Indian languages." And, on
+adding languages: "Let's continue on plan … Start in scope, and then the next target is to keep to update."
+
+**How we read it** (told to Kunal the same day; he can correct it)
+- The personal-details model is the lab's first model. This replaces the order in brief §11 (Phase 3 = reranker,
+  Phase 5 = PII): Phase 3 is now the PII model.
+- The reranker is paused, not dropped. Its tests and baselines stay as they are.
+- First release: Hindi, Hinglish and English, as `discovery/pii.md` already planned. Later releases add Indian
+  languages a few at a time; each needs its own private test before training. Those tests need paid model calls, so
+  Kunal gets a price first.
+- "Best" means against tools of any size, not only small ones. The exact target is a Gate 1 question.

@@ -1,67 +1,76 @@
-# Review 1: are these the right tests and targets? (DRAFT, not ready for Kunal)
+# Review 1: are these the right test and the right goals for our first model?
 
-**In one sentence:** the test sets and the comparison with existing models are nearly done, and your
-approval is the last step before we start building training data and our own models.
+**In one sentence:** the test and the comparison with existing tools are done, and your approval is the last step
+before we write training examples and train our own model.
 
 ## What this is
-Lipika Labs wants to publish two small, free models for Indian-language text:
-1. **A search re-ranker.** A search engine finds 20 to 100 passages; this model puts the best ones first.
-   It should work when people type Hindi in Roman letters ("kiraya receipt kaise banaye").
-2. **A personal-detail finder.** It marks names, phone numbers, Aadhaar, PAN, UPI IDs and similar in a
-   message so they can be hidden.
+The goal you set on 23 December 2026: build the best model for finding personal details in Indian languages.
+It marks names, addresses, phone numbers, Aadhaar, PAN, UPI IDs and similar in a message, so they can be hidden
+before the message is stored or shared.
 
-Before building, we measured the free models that already exist. Each was scored on public tests and on a
-private test that the building agent never sees.
+- **First release:** Hindi, Hinglish (Hindi typed in English letters) and English.
+- **Next releases:** more Indian languages, a few at a time.
+- **Paused:** the search model. Its test results are kept in `discovery/reranker.md`.
 
-## A real example
-_To add: one public question with what three models ranked first, and one public message with what three
-detectors found. Never from a private test._
+## Real examples (from public tests; the details in them are invented)
 
-## What we found: search re-ranker
-Score: 0 to 1 for how well the right passage is ranked near the top; higher is better.
+**1. A false alarm.** This message has no personal details:
 
-| Model | Size (million parameters) | Public test | Private test | Private, Roman-letter Hindi only |
+> ऑर्डर संख्या 5566778 भेज दिया गया; चालान 99120, बॉक्स 14 में पैक किया गया।
+> (Order number 5566778 has been sent; challan 99120, packed in box 14.)
+
+| Tool | What it marked |
+| --- | --- |
+| Chitragupta | nothing (correct) |
+| CobuildX 58M | nothing (correct) |
+| altslate small | "99" from the challan number, as an address (wrong) |
+
+**2. A messy record.** It holds a name, an Aadhaar number and a phone number (digits hidden here):
+
+> {{"customer":"Sneha Das","aadhaar":"XXXX XXXX 5655","phone":"+91 XXXXX 94638"}}
+
+| Tool | What it marked |
+| --- | --- |
+| Chitragupta | all three, exactly right |
+| CobuildX 58M | one long piece from the name to the phone number, called a phone number (wrong) |
+| altslate small | the name and Aadhaar right; the phone number with stray punctuation (counted as wrong) |
+
+## How good are today's tools?
+Accuracy runs from 0 to 1. A detail counts only if its type and its exact start and end are right. False alarms are the
+share of messages without personal details where the tool still marks something; lower is better.
+
+| Tool | Size (million parameters) | Public test | Private test | False alarms, private test |
 | --- | --- | --- | --- | --- |
-| altslate small | 141 | 0.783 | 0.863 | 0.784 |
-| mMiniLM | 118 | 0.822 | 0.760 | 0.493 |
-| Horizon small | 141 | 0.757 | 0.804 | 0.654 |
-| BGE v2 m3 (four times larger) | 568 | 0.856 | 0.844 | 0.681 |
+| Chitragupta | 559 | **0.935** | 0.828 | 46% |
+| CobuildX 58M | 58 | 0.901 | 0.869 | 29% |
+| altslate small | 141 | 0.896 | **0.883** | 34% |
 
-- No small model is best on both tests. A model that is good on both is the opening for us.
-- altslate is already strong on Roman-letter Hindi. We cannot claim that as new.
-- _Pending: the gte model (306 million) on the private test._
-
-## What we found: personal-detail finder
-Accuracy: 0 to 1; a detail counts only if its type and its exact start and end are right. False alarms: share of messages
-without personal details where the model still marks something.
-
-| Model | Size (million parameters) | Public accuracy | Private accuracy | Private false alarms |
-| --- | --- | --- | --- | --- |
-| altslate small | 141 | 0.815 | 0.883 | 34% |
-| CobuildX 58M | 58 | 0.874 | 0.869 | 29% |
-| Chitragupta (large) | 559 | 0.897 | 0.828 | 46% |
-
-- The two best small models cannot be separated on accuracy: compared on the same 740 messages, the gap is 0.015 and
-  could be anything from -0.007 to +0.036.
-- altslate finds more of the sensitive numbers (99% against 94%).
-- False alarms are the clearest weakness of every accurate model. Our test is hard on purpose: about half of its
-  messages without personal details contain a look-alike code such as an order number.
+- **No tool is best on both tests.** That is our opening.
+- **All of them raise too many false alarms.** About half of the private messages without personal details contain a
+  look-alike, such as an order number, so everyday rates are probably lower.
+- **altslate and CobuildX are too close to separate** on the private test.
+- The public column covers Hindi, Hinglish and English only, and corrects a gap in one public set: its chat logs do not
+  label the customer's name, so tools that rightly marked it lost points. Without the correction the scores are 0.911,
+  0.878 and 0.896.
 
 ## Limits you should know
-- An AI model wrote the private messages and the Roman-letter questions. Real typing is messier.
-- The other private search questions come from a public collection that some existing models were trained on,
-  so those models may look better than they are.
-- Only 119 private questions are in Roman letters, so small gaps there mean little.
+- An AI model wrote the private messages, and another call to it checked them. Real typing is messier.
+- Only 61 of the 740 private messages are fully in Hindi script, so the Hindi-script score is rough.
+- The public test cannot tell us much about false alarms: its messages without personal details are only 73 different texts.
+- We have no private test yet for the later languages. Making one needs paid AI calls, so you will get a price first.
 
 ## What needs your decision
-1. **The two test sets and the two plans** (`discovery/reranker.md`, `discovery/pii.md`). Recommendation: approve.
-2. **How we prove a win on personal details.** The current rule needs a lead of about 0.035 on this test. Recommendation:
-   compare both models on the same messages and ask for a lead of at least 0.02 whose likely range stays above zero.
-   In practice that needs a lead of about 0.022 or more.
-3. **The false alarm target (15% or less).** No existing model meets it on the private test. Recommendation: keep 15% as
-   the goal for the public test, and on the private test ask for clearly fewer false alarms than the best small model.
-4. **The search target.** Recommendation: beat the best small model on each test by 0.02 (altslate on the private one,
-   mMiniLM on the public one), and drop the target "0.10 above BGE on Roman-letter questions", because
-   altslate already meets it.
+1. **The test and the plan** (`discovery/pii.md`). Recommendation: approve.
+2. **What "best" means.** Recommendation, on Hindi, Hinglish and English:
+   - private test: ahead of the best tool of any size by at least 0.02 (today that means about 0.90), with both tools
+     compared on the same messages and the likely range of the lead staying above zero;
+   - public test: at least level with the best tool of any size (today 0.935).
+   This is hard: the public leader is four times bigger than the model we plan. If we reach only the first, we say
+   exactly that and do not claim "best".
+3. **False alarms.** The plan says 15% or less, and no tool is near that on the private test. Recommendation: keep 15% as
+   the goal, and require clearly fewer than the best rival (CobuildX 17M and GLiNER2 are lowest among usable tools, at 21%,
+   but they are less accurate) before we publish.
 
-Nothing is trained and no training data is built before you approve.
+**To approve all three as recommended, reply "approved" on the GitHub issue.** Or say what to change.
+
+Nothing is trained and no training examples are written before you approve.
