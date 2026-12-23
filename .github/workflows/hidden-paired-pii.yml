@@ -1,0 +1,105 @@
+# [P] protected. Compares two PII models on the same PRIVATE messages (lipika-labs/pii-hidden).
+# Same rules as hidden-baselines-pii: the HF token is given only to the download step, the scorer log
+# is never printed, and the suite and the per-message rows are deleted on the runner. Only
+# eval/pii/paired.py's numbers leave it, and the commit job refuses anything else.
+name: hidden-paired-pii
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_a:
+        description: "Model A (a key in eval/pii/labels.yaml; not presidio-india)"
+        default: "altslate/indic-pii-redactor-small"
+      model_b:
+        description: "Model B"
+        default: "CobuildX-AI/cbx-indic-pii-extractor-58M"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-paired-pii
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Download the hidden suite (token only here)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python - <<'EOF'
+          import hashlib, json, os
+          from huggingface_hub import HfApi, hf_hub_download
+          repo, tok = "lipika-labs/pii-hidden", os.environ["HF_TOKEN"]
+          assert HfApi(token=tok).repo_info(repo, repo_type="dataset").private, "hidden dataset must be private"
+          man = json.load(open("eval/manifests/pii_hidden_a.json"))
+          name = "suite_a.jsonl" if man["version"] == 1 else f"suite_a_v{man['version']}.jsonl"
+          d = os.path.join(os.environ["RUNNER_TEMP"], "hidden")
+          p = hf_hub_download(repo, name, repo_type="dataset", local_dir=d, token=tok)
+          assert hashlib.sha256(open(p, "rb").read()).hexdigest() == man["sha256"], "suite does not match its manifest"
+          os.replace(p, os.path.join(d, "suite_a.jsonl"))
+          print("hidden suite ok")
+          EOF
+          rm -rf ~/.cache/huggingface/token
+      - name: Score both models and compare (numbers only; the log is never printed)
+        env:
+          MODEL_A: ${{ inputs.model_a }}
+          MODEL_B: ${{ inputs.model_b }}
+        run: |
+          h="$RUNNER_TEMP/hidden"; log="$RUNNER_TEMP/score.log"; mkdir -p out
+          trap 'rm -rf "$h" "$log"' EXIT
+          pip install -q pyyaml numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          for side in A B; do
+            [ "$side" = A ] && m="$MODEL_A" || m="$MODEL_B"
+            pip install -q -U transformers safetensors
+            extra=$(python eval/scorers/pii.py --print-pip "$m")
+            if [ -n "$extra" ]; then pip install -q $extra --extra-index-url https://download.pytorch.org/whl/cpu; fi
+            if ! python eval/scorers/pii.py --suite "$h/suite_a.jsonl" --model "$m" --bootstrap 0 \
+                 --out "$h/$side.json" > "$log" 2>&1; then
+              echo "scorer failed on $side: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1)"
+              exit 1
+            fi
+            echo "scored $side"
+          done
+          python eval/pii/paired.py --a "$h/A.json" --b "$h/B.json" --out out
+      - uses: actions/upload-artifact@v4
+        with: {name: paired, path: out/result.json, retention-days: 7}
+
+  commit:
+    needs: compare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: paired, path: paired}
+      - name: Check and commit
+        env:
+          MODEL_A: ${{ inputs.model_a }}
+          MODEL_B: ${{ inputs.model_b }}
+        run: |
+          pip install -q pyyaml numpy
+          safe=$(printf '%s-vs-%s' "${MODEL_A##*/}" "${MODEL_B##*/}" | tr -c 'A-Za-z0-9._-' '_')
+          dir="runs/hidden/pii-paired/$(date -u +%F)-$safe"
+          mkdir -p "$dir"
+          cp paired/result.json "$dir/result.json"
+          python eval/pii/paired.py --check "$dir/result.json"
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$dir"
+          git commit -m "CI: two PII models compared on the hidden test ($dir)" || exit 0
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main

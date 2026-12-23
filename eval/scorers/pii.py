@@ -242,27 +242,41 @@ def message_id(row: dict) -> tuple:
     return (row["set"], d.rsplit("-", 1)[0] if row["set"] in FILLED_SETS else d)
 
 
+CI_COLS = ("tp_x", "tp_o", "np", "ng", "hr_x", "hr_ng", "ch_cov", "ch_tot", "nopii", "flag")
+
+
+def ci_counts(stats: list[dict], clusters: list | None = None):
+    """Count matrix for resampling: one row per cluster (default: per document), columns CI_COLS."""
+    import numpy as np
+    a = np.array([[int(s[c]) for c in CI_COLS] for s in stats], dtype=np.int64)
+    if clusters is not None and len(set(clusters)) < len(stats):
+        order = {c: i for i, c in enumerate(dict.fromkeys(clusters))}
+        summed = np.zeros((len(order), len(CI_COLS)), dtype=np.int64)
+        np.add.at(summed, [order[c] for c in clusters], a)
+        a = summed
+    return a
+
+
+def ci_values(a, idx) -> dict:
+    """Headline metrics of each resample. idx: (n resamples, rows drawn) row indices into `a`."""
+    import numpy as np
+    t = {c: a[:, i][idx].sum(axis=1).astype(float) for i, c in enumerate(CI_COLS)}
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return {"f1_exact": 2 * t["tp_x"] / (t["np"] + t["ng"]),
+                "f1_overlap": 2 * t["tp_o"] / (t["np"] + t["ng"]),
+                "high_risk_recall_exact": t["hr_x"] / t["hr_ng"],
+                "char_redaction_recall": t["ch_cov"] / t["ch_tot"],
+                "false_alarm_rate": t["flag"] / t["nopii"]}
+
+
 def bootstrap(stats: list[dict], n: int, seed: int = 0, clusters: list | None = None) -> dict:
     """95% percentile intervals of the headline numbers. Clusters (default: each document is its
     own) are resampled whole, with replacement."""
     if not n or not stats:
         return {}
     import numpy as np
-    cols = ("tp_x", "tp_o", "np", "ng", "hr_x", "hr_ng", "ch_cov", "ch_tot", "nopii", "flag")
-    a = np.array([[int(s[c]) for c in cols] for s in stats], dtype=np.int64)
-    if clusters is not None and len(set(clusters)) < len(stats):
-        order = {c: i for i, c in enumerate(dict.fromkeys(clusters))}
-        summed = np.zeros((len(order), len(cols)), dtype=np.int64)
-        np.add.at(summed, [order[c] for c in clusters], a)
-        a = summed
-    idx = np.random.default_rng(seed).integers(0, len(a), size=(n, len(a)))
-    t = {c: a[:, i][idx].sum(axis=1).astype(float) for i, c in enumerate(cols)}
-    with np.errstate(divide="ignore", invalid="ignore"):
-        vals = {"f1_exact": 2 * t["tp_x"] / (t["np"] + t["ng"]),
-                "f1_overlap": 2 * t["tp_o"] / (t["np"] + t["ng"]),
-                "high_risk_recall_exact": t["hr_x"] / t["hr_ng"],
-                "char_redaction_recall": t["ch_cov"] / t["ch_tot"],
-                "false_alarm_rate": t["flag"] / t["nopii"]}
+    a = ci_counts(stats, clusters)
+    vals = ci_values(a, np.random.default_rng(seed).integers(0, len(a), size=(n, len(a))))
     out = {}
     for k in CI_KEYS:
         v = vals[k][np.isfinite(vals[k])]
