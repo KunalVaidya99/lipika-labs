@@ -94,3 +94,10 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: Kunal said the search model is an important driver and to keep the plan. My "paused" was wrong; D3 updated.
 - Did: program, tasks, card and Gate 1 review now say: PII first, reranker second, its preparation continues.
 - Next: gte row into discovery/reranker.md, then docs/reranker_review.md and its issue.
+
+## 2026-12-23 — search reranker first (build chat)
+- Saw: Kunal chose "Search model first" (decision D4).
+- Did: eval/reranker/examples.py + reranker-examples workflow (public data only): label check and a real example. First run failed (my reader split records at U+2028; fixed with a test; the scorer reads files correctly, so no score changes). docs/reranker_review.md written and its issue opened. No spend.
+- Finding: the public romanised set is too easy (7.7 of 20 passages relevant). MIRACL marks some right answers as not relevant.
+- Watch: gte run 51252801072: part 0 took 6 minutes, the other 9 parts were still running after 100 minutes. This is the second attempt; if it times out, publish the review without gte's private score and do not try a third time without a new idea.
+- Next: paired comparison of two rerankers (P2-01), then Phase 2 infrastructure for the reranker.

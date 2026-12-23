@@ -74,7 +74,7 @@
   "title": "Paired comparison of two rerankers on the private tests",
   "area": "reranker",
   "status": "todo",
-  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate."
+  "notes": "Same idea as eval/pii/paired.py; both models scored in one job, only the difference leaves it. Needed by the promotion gate. Needed first for the reranker's target; do it while the review waits."
  },
  {
   "id": "PII-LANG",
@@ -87,7 +87,7 @@
   "id": "P1-11",
   "title": "Reranker review document and issue",
   "area": "reranker",
-  "status": "todo",
-  "notes": "docs/reranker_review.md, plain words, after the gte numbers. Start from the search part of docs/gate1_review.md at commit 24624ba. Add one real public example."
+  "status": "in_progress",
+  "notes": "docs/reranker_review.md final 2026-12-23; issue opened with notify-kunal. Waiting for Kunal. When gte ends, fill its two cells in the review and the row in discovery/reranker.md."
  }
 ]

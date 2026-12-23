@@ -284,6 +284,17 @@ questions written by an AI model). "Average" gives the four groups equal weight.
 - **The native-script groups may favour existing models.** They are MIRACL training questions; bge's,
   Horizon's and altslate's training data include MIRACL train (section 3).
 
+**Label check of the public test, 2026-12-23** (`eval/reranker/examples.py`; CI run 51262271324):
+- The public romanised set (rahul27474) has 7.7 relevant passages among 20 candidates on average (IndicQA has 1), so it
+  barely separates models. Report it, but do not use it as evidence for a romanised claim.
+- MIRACL's labels have gaps: in a sample of 8 Hindi questions, one (dev_query197, Sambhar Lake) marks a passage that states the
+  answer as not relevant. This hits all models; the private native-script groups come from the same collection.
+- Identical passages with two different labels: 2 questions of 5,283 (Wikipedia, Hindi). Not a problem.
+
+**Proposed for the review** (`docs/reranker_review.md`), replacing targets 1, 2 and 5 below if Kunal approves: private average
+≥ 0.02 ahead of altslate small, paired on the same questions with the interval above 0; public macro ≥ 0.02 ahead of
+mMiniLM (0.842); private romanised not behind altslate small. The paired reranker comparison (task P2-01) must exist first.
+
 **Target to publish, small (≤ 150M).**
 1. Beat the best ≤ 150M model by ≥ 0.02 nDCG@10 on the dev macro average (all languages).
 2. Beat it by ≥ 0.05 on the romanised-query slice.
