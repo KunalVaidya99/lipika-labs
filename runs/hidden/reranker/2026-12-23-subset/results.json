@@ -1,0 +1,50 @@
+{
+ "suites": [
+  "reranker_hidden v1",
+  "reranker_hinglish_hidden v1"
+ ],
+ "aggregate_only": true,
+ "metric": "nDCG@10, linear gain; macro over the 4 main groups; normal-approximation 95% intervals",
+ "models": {
+  "Alibaba-NLP/gte-multilingual-reranker-base": {
+   "complete": true,
+   "params": 305959681,
+   "device": "cpu",
+   "parts": 10,
+   "ndcg10_macro": 0.8246,
+   "macro_ci95": [
+    0.8087,
+    0.8406
+   ],
+   "pairs_per_second": 0.3,
+   "groups": {
+    "hinglish_hidden/hi-Latn/romanised": {
+     "n": 119,
+     "ndcg10": 0.5758,
+     "se": 0.027
+    },
+    "miracl_hidden/bn/native": {
+     "n": 260,
+     "ndcg10": 0.9008,
+     "se": 0.0099
+    },
+    "miracl_hidden/hi/native": {
+     "n": 178,
+     "ndcg10": 0.8562,
+     "se": 0.0148
+    },
+    "miracl_hidden/te/native": {
+     "n": 524,
+     "ndcg10": 0.9658,
+     "se": 0.0047
+    },
+    "paired/hi/native": {
+     "n": 119,
+     "ndcg10": 0.8487,
+     "se": 0.0174
+    }
+   }
+  }
+ },
+ "missing": []
+}
