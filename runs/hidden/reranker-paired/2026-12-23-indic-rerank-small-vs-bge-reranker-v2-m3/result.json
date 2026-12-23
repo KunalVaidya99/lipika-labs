@@ -1,0 +1,53 @@
+{
+ "model_a": "altslate/indic-rerank-small",
+ "model_b": "BAAI/bge-reranker-v2-m3",
+ "questions": 1081,
+ "aggregate_only": true,
+ "average": {
+  "a": 0.8631,
+  "b": 0.8443,
+  "diff": 0.0187,
+  "diff_ci95": [
+   0.0044,
+   0.033
+  ]
+ },
+ "groups": {
+  "miracl_hidden/hi/native": {
+   "a": 0.799,
+   "b": 0.8193,
+   "diff": -0.0203,
+   "diff_ci95": [
+    -0.0372,
+    -0.0034
+   ]
+  },
+  "miracl_hidden/bn/native": {
+   "a": 0.9108,
+   "b": 0.9146,
+   "diff": -0.0038,
+   "diff_ci95": [
+    -0.0109,
+    0.0034
+   ]
+  },
+  "miracl_hidden/te/native": {
+   "a": 0.9581,
+   "b": 0.9626,
+   "diff": -0.0045,
+   "diff_ci95": [
+    -0.0107,
+    0.0018
+   ]
+  },
+  "hinglish_hidden/hi-Latn/romanised": {
+   "a": 0.7844,
+   "b": 0.6809,
+   "diff": 0.1035,
+   "diff_ci95": [
+    0.0497,
+    0.1573
+   ]
+  }
+ }
+}
