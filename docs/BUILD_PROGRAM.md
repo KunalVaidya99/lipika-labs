@@ -59,7 +59,7 @@ In this order:
   run at a time.
 
 ## 4. Do
-- Small commits straight to `main` (build phase; the gatekeeper does not exist yet). Every commit:
+- Small commits straight to `main` (build phase; the gatekeeper exists but is not a lock yet, see `docs/safety_review.md`). Every commit:
   `.venv/bin/python -m pytest -q tests` passes first; message ends with
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Long CI or Kaggle runs: start them and end the session. The next session reads the result. Do not

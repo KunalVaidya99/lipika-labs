@@ -116,3 +116,10 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Limit: the guard cannot tell a comment typed by Kunal from one posted with his token; the rule never to comment with his token covers that.
 - Used: December API USD 3.20 of 60; 11.4 GPU hours in the last 7 days (the 19-20 December baselines, entered by hand). Today: Kaggle 0, paid calls 0.
 - Next: P2-02, the gatekeeper. A paid job now needs an issue with a line `Price limit: USD N` and Kunal's plain "approved" or "yes" as a comment; pass that comment's number as `approval`.
+
+## 2026-12-24 — safety checks and training tools (build chat, Kunal: "Build them now")
+- Did: ci/gatekeeper.py, ci/experiment.py, ci/build_data.py + ci/overlap.py, ci/model_check.py, ci/train_launch.py, eval/gate.py, ci/card.py, ci/publish.py, workflows gatekeeper and run-experiment, train/contract.md, first training recipe. 238 tests. Gatekeeper tried live: planted goal change refused, clean branch merged.
+- Decided: training runs on Kaggle without internet; model weights, training rows and private numbers never go to logs or artifacts (the repo is public), only to the private HF repo lipika-labs/candidates; a rejected model gets "not passed" on the private test, no number.
+- Finding: the public test had a different fingerprint on every build (order of tied passages follows Python's random hash seed). Scores are not affected in a way that matters; run-experiment fixes the seed and scores the public rival on the same copy.
+- Finding: .gitignore kept data/recipes out of git, so the first practice start was refused. Fixed, with a test.
+- Next: read practice run 51635154242, finish docs/safety_review.md, open the review issue.

@@ -95,13 +95,13 @@
   "title": "Reranker infrastructure, in this order: budget guard, gatekeeper, overlap check, gate (reads config/goals.yaml), Kaggle runner, card checker, private publisher",
   "area": "reranker",
   "status": "in_progress",
-  "notes": "Budget guard done 2026-12-24 (ci/budget.py, self-test passed in CI). Next: gatekeeper. One piece per session, each with the acceptance test in brief section 6, including planted violations. Then a dry run with a tiny model, then the Gate 2 review for Kunal."
+  "notes": "All pieces built 2026-12-24 in the build chat (tests with planted violations). Practice run experiments/reranker/practice-01.yaml started (run 51635154242): fix what breaks (new id for a new try once runs/practice-01 exists), put the result in docs/safety_review.md, then open its issue for Kunal. Do not start real training before he approves; then set training_unlocked in config/goals.yaml."
  },
  {
   "id": "P2-03",
   "title": "Reranker training data recipe",
   "area": "reranker",
   "status": "todo",
-  "notes": "Approved to build (D5). Free sources only first: MIRACL train minus the held-out questions (eval/reranker/hidden.py exclusions), rule-based romanisation (Aksharantar, Dakshina), bge-v2-m3 as teacher. Must pass the overlap check. Paid synthetic questions: write a price for Kunal first."
+  "notes": "v1 done: data/recipes/reranker-miracl.yaml, built by ci/build_data.py (MIRACL train, human labels only), recipe train/recipes/reranker.py. Next: romanised questions (Aksharantar, Dakshina rules) and scores from bge-v2-m3 as teacher; both need new builder code. Before adding non-MIRACL sources, add the other public benchmarks in the discovery card to the overlap check. Paid synthetic questions: a price for Kunal first."
  }
 ]
