@@ -1,0 +1,47 @@
+{
+ "data_sha256": "21994b3a36af053afa7609dcf91519ed26b015d43d34af1f9770da329c43a40e",
+ "passed": true,
+ "meaning_check_ran": true,
+ "rows": 543,
+ "matched": 0,
+ "by_kind": {
+  "same question": 0,
+  "near question": 0,
+  "same meaning": 0,
+  "test answer": 0
+ },
+ "tests": {
+  "hinglish/hi": 300,
+  "hinglish/hi-Latn": 300,
+  "hinglish_hidden/hi-Latn": 119,
+  "indicqa/as": 300,
+  "indicqa/bn": 300,
+  "indicqa/gu": 300,
+  "indicqa/hi": 300,
+  "indicqa/kn": 300,
+  "indicqa/ml": 300,
+  "indicqa/mr": 300,
+  "indicqa/or": 300,
+  "indicqa/pa": 300,
+  "indicqa/ta": 300,
+  "indicqa/te": 300,
+  "miracl/bn": 390,
+  "miracl/hi": 319,
+  "miracl/te": 74,
+  "miracl_dev_all/bn": 411,
+  "miracl_dev_all/hi": 350,
+  "miracl_dev_all/te": 828,
+  "miracl_hidden/bn": 260,
+  "miracl_hidden/hi": 178,
+  "miracl_hidden/te": 524,
+  "wikirerank/bn": 300,
+  "wikirerank/hi": 300
+ },
+ "rules": {
+  "near_question": 0.8,
+  "same_meaning": 0.95,
+  "meaning_model": "intfloat/multilingual-e5-small",
+  "words_per_piece": 13,
+  "answer_share": 0.5
+ }
+}

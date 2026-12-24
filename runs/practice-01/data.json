@@ -1,0 +1,38 @@
+{
+ "recipe": "data/recipes/reranker-practice.yaml",
+ "sha256": "21994b3a36af053afa7609dcf91519ed26b015d43d34af1f9770da329c43a40e",
+ "rows": 543,
+ "removed_by_cleaning": {
+  "rows": 579,
+  "matched": 36,
+  "by_kind": {
+   "same question": 2,
+   "near question": 5,
+   "same meaning": 29,
+   "test answer": 0
+  }
+ },
+ "test_answer_passages_not_used": 2361,
+ "rows_by_language": {
+  "bn": 180,
+  "hi": 224,
+  "te": 139
+ },
+ "sources": {
+  "miracl_train": {
+   "repo": "miracl/miracl",
+   "revision": "5be20db9509754dadad47689368639fcec739c00",
+   "licence": "apache-2.0",
+   "what": "MIRACL training questions for Hindi, Bengali and Telugu, with passages people marked right or wrong",
+   "link": "https://huggingface.co/datasets/miracl/miracl"
+  },
+  "miracl_corpus": {
+   "repo": "miracl/miracl-corpus",
+   "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+   "licence": "apache-2.0",
+   "what": "Wikipedia passages for those questions (CC BY-SA at the source)",
+   "link": "https://huggingface.co/datasets/miracl/miracl-corpus"
+  }
+ },
+ "written_by_ai": 0
+}
