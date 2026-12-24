@@ -31,12 +31,19 @@ jobs:
       # New-style Kaggle API tokens use this variable; kaggle tries it first, then the legacy key.
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
       SLUG: lipika-reranker-baselines
+      GPU_HOURS: "6"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install kaggle six
+      - name: Budget guard (reserves the GPU hours, or stops the job)
+        if: inputs.mode == 'run'
+        run: |
+          pip install -q pyyaml
+          python ci/budget.py reserve --kind gpu --name "$SLUG" --area reranker --purpose baseline --amount "$GPU_HOURS"
       - name: Bundle and push
+        id: push
         if: inputs.mode == 'run'
         env:
           MODELS: ${{ inputs.models }}
@@ -44,12 +51,21 @@ jobs:
           files="eval/reranker/suite.py eval/scorers/reranker.py eval/kaggle/reranker_baselines.py"
           [ -f eval/manifests/reranker_dev.json ] && files="$files eval/manifests/reranker_dev.json"
           python ci/kaggle.py bundle --slug "$SLUG" --files $files \
-            --entry "MODELS='$MODELS' python eval/kaggle/reranker_baselines.py" --out build/kernel
+            --entry "MODELS='$MODELS' python eval/kaggle/reranker_baselines.py" --out build/kernel --max-hours "$GPU_HOURS"
           python ci/kaggle.py push --dir build/kernel
           sleep 60
       - name: Wait for the kernel
         id: wait
         run: python ci/kaggle.py wait --slug "$SLUG" --minutes 330
+      # A failed push counts in full. If the wait times out the kernel may still be running, so the
+      # reservation stays open (and blocks other GPU runs) until a "collect" run sees it finish.
+      - name: Settle the GPU hours
+        if: always() && (steps.push.outcome == 'failure' || contains(fromJSON('["complete", "error", "cancel"]'), steps.wait.outputs.state))
+        run: |
+          pip install -q pyyaml
+          how=--elapsed; [ "${{ steps.push.outcome }}" = failure ] && how=--full
+          python ci/budget.py status
+          python ci/budget.py settle --kind gpu --name "$SLUG" $how || [ "${{ inputs.mode }}" = collect ]
       - name: Fetch results
         if: steps.wait.outcome == 'success'
         run: python ci/kaggle.py fetch --slug "$SLUG" --out kaggle_out

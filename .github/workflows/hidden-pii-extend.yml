@@ -7,6 +7,10 @@ name: hidden-pii-extend
 
 on:
   workflow_dispatch:
+    inputs:
+      approval:
+        description: "Number of Kunal's comment that says yes to the priced issue (ci/budget.py)"
+        required: true
 
 permissions:
   contents: read
@@ -21,9 +25,9 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: write
+      issues: read
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       LIPIKA_LLM_BUDGET_USD: "3"
       PYTHONUNBUFFERED: "1"
     steps:
@@ -31,7 +35,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q anthropic huggingface_hub pyyaml
+      - name: Budget guard (reserves USD 3 against Kunal's yes, or stops the job)
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVAL: ${{ inputs.approval }}
+        run: python ci/budget.py reserve --kind api --name hidden-pii-extend --area pii --purpose test-data --amount 3 --approval "$APPROVAL"
       - name: Extend and build (files stay in the runner's temp folder)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python - <<'EOF'
           import json, os, shutil, subprocess, sys
@@ -73,6 +85,9 @@ jobs:
       - name: Remove private files
         if: always()
         run: rm -rf "$RUNNER_TEMP"/*.csv "$RUNNER_TEMP"/a2
+      - name: Settle the cost
+        if: always() && steps.guard.outcome == 'success'
+        run: python ci/budget.py settle --kind api --name hidden-pii-extend --records eval/manifests/hidden_generation_pii_v2.json
       - name: Commit records (counts, cost and hashes only)
         if: always()
         run: |

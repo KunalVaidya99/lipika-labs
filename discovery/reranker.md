@@ -267,10 +267,14 @@ questions written by an AI model). "Average" gives the four groups equal weight.
 | `BAAI/bge-reranker-v2-m3` | 568M | 0.844 [0.827, 0.861] | 0.819 | 0.915 | 0.963 | 0.681 |
 | `jinaai/jina-reranker-v2-base-multilingual` (non-commercial licence) | 278M | 0.844 [0.826, 0.862] | 0.872 | 0.958 | 0.973 | 0.573 |
 | `Horizon-Labs/multilingual-reranker-base` | 308M | 0.828 [0.810, 0.845] | 0.806 | 0.880 | 0.922 | 0.701 |
+| `Alibaba-NLP/gte-multilingual-reranker-base` (separate run, 2026-12-23) | 306M | 0.825 [0.809, 0.841] | 0.856 | 0.901 | 0.966 | 0.576 |
 | `Horizon-Labs/multilingual-reranker-small` | 141M | 0.804 [0.786, 0.822] | 0.802 | 0.849 | 0.911 | 0.654 |
 | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | 118M | 0.760 [0.742, 0.779] | 0.767 | 0.862 | 0.920 | 0.493 |
 
-`gte-multilingual-reranker-base` ran out of time and is being scored again in smaller parts.
+**altslate small against bge on the same 1,081 private questions, 2026-12-23**
+(`runs/hidden/reranker-paired/2026-12-23-indic-rerank-small-vs-bge-reranker-v2-m3/table.md`): altslate leads the average by
++0.019 [+0.004, +0.033]. All of that lead comes from romanised Hindi (+0.103 [+0.050, +0.157]). On Hindi in Devanagari it is
+behind bge (-0.020 [-0.037, -0.003]); Bengali and Telugu show no difference.
 
 - **The small model to beat differs between the two tests.** On the private test it is altslate (0.863); on the
   public test it was mMiniLM (0.822, against 0.783 for altslate). The two tests cover different languages and

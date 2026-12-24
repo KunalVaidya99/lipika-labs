@@ -32,7 +32,7 @@ Scores run from 0 to 1 and show how near the top the right passages are; higher 
 | Tool | Size (million parameters) | Public test | Private test | Private test, Hinglish only |
 | --- | --- | --- | --- | --- |
 | BGE v2 m3 | 568 | **0.856** | 0.844 | 0.681 |
-| gte | 306 | 0.833 | being measured | being measured |
+| gte | 306 | 0.833 | 0.825 | 0.576 |
 | mMiniLM | 118 | 0.822 | 0.760 | 0.493 |
 | altslate small | 141 | 0.783 | **0.863** | **0.784** |
 | Horizon small | 141 | 0.757 | 0.804 | 0.654 |

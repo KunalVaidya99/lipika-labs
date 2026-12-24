@@ -1,0 +1,50 @@
+# [P] protected. Look at the budget ledger, or repair it (ci/budget.py). Never starts paid or GPU work.
+#   status    = print what is used and what is open
+#   self-test = reserve 0.01 GPU hours, check that a second reservation is refused, settle
+#   settle    = close a reservation that a crashed job left open; it counts in full
+name: budget
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [status, self-test, settle]
+        default: status
+      kind:
+        description: "settle only: api or gpu"
+        default: ""
+      name:
+        description: "settle only: name of the open reservation"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: budget
+  cancel-in-progress: false
+
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KIND: ${{ inputs.kind }}
+      NAME: ${{ inputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyyaml
+      - name: Self-test
+        if: inputs.mode == 'self-test'
+        run: |
+          try() { python ci/budget.py reserve --kind gpu --name self-test --area reranker --purpose dry-run --amount 0.01; }
+          try
+          if try; then echo "a second reservation was accepted"; exit 1; fi
+          python ci/budget.py settle --kind gpu --name self-test --elapsed
+      - name: Settle a crashed job in full
+        if: inputs.mode == 'settle'
+        run: python ci/budget.py settle --kind "$KIND" --name "$NAME" --full
+      - run: python ci/budget.py status

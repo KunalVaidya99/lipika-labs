@@ -42,7 +42,7 @@ def test_kaggle_bundle_self_extracts(tmp_path, monkeypatch):
     src = tmp_path / "a.txt"
     src.write_text("hello")
     monkeypatch.chdir(tmp_path)
-    out = kg.bundle("slug-x", ["a.txt"], "cat a.txt", tmp_path / "k")
+    out = kg.bundle("slug-x", ["a.txt"], "cat a.txt", tmp_path / "k", max_hours=1)
     meta = __import__("json").loads((out / "kernel-metadata.json").read_text())
     assert meta["id"] == "someone/slug-x" and meta["is_private"] and meta["enable_gpu"]
     code = (out / "run.py").read_text().replace("/kaggle/working/src", str(tmp_path / "x"))
