@@ -106,3 +106,13 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Saw: Kunal wrote "Approved." on issue 3. Issue 2 (personal details) has no answer yet; nothing changes there.
 - Did: decision D5; config/goals.yaml with the approved goals and stop rule; paired comparison of two rerankers on the private questions (sums only, tests with planted leaks); started it for altslate small against bge-v2-m3.
 - Next: read that run and the gte run; then P2-02, starting with the budget guard.
+
+## 2026-12-24 — daily build session
+- Saw: the gte run (51252801072) and the first paired reranker run (51270369147) finished. No new comment from Kunal; issue 2 (personal details) still waits.
+- Did: both results are in discovery/reranker.md, gte also in docs/reranker_review.md. Built the budget guard (ci/budget.py, ledger metrics/spend.jsonl, workflow `budget`): a job reserves its worst case on main before it starts and settles after. The three workflows that can spend now go through it, and a test fails if a new one does not. Kaggle kernels kill themselves at their reserved hours. 36 new tests, with planted violations. Self-test passed in CI (run 51511367187).
+- Fixed: hidden-generate ran two paid parts with USD 3 each, so one job could have spent USD 6. Now USD 1.50 each. It never happened (that job cost USD 0.40).
+- Finding: altslate small leads bge by 0.019 [0.004, 0.033] on the private average, all of it from romanised Hindi; on Devanagari Hindi it is behind (-0.020 [-0.037, -0.003]). gte averages 0.825 there and is weak on romanised (0.576). The approved goals do not change.
+- Not tested live: the guard inside the Kaggle workflow, and reading Kunal's yes from a real issue (both only tested with fake data).
+- Limit: the guard cannot tell a comment typed by Kunal from one posted with his token; the rule never to comment with his token covers that.
+- Used: December API USD 3.20 of 60; 11.4 GPU hours in the last 7 days (the 19-20 December baselines, entered by hand). Today: Kaggle 0, paid calls 0.
+- Next: P2-02, the gatekeeper. A paid job now needs an issue with a line `Price limit: USD N` and Kunal's plain "approved" or "yes" as a comment; pass that comment's number as `approval`.

@@ -59,8 +59,8 @@
   "id": "P1-09",
   "title": "Score open alternatives on the private tests",
   "area": "all",
-  "status": "in_progress",
-  "notes": "PII done (runs/hidden/pii/2026-12-22; paired comparison runs/hidden/pii-paired/2026-12-23-*). Reranker: 10 of 11 models done (runs/hidden/reranker/2026-12-22). gte timed out at 350 min in 2 parts; first fix attempt = 10 parts, CI run 51252801072 started 2026-12-23, commits runs/hidden/reranker/<date>-subset/. When the gte run ends, add its row to discovery/reranker.md."
+  "status": "done",
+  "notes": "PII: runs/hidden/pii/2026-12-22. Reranker: runs/hidden/reranker/2026-12-22, gte in 2026-12-23-subset. All in the cards."
  },
  {
   "id": "P1-10",
@@ -73,8 +73,8 @@
   "id": "P2-01",
   "title": "Paired comparison of two rerankers on the private tests",
   "area": "reranker",
-  "status": "in_progress",
-  "notes": "eval/reranker/paired.py + hidden-paired-reranker built 2026-12-23. First run: altslate small vs bge-v2-m3; read runs/hidden/reranker-paired/<date>-*/table.md and put it in discovery/reranker.md."
+  "status": "done",
+  "notes": "eval/reranker/paired.py. altslate small vs bge-v2-m3: +0.019 [+0.004, +0.033] on the private average (2026-12-23), in discovery/reranker.md."
  },
  {
   "id": "PII-LANG",
@@ -94,8 +94,8 @@
   "id": "P2-02",
   "title": "Reranker infrastructure, in this order: budget guard, gatekeeper, overlap check, gate (reads config/goals.yaml), Kaggle runner, card checker, private publisher",
   "area": "reranker",
-  "status": "todo",
-  "notes": "One piece per session, each with the acceptance test in brief section 6, including planted violations. Then a dry run with a tiny model, then the Gate 2 review for Kunal."
+  "status": "in_progress",
+  "notes": "Budget guard done 2026-12-24 (ci/budget.py, self-test passed in CI). Next: gatekeeper. One piece per session, each with the acceptance test in brief section 6, including planted violations. Then a dry run with a tiny model, then the Gate 2 review for Kunal."
  },
  {
   "id": "P2-03",
