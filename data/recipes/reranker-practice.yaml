@@ -1,0 +1,7 @@
+# Practice run only: the same data, 150 questions per language.
+# The builder always drops the held-out private test questions and everything that matches a test.
+sources: [miracl_train, miracl_corpus]
+languages: [hi, bn, te]
+negatives: 7            # wrong passages per right passage
+positives_per_question: 2
+max_questions: 150

@@ -178,3 +178,11 @@ def test_no_check_is_hidden_behind_a_pipe():
         text = (ROOT / f".github/workflows/{f}.yml").read_text()
         assert not re.search(r"^\s*python3? (?:ci|eval)/[^\n#]*[^|]\|[^|]", text, re.M), f
         assert "continue-on-error" not in text
+
+
+def test_every_file_a_plan_needs_is_in_git():
+    """The first practice run failed because .gitignore kept data/recipes out of the repo."""
+    need = ["data/public_sources.yaml", "train/contract.md", "config/agent_paths.txt", "config/claims.yaml", "templates/model_card.md",
+            *(str(p.relative_to(ROOT)) for d in ("data/recipes", "experiments", "train/recipes") for p in (ROOT / d).rglob("*.*") if "__pycache__" not in str(p))]
+    r = subprocess.run(["git", "check-ignore", "--no-index", *need], cwd=ROOT, capture_output=True, text=True)
+    assert r.stdout == "" and len(need) > 7

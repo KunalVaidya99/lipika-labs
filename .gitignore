@@ -2,4 +2,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+# data files stay out of git; only the recipes and the source list are kept
+/data/*
+!/data/recipes/
+!/data/public_sources.yaml

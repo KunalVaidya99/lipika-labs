@@ -1,0 +1,7 @@
+# Human-labelled questions only: MIRACL train for Hindi, Bengali and Telugu.
+# The builder always drops the held-out private test questions and everything that matches a test.
+sources: [miracl_train, miracl_corpus]
+languages: [hi, bn, te]
+negatives: 7            # wrong passages per right passage
+positives_per_question: 2
+max_questions: 0        # 0 = all; per language
