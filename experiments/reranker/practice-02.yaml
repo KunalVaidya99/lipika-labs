@@ -1,0 +1,10 @@
+id: practice-02
+area: reranker
+purpose: dry-run        # judged like a real run, but can never be released
+change: Second try of the first practice run; the GPU job of practice-01 was refused by Kaggle over a name clash. A cut-down model (2 of 22 layers) and little data, to test every step before real training.
+base: jhu-clsp/mmBERT-small
+recipe: train/recipes/reranker.py
+data: data/recipes/reranker-practice.yaml
+hours: 0.5
+release_name: lipika-rerank-small
+params: {layers: 2, max_steps: 40, max_length: 256}

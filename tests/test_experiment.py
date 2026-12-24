@@ -186,3 +186,12 @@ def test_every_file_a_plan_needs_is_in_git():
             *(str(p.relative_to(ROOT)) for d in ("data/recipes", "experiments", "train/recipes") for p in (ROOT / d).rglob("*.*") if "__pycache__" not in str(p))]
     r = subprocess.run(["git", "check-ignore", "--no-index", *need], cwd=ROOT, capture_output=True, text=True)
     assert r.stdout == "" and len(need) > 7
+
+
+def test_dataset_and_kernel_names_differ():
+    """Kaggle refused a kernel that had the same name as its dataset (practice-01)."""
+    for f in ("run-experiment", "kaggle-selftest"):
+        text = (ROOT / f".github/workflows/{f}.yml").read_text()
+        for slug, data in re.findall(r'bundle --slug "([^"]+)" --dataset "([^"]+)"', text):
+            assert data == slug + "-data"
+        assert text.count("delete-dataset") >= 1

@@ -1,0 +1,84 @@
+# [P] protected. Tries the GPU side of run-experiment in a few minutes: a tiny random model and made-up rows go
+# through the same dataset upload, offline kernel, launcher, training code and file check. Commits nothing.
+name: kaggle-selftest
+
+on:
+  workflow_dispatch:
+    inputs:
+      cleanup: {description: "also delete this leftover lipika-... dataset on Kaggle", default: ""}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: run-experiment
+  cancel-in-progress: false
+
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write          # the budget ledger
+    env:
+      SLUG: lipika-selftest-${{ github.run_id }}
+      HOURS: "0.2"
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q kaggle six pyyaml huggingface_hub
+      - name: Delete a leftover dataset
+        if: inputs.cleanup != ''
+        env:
+          OLD: ${{ inputs.cleanup }}
+        run: python ci/kaggle.py delete-dataset --slug "$OLD"
+      - name: Tiny model and made-up rows
+        run: |
+          mkdir -p build pkg
+          python - <<'EOF'
+          import hashlib, json
+          from huggingface_hub import snapshot_download
+          snapshot_download("hf-internal-testing/tiny-random-ModernBertForSequenceClassification", local_dir="pkg",
+                            revision="a426cb610e1dc138c3967fe95f09e76ceee09693", allow_patterns=["*.json", "*.safetensors"], ignore_patterns=["onnx/*"])
+          rows = [{"query": f"question {i}", "pos": f"answer {i}", "neg": [f"other {i + j}" for j in range(1, 4)], "lang": "hi"} for i in range(200)]
+          text = "".join(json.dumps(r) + "\n" for r in rows)
+          open("pkg/train.jsonl", "w").write(text)
+          json.dump({"run": "selftest", "params": {"max_steps": 20, "max_length": 64}, "data_sha256": hashlib.sha256(text.encode()).hexdigest()},
+                    open("build/config.json", "w"))
+          EOF
+          rm -rf pkg/.cache
+          python ci/kaggle.py dataset --slug "$SLUG-data" --dir pkg
+      - name: Budget guard
+        id: budget
+        run: python ci/budget.py reserve --kind gpu --name "$SLUG" --area reranker --purpose dry-run --amount "$HOURS"
+      - name: Start training
+        id: push
+        run: |
+          python ci/kaggle.py bundle --slug "$SLUG" --dataset "$SLUG-data" --no-internet --accelerator NvidiaTeslaT4 \
+            --files ci/train_launch.py train/recipes/reranker.py build/config.json \
+            --entry "python ci/train_launch.py --recipe train/recipes/reranker.py --config build/config.json" \
+            --out build/kernel --max-hours "$HOURS"
+          python ci/kaggle.py push --dir build/kernel
+          sleep 45
+      - name: Wait for it
+        id: wait
+        run: python ci/kaggle.py wait --slug "$SLUG" --minutes 40
+      - name: Settle the GPU hours
+        if: always() && steps.budget.outcome == 'success' && steps.wait.outputs.state != 'timeout'
+        run: |
+          how=--elapsed; [ "${{ steps.push.outcome }}" = failure ] && how=--full
+          python ci/budget.py settle --kind gpu --name "$SLUG" $how
+      - name: Fetch, clean up, show errors
+        if: always() && steps.push.outcome != 'skipped'
+        run: |
+          python ci/kaggle.py fetch --slug "$SLUG" --out got > /dev/null || echo "nothing to fetch"
+          python ci/kaggle.py delete-dataset --slug "$SLUG-data"
+          python ci/kaggle.py errors --dir got
+      - name: Check the model files
+        run: |
+          python ci/model_check.py got/model --max-params 150000000
+          cat got/launch.json got/model/train_log.json

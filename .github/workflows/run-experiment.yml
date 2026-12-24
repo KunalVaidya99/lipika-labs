@@ -104,7 +104,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
-        run: python ci/kaggle.py dataset --slug "lipika-$ID" --dir "$RUNNER_TEMP/pkg"
+        run: python ci/kaggle.py dataset --slug "lipika-$ID-data" --dir "$RUNNER_TEMP/pkg"
 
   train:
     needs: [plan, data]
@@ -144,7 +144,7 @@ jobs:
           assert sha["passed"] is True, "the overlap check did not pass"
           json.dump({"run": s["id"], "params": s["params"], "data_sha256": sha["data_sha256"]}, open("build/config.json", "w"))
           EOF
-          python ci/kaggle.py bundle --slug "lipika-$ID" --dataset "lipika-$ID" --no-internet --accelerator NvidiaTeslaT4 \
+          python ci/kaggle.py bundle --slug "lipika-$ID" --dataset "lipika-$ID-data" --no-internet --accelerator NvidiaTeslaT4 \
             --files ci/train_launch.py "train/recipes/$AREA.py" build/config.json \
             --entry "python ci/train_launch.py --recipe train/recipes/$AREA.py --config build/config.json" \
             --out build/kernel --max-hours "$HOURS"
@@ -165,7 +165,7 @@ jobs:
           how=--elapsed; [ "${{ steps.push.outcome }}" = failure ] && how=--full
           python ci/budget.py settle --kind gpu --name "lipika-$ID" $how
       - name: Fetch the result, delete the training data on Kaggle
-        if: always() && steps.wait.outcome != 'skipped'
+        if: always() && steps.push.outcome != 'skipped'
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -173,7 +173,7 @@ jobs:
         run: |
           python ci/kaggle.py fetch --slug "lipika-$ID" --out "$RUNNER_TEMP/kaggle" > /dev/null || echo "nothing to fetch"
           [ "${{ steps.wait.outputs.state }}" = complete ] || python ci/kaggle.py errors --dir "$RUNNER_TEMP/kaggle"
-          [ "${{ steps.wait.outputs.state }}" = timeout ] || python ci/kaggle.py delete-dataset --slug "lipika-$ID"
+          [ "${{ steps.wait.outputs.state }}" = timeout ] || python ci/kaggle.py delete-dataset --slug "lipika-$ID-data"
       - name: Check the model files
         id: m
         run: |

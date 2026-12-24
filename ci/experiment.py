@@ -57,7 +57,7 @@ def check(spec: dict, stem: str, goals: dict, root: Path = ROOT) -> list[str]:
     if not isinstance(spec, dict) or set(spec) != KEYS:
         return [f"the experiment needs exactly these fields: {', '.join(sorted(KEYS))}"]
     out, area, purpose = [], spec["area"], spec["purpose"]
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,40}", str(spec["id"])) or spec["id"] != stem:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,30}", str(spec["id"])) or spec["id"] != stem:
         out.append("id must match the file name (small letters, digits, dashes)")
     elif (root / "runs" / spec["id"]).exists():
         out.append(f"{spec['id']} has already run; write a new experiment")
