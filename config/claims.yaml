@@ -1,0 +1,6 @@
+# [P] protected. Words that make a claim, and the proof each one needs (ci/card.py).
+# proof: a check name from decision.json, a claim it granted, or "never".
+- {words: 'state[ -]of[ -]the[ -]art|\bsota\b|world[ -]class|unbeat|outperforms? (?:all|every)', proof: never}
+- {words: '\bbest\b|\bbeats?\b|\boutperform|\bleading\b|number one|#1\b', proof: best_small}
+- {words: 'dedup|no overlap|no test data|never (?:seen|used|trained)|not trained on|contamination|leak', proof: no_test_data_in_training}
+- {words: 'human[- ]quality|production[- ]ready|guarantee|error[- ]free|unbiased', proof: never}

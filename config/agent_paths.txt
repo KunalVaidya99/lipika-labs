@@ -1,0 +1,13 @@
+# [P] protected. The only files the daily agent may change on a claude/ branch (brief section 5).
+# Everything that is not listed here is protected; ci/gatekeeper.py refuses it. fnmatch patterns,
+# where * does not cross a "/".
+state/journal.md
+state/tasks.json
+state/portfolio.json
+state/ideas.md
+state/card_notes/*.md
+discovery/*.md
+experiments/*/*.yaml
+train/recipes/*.py
+data/recipes/*.yaml
+data/public_sources.yaml

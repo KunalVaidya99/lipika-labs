@@ -1,0 +1,368 @@
+# [P] protected. One experiment from start to finish (brief 6.13 "runner"): check the plan, build the data,
+# block on any overlap with a test, train on Kaggle's free GPU, score, judge, keep or release privately.
+#
+# This repo is public, so its logs and artifacts are public too. Model weights, training rows and private-test
+# numbers therefore never go to an artifact or a log: they move only through Kaggle and the private Hugging
+# Face repo lipika-labs/candidates. Each secret is given only to the steps that need it, and no step that
+# holds a secret runs the agent's training code (that runs offline inside the Kaggle kernel).
+name: run-experiment
+
+on:
+  workflow_dispatch:
+    inputs:
+      experiment: {description: "experiments/<area>/<id>.yaml on main", required: true}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: run-experiment
+  cancel-in-progress: false
+
+env:
+  CANDIDATES: lipika-labs/candidates
+  SPEC: ${{ inputs.experiment }}
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      id: ${{ steps.p.outputs.id }}
+      purpose: ${{ steps.p.outputs.purpose }}
+      area: ${{ steps.p.outputs.area }}
+      base: ${{ steps.p.outputs.base }}
+      revision: ${{ steps.p.outputs.revision }}
+      data: ${{ steps.p.outputs.data }}
+      hours: ${{ steps.p.outputs.hours }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - id: p
+        run: |
+          pip install -q pyyaml
+          python ci/experiment.py "$SPEC" > plan.txt      # no pipe: a refusal must stop the job
+          cat plan.txt; cat plan.txt >> "$GITHUB_OUTPUT"
+
+  data:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ID: ${{ needs.plan.outputs.id }}
+      PYTHONHASHSEED: "0"      # breaks ties the same way every time
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "sentence-transformers>=5" "datasets>=4" huggingface_hub pyyaml numpy kaggle six
+      - name: Build the public test
+        run: python eval/reranker/suite.py --out public
+      - uses: actions/upload-artifact@v4
+        with: {name: public-suite, path: public, retention-days: 3}
+      - name: Fetch the private tests (token only here)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python ci/build_data.py hidden --out "$RUNNER_TEMP/hidden"
+      - name: Build the training data and check it (counts only)
+        env:
+          RECIPE: ${{ needs.plan.outputs.data }}
+        run: |
+          h="$RUNNER_TEMP/hidden"; log="$RUNNER_TEMP/log"; pkg="$RUNNER_TEMP/pkg"; mkdir -p "$pkg" report
+          trap 'rm -rf "$h" "$log"' EXIT
+          quiet() {
+            if "$@" > "$log" 2>&1; then rc=0; else rc=$?; fi
+            grep -E '^(overlap check: [0-9]+ of|[0-9]+ training rows;)' "$log" || true
+            [ $rc -eq 0 ] || { echo "stopped: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1) (code $rc)"; return $rc; }
+          }
+          quiet python ci/build_data.py build --recipe "$RECIPE" --hidden "$h" --public public/suite.jsonl --out "$pkg/train.jsonl" --report report
+          quiet python ci/build_data.py check --data "$pkg/train.jsonl" --hidden "$h" --public public/suite.jsonl --report report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: report-data, path: report, retention-days: 7}
+      - name: Add the base model (pinned version)
+        env:
+          BASE: ${{ needs.plan.outputs.base }}
+          REV: ${{ needs.plan.outputs.revision }}
+        run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import snapshot_download
+          snapshot_download(os.environ["BASE"], revision=os.environ["REV"], local_dir=os.environ["RUNNER_TEMP"] + "/pkg",
+                            allow_patterns=["*.json", "*.bin", "*.safetensors"])
+          EOF
+          rm -rf "$RUNNER_TEMP/pkg/.cache"
+      - name: Send both to a private Kaggle dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+        run: python ci/kaggle.py dataset --slug "lipika-$ID" --dir "$RUNNER_TEMP/pkg"
+
+  train:
+    needs: [plan, data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write          # the budget ledger
+    outputs:
+      sha256: ${{ steps.m.outputs.sha256 }}
+    env:
+      ID: ${{ needs.plan.outputs.id }}
+      HOURS: ${{ needs.plan.outputs.hours }}
+      AREA: ${{ needs.plan.outputs.area }}
+      PURPOSE: ${{ needs.plan.outputs.purpose }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q kaggle six pyyaml huggingface_hub
+      - uses: actions/download-artifact@v4
+        with: {name: report-data, path: report}
+      - name: Budget guard (reserves the GPU hours, or stops the job)
+        id: budget
+        run: python ci/budget.py reserve --kind gpu --name "lipika-$ID" --area "$AREA" --purpose "$PURPOSE" --amount "$HOURS"
+      - name: Start training
+        id: push
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p build
+          python - <<'EOF'
+          import json, os, yaml
+          s = yaml.safe_load(open(os.environ["SPEC"]))
+          sha = json.load(open("report/overlap.json"))
+          assert sha["passed"] is True, "the overlap check did not pass"
+          json.dump({"run": s["id"], "params": s["params"], "data_sha256": sha["data_sha256"]}, open("build/config.json", "w"))
+          EOF
+          python ci/kaggle.py bundle --slug "lipika-$ID" --dataset "lipika-$ID" --no-internet --accelerator NvidiaTeslaT4 \
+            --files ci/train_launch.py "train/recipes/$AREA.py" build/config.json \
+            --entry "python ci/train_launch.py --recipe train/recipes/$AREA.py --config build/config.json" \
+            --out build/kernel --max-hours "$HOURS"
+          python ci/kaggle.py push --dir build/kernel
+          sleep 60
+      - name: Wait for it
+        id: wait
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+        run: python ci/kaggle.py wait --slug "lipika-$ID" --minutes 335
+      # A timeout leaves the reservation open on purpose: the kernel may still run. It blocks further GPU
+      # work until someone looks and closes it with the budget workflow.
+      - name: Settle the GPU hours
+        if: always() && steps.budget.outcome == 'success' && (steps.push.outcome == 'failure' || contains(fromJSON('["complete", "error", "cancel"]'), steps.wait.outputs.state))
+        run: |
+          how=--elapsed; [ "${{ steps.push.outcome }}" = failure ] && how=--full
+          python ci/budget.py settle --kind gpu --name "lipika-$ID" $how
+      - name: Fetch the result, delete the training data on Kaggle
+        if: always() && steps.wait.outcome != 'skipped'
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          python ci/kaggle.py fetch --slug "lipika-$ID" --out "$RUNNER_TEMP/kaggle" > /dev/null || echo "nothing to fetch"
+          [ "${{ steps.wait.outputs.state }}" = complete ] || python ci/kaggle.py errors --dir "$RUNNER_TEMP/kaggle"
+          [ "${{ steps.wait.outputs.state }}" = timeout ] || python ci/kaggle.py delete-dataset --slug "lipika-$ID"
+      - name: Check the model files
+        id: m
+        run: |
+          d="$RUNNER_TEMP/kaggle"
+          max=$(python -c "import yaml;print(yaml.safe_load(open('config/goals.yaml'))['$AREA']['max_params'])")
+          python ci/model_check.py "$d/model" --max-params "$max" > checked.json
+          python - "$d" <<'EOF'
+          import json, os, sys, yaml
+          m, l = json.load(open("checked.json")), json.load(open(sys.argv[1] + "/launch.json"))
+          log = json.load(open(sys.argv[1] + "/model/train_log.json"))
+          s = yaml.safe_load(open(os.environ["SPEC"]))
+          assert l["run"] == s["id"] and l["recipe_exit"] == 0
+          os.makedirs("model-report", exist_ok=True)
+          json.dump({**m, "base": s["base"], **{k: l[k] for k in ("trained_on_sha256", "trained_offline", "recipe_sha256", "minutes")}},
+                    open("model-report/model.json", "w"), indent=1)
+          keep = {k: log.get(k) for k in ("settings", "rows", "held_out_rows", "steps", "gpu", "torch", "before", "after", "loss", "minutes")}
+          text = json.dumps(keep, indent=1)
+          assert len(text) < 20000, "the training log is too long"
+          open("model-report/train_log.json", "w").write(text)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"sha256={m['sha256']}\n")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: {name: report-model, path: model-report, retention-days: 7}
+      - name: Keep the model in the private Hugging Face repo
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          api, repo = HfApi(token=os.environ["HF_TOKEN"]), os.environ["CANDIDATES"]
+          api.create_repo(repo, repo_type="model", private=True, exist_ok=True)
+          assert api.repo_info(repo, repo_type="model").private is True, "the candidates repo must be private"
+          api.upload_folder(repo_id=repo, folder_path=os.environ["RUNNER_TEMP"] + "/kaggle/model",
+                            path_in_repo=os.environ["ID"] + "/model", commit_message="candidate " + os.environ["ID"])
+          print("stored privately")
+          EOF
+
+  score:
+    needs: [plan, train]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: true
+      max-parallel: 16
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      ID: ${{ needs.plan.outputs.id }}
+      AREA: ${{ needs.plan.outputs.area }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers "sentence-transformers>=5" huggingface_hub pyyaml numpy
+      - uses: actions/download-artifact@v4
+        with: {name: public-suite, path: public}
+      - name: Fetch the model and the private tests (token only here)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python ci/build_data.py hidden --out "$RUNNER_TEMP/hidden"
+          python - <<'EOF'
+          import os
+          from huggingface_hub import snapshot_download
+          snapshot_download(os.environ["CANDIDATES"], allow_patterns=[os.environ["ID"] + "/model/*"], local_dir="fetched",
+                            token=os.environ["HF_TOKEN"])
+          EOF
+          mv "fetched/$ID/model" candidate
+      - name: Score (public numbers and private sums only; the log is never printed)
+        env:
+          SHA: ${{ needs.train.outputs.sha256 }}
+        run: |
+          h="$RUNNER_TEMP/hidden"; log="$RUNNER_TEMP/log"; mkdir -p out-public "$RUNNER_TEMP/private"
+          trap 'rm -rf "$h" "$log"' EXIT
+          goal() { python -c "import yaml;print(yaml.safe_load(open('config/goals.yaml'))['$AREA']$1)"; }
+          python ci/model_check.py candidate --max-params "$(goal "['max_params']")" --sha256 "$SHA" > /dev/null
+          run() { "$@" > "$log" 2>&1 || { echo "scorer failed: $(grep -oE '^[A-Za-z_.]+(Error|Exception|Exit)' "$log" | tail -1)"; exit 1; }; }
+          run python eval/scorers/reranker.py --suite public/suite.jsonl --model candidate --part "$PART/16" --out "out-public/ours-$PART.json"
+          run python eval/scorers/reranker.py --suite public/suite.jsonl --model "$(goal "['public']['rival']")" --part "$PART/16" --out "out-public/rival-$PART.json"
+          run python eval/reranker/paired.py score --suite "$h/suite.jsonl" "$h/hinglish_suite.jsonl" --a candidate \
+            --b "$(goal "['private']['rival']")" --part "$PART/16" --out "$RUNNER_TEMP/private/part-$PART.json"
+          echo "scored part $PART"
+      - uses: actions/upload-artifact@v4
+        with: {name: "score-${{ matrix.part }}", path: out-public, retention-days: 3}
+      - name: Send the private sums to the private repo
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os, random, time
+          from huggingface_hub import HfApi
+          api, part = HfApi(token=os.environ["HF_TOKEN"]), os.environ["PART"]
+          for i in range(8):               # 16 jobs write to one repo; a clash is refused and tried again
+              try:
+                  api.upload_file(path_or_fileobj=f"{os.environ['RUNNER_TEMP']}/private/part-{part}.json", repo_id=os.environ["CANDIDATES"],
+                                  path_in_repo=f"{os.environ['ID']}/private/part-{part}.json", commit_message=f"part {part}")
+                  break
+              except Exception as e:
+                  print("again:", type(e).__name__)
+                  time.sleep(random.uniform(5, 30) * (i + 1))
+          else:
+              raise SystemExit("could not store the private sums")
+          EOF
+
+  decide:
+    needs: [plan, data, train, score]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      ID: ${{ needs.plan.outputs.id }}
+      SCORED: ${{ needs.score.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyyaml numpy huggingface_hub
+      - uses: actions/download-artifact@v4
+        with: {pattern: "report-*", path: work, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        if: env.SCORED == 'success'
+        with: {pattern: "score-*", path: work/public, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        if: env.SCORED == 'success'
+        with: {name: public-suite, path: suite}
+      - name: Judge
+        if: env.SCORED == 'success'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mv suite/manifest.json work/suite_manifest.json
+          python - <<'EOF'
+          import os
+          from huggingface_hub import snapshot_download
+          snapshot_download(os.environ["CANDIDATES"], allow_patterns=[os.environ["ID"] + "/private/*"], local_dir="work/hf", token=os.environ["HF_TOKEN"])
+          EOF
+          mv "work/hf/$ID/private" work/private && rm -rf work/hf
+          python eval/gate.py --spec "$SPEC" --work work --out "runs/$ID" --full "$RUNNER_TEMP/full.json"
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_file(path_or_fileobj=os.environ["RUNNER_TEMP"] + "/full.json", repo_id=os.environ["CANDIDATES"],
+                                                          path_in_repo=os.environ["ID"] + "/full.json", commit_message="full result")
+          EOF
+      - name: Commit the record (also when a step stopped the run)
+        run: |
+          dir="runs/$ID"; mkdir -p "$dir"
+          cp "$SPEC" "$dir/spec.yaml"
+          for f in data overlap model train_log suite_manifest; do [ -f "work/$f.json" ] && cp "work/$f.json" "$dir/"; done
+          [ -f "$dir/decision.json" ] || echo '{"run": "'"$ID"'", "verdict": "stopped", "data": "${{ needs.data.result }}", "train": "${{ needs.train.result }}", "score": "${{ needs.score.result }}"}' > "$dir/decision.json"
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git add "$dir"
+          git commit -q -m "CI: experiment $ID, $(python -c "import json;print(json.load(open('$dir/decision.json'))['verdict'])")"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
+
+  release:
+    needs: [plan, train, score, decide]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ID: ${{ needs.plan.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyyaml huggingface_hub
+      - name: Write the card, check it, release privately
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          v=$(python -c "import json;print(json.load(open('runs/$ID/decision.json'))['verdict'])")
+          case "$v" in promoted|practice) ;; *) echo "verdict: $v, nothing to release"; exit 0;; esac
+          a="--run runs/$ID --spec runs/$ID/spec.yaml --notes state/card_notes/$ID.md"
+          python ci/card.py build $a --out README.md
+          python ci/card.py check $a --card README.md
+          python - <<'EOF'
+          import os
+          from huggingface_hub import snapshot_download
+          snapshot_download(os.environ["CANDIDATES"], allow_patterns=[os.environ["ID"] + "/model/*"], local_dir="fetched", token=os.environ["HF_TOKEN"])
+          EOF
+          python ci/publish.py $a --model "fetched/$ID/model" --card README.md

@@ -5,6 +5,8 @@ publishing:
 
 order: [reranker, pii]     # decision D4
 
+training_unlocked: null    # the date Kunal approved the safety checks; until then only practice runs start
+
 reranker:
   approved: 2026-12-23
   max_params: 150_000_000

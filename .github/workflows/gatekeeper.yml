@@ -1,0 +1,70 @@
+# [P] protected. Checks a claude/ branch and merges it if it is clean (ci/gatekeeper.py, brief 6.13).
+# Rules, code and tests always come from main, never from the branch. The check job has no write access and
+# no secrets; the merge job runs no code from the branch.
+# Limit: GitHub runs the copy of this file that is on the pushed branch, and whoever can push to main can
+# skip it. It becomes a real lock only when the agent has its own limited login and the secrets can be
+# used from main only (docs/safety_review.md).
+name: gatekeeper
+
+on:
+  push:
+    branches: ["claude/**"]
+  workflow_dispatch:
+    inputs:
+      branch: {description: "claude/... branch to check", required: true}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gatekeeper
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      head: ${{ steps.g.outputs.head }}
+      branch: ${{ steps.g.outputs.branch }}
+    env:
+      BRANCH: ${{ inputs.branch || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - id: g
+        run: |
+          case "$BRANCH" in claude/*) ;; *) echo "only claude/ branches"; exit 1;; esac
+          git check-ref-format "refs/heads/$BRANCH"
+          git fetch -q origin "refs/heads/$BRANCH"
+          head=$(git rev-parse FETCH_HEAD)
+          python ci/gatekeeper.py --base origin/main --head "$head"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+      - name: Merge here and run every test
+        run: |
+          git -c user.name=check -c user.email=check@users.noreply.github.com merge -q --no-ff -m check "${{ steps.g.outputs.head }}"
+          pip install -q pytest numpy pyyaml
+          python -m pytest -q tests
+
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      HEAD: ${{ needs.check.outputs.head }}
+      BRANCH: ${{ needs.check.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - run: |
+          git config user.name "lipika-labs-ci"
+          git config user.email "lipika-labs-ci@users.noreply.github.com"
+          git fetch -q origin "$HEAD"
+          python3 ci/gatekeeper.py --base origin/main --head "$HEAD"
+          git merge -q --no-ff -m "Gatekeeper: merge $BRANCH" "$HEAD"
+          git push -q origin HEAD:main

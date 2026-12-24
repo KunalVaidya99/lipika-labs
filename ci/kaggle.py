@@ -18,6 +18,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -46,15 +47,18 @@ def kernel_id(slug: str) -> str:
     return f"{os.environ['KAGGLE_USERNAME']}/{slug}"
 
 
-def bundle(slug: str, files: list[str], entry: str, out: Path, max_hours: float, title: str | None = None) -> Path:
+def bundle(slug: str, files: list[str], entry: str, out: Path, max_hours: float, title: str | None = None,
+           dataset: str = "", internet: bool = True, accelerator: str = "") -> Path:
     out.mkdir(parents=True, exist_ok=True)
     payload = {f: base64.b64encode(Path(f).read_bytes()).decode() for f in files}
     (out / "run.py").write_text(TEMPLATE.format(files=json.dumps(payload), entry=entry,
                                                max_seconds=int(max_hours * 3600)))
     meta = {"id": kernel_id(slug), "title": title or slug, "code_file": "run.py",
             "language": "python", "kernel_type": "script", "is_private": True,
-            "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+            "enable_gpu": True, "enable_internet": internet,
+            "dataset_sources": [kernel_id(dataset)] if dataset else [], "competition_sources": [], "kernel_sources": []}
+    if accelerator:
+        meta["machine_shape"] = accelerator
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
     return out
 
@@ -65,6 +69,33 @@ def _kaggle(*args: str) -> str:
         msg = (r.stdout.strip() + "\n" + r.stderr.strip()).strip()[-800:]
         sys.exit(f"kaggle {args[0]} {args[1]} failed (rc={r.returncode}): {msg}")
     return r.stdout
+
+
+def upload_dataset(slug: str, folder: Path, minutes: int = 30) -> None:
+    """A new private dataset for one training run. Kaggle needs some minutes before a kernel can use it."""
+    (folder / "dataset-metadata.json").write_text(json.dumps(
+        {"title": slug, "id": kernel_id(slug), "licenses": [{"name": "other"}]}))
+    _kaggle("datasets", "create", "-p", str(folder), "-q", "-t")
+    deadline = time.time() + minutes * 60
+    while time.time() < deadline:
+        time.sleep(20)
+        r = subprocess.run(["kaggle", "datasets", "status", kernel_id(slug)], capture_output=True, text=True)
+        if r.returncode == 0 and "ready" in r.stdout.lower():
+            return
+    sys.exit("the training dataset was not ready in time")
+
+
+def error_lines(log: str) -> list[str]:
+    """What broke, for a public CI log: file positions and error names, never data. Kaggle's log is JSON
+    lines or plain text."""
+    text = log
+    try:
+        text = "".join(x.get("data", "") for x in json.loads(log))
+    except (ValueError, AttributeError, TypeError):
+        pass
+    keep = [ln.strip()[:200] for ln in text.splitlines()
+            if re.match(r'\s*(File "[^"]+", line \d+|[A-Za-z_.]*(Error|Exception|Exit)\b|stopped:|LAUNCH:)', ln)]
+    return keep[-12:]
 
 
 def status(slug: str) -> str:
@@ -95,6 +126,16 @@ def main() -> None:
     b.add_argument("--entry", required=True)
     b.add_argument("--out", required=True)
     b.add_argument("--max-hours", type=float, required=True, help="the kernel kills itself after this long")
+    b.add_argument("--dataset", default="", help="slug of our own private dataset to attach")
+    b.add_argument("--no-internet", action="store_true")
+    b.add_argument("--accelerator", default="", help="e.g. NvidiaTeslaT4")
+    d = sub.add_parser("dataset")
+    d.add_argument("--slug", required=True)
+    d.add_argument("--dir", required=True)
+    x = sub.add_parser("delete-dataset")
+    x.add_argument("--slug", required=True)
+    e = sub.add_parser("errors")
+    e.add_argument("--dir", required=True)
     p = sub.add_parser("push")
     p.add_argument("--dir", required=True)
     w = sub.add_parser("wait")
@@ -105,7 +146,19 @@ def main() -> None:
     f.add_argument("--out", required=True)
     a = ap.parse_args()
     if a.cmd == "bundle":
-        print(bundle(a.slug, a.files, a.entry, Path(a.out), a.max_hours))
+        print(bundle(a.slug, a.files, a.entry, Path(a.out), a.max_hours, dataset=a.dataset,
+                     internet=not a.no_internet, accelerator=a.accelerator))
+    elif a.cmd == "dataset":
+        upload_dataset(a.slug, Path(a.dir))
+        print("private dataset ready")
+    elif a.cmd == "delete-dataset":
+        if not a.slug.startswith("lipika-"):
+            sys.exit("only our own training datasets")
+        _kaggle("datasets", "delete", kernel_id(a.slug), "--yes")
+        print("dataset deleted")
+    elif a.cmd == "errors":
+        for f in sorted(Path(a.dir).glob("*.log")):
+            print("\n".join(error_lines(f.read_text(errors="replace"))))
     elif a.cmd == "push":
         print(_kaggle("kernels", "push", "-p", a.dir).strip())
     elif a.cmd == "wait":
