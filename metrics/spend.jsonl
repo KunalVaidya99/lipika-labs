@@ -16,3 +16,4 @@
 {"event": "settle", "at": "2026-12-24T17:38:04Z", "kind": "gpu", "name": "lipika-practice-01", "amount": 0.5}
 {"event": "reserve", "at": "2026-12-24T17:40:39Z", "kind": "gpu", "name": "lipika-selftest-51636356046", "area": "reranker", "purpose": "dry-run", "amount": 0.2}
 {"event": "settle", "at": "2026-12-24T17:47:29Z", "kind": "gpu", "name": "lipika-selftest-51636356046", "amount": 0.114}
+{"event": "reserve", "at": "2026-12-26T11:19:10Z", "kind": "gpu", "name": "lipika-selftest-51939724795", "area": "reranker", "purpose": "dry-run", "amount": 0.2}
