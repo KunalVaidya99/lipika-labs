@@ -95,7 +95,7 @@
   "title": "Reranker infrastructure, in this order: budget guard, gatekeeper, overlap check, gate (reads config/goals.yaml), Kaggle runner, card checker, private publisher",
   "area": "reranker",
   "status": "in_progress",
-  "notes": "All pieces built 2026-12-24 in the build chat (tests with planted violations). Practice run experiments/reranker/practice-01.yaml started (run 51635154242): fix what breaks (new id for a new try once runs/practice-01 exists), put the result in docs/safety_review.md, then open its issue for Kunal. Do not start real training before he approves; then set training_unlocked in config/goals.yaml."
+  "notes": "All pieces built 2026-12-24. practice-01 stopped (Kaggle name clash, fixed). 2026-12-26: fixed the self-test's stand-in model and the 2-layer cut in train/recipes/reranker.py; self-test run 51939724795 started, not read yet. If it passed, start experiments/reranker/practice-02.yaml; if it timed out, close its budget reservation first. Then put the result in docs/safety_review.md and open its issue for Kunal. Do not start real training before he approves; then set training_unlocked in config/goals.yaml."
  },
  {
   "id": "P2-03",

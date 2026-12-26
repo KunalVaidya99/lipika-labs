@@ -123,3 +123,11 @@ No entries yet. Phase 0 (accounts) is Kunal's.
 - Finding: the public test had a different fingerprint on every build (order of tied passages follows Python's random hash seed). Scores are not affected in a way that matters; run-experiment fixes the seed and scores the public rival on the same copy.
 - Finding: .gitignore kept data/recipes out of git, so the first practice start was refused. Fixed, with a test.
 - Next: read practice run 51635154242, finish docs/safety_review.md, open the review issue.
+
+## 2026-12-26 — daily build session
+- Saw: practice-01 stopped because Kaggle refused the job over a name clash (names already changed on 24 December). The GPU self-test (run 51636356046) then failed while loading its model. No new comment from Kunal; issue 2 (personal details) still waits.
+- Did: found the cause on the laptop with a tiny random model. The self-test's stand-in model had two outputs and our training code wants one, so it now uses a stand-in shaped like the real base model. This edits a [P] workflow; tests, scorers, goals and gate rules are unchanged.
+- Fixed: a second fault that would have stopped practice-02: the training code could not cut a model down to 2 layers on transformers 5.27. New test tests/test_recipe_runs.py trains a tiny model from start to finish, cut down and full size.
+- Not finished: self-test run 51939724795 (first fix attempt) was still waiting on Kaggle after more than 25 minutes; the last one took 7. So the fix is proven on the laptop, not yet on Kaggle. practice-02 was not started.
+- Used: 0.2 GPU hours reserved, not settled yet. Paid calls 0.
+- Next: read run 51939724795. If it passed, start practice-02 (run-experiment). If it timed out, look at the job on Kaggle and close its reservation with the `budget` workflow first, because an open one blocks GPU work. Then put the practice result in docs/safety_review.md and open its issue.
