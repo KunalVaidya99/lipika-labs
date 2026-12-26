@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
 
 DEFAULTS = {"epochs": 3, "max_steps": 0, "groups_per_batch": 4, "accumulate": 4, "learning_rate": 3e-5, "warmup": 0.1,
             "weight_decay": 0.01, "max_length": 512, "layers": 0, "seed": 1, "held_out": 0.02}
@@ -29,6 +29,18 @@ def split(rows, share, seed):
     random.Random(seed).shuffle(questions)
     out = set(questions[:max(1, int(len(questions) * share))])
     return [r for r in rows if r["query"] not in out], [r for r in rows if r["query"] in out]
+
+
+def config_of(base, layers):
+    """One score per pair. Practice runs keep only the first layers; newer transformers versions also list each
+    layer's type and refuse a list that is longer than the model."""
+    config = AutoConfig.from_pretrained(base, num_labels=1)
+    if not layers:
+        return config
+    d = {**config.to_dict(), "num_hidden_layers": layers}
+    if d.get("layer_types"):
+        d["layer_types"] = d["layer_types"][:layers]
+    return type(config).from_dict(d)
 
 
 def batch_of(rows, tok, max_length, device):
@@ -74,8 +86,8 @@ def main():
     torch.manual_seed(p["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(a.base)
-    extra = {"num_hidden_layers": int(p["layers"])} if p["layers"] else {}  # practice runs use a cut-down model
-    model = AutoModelForSequenceClassification.from_pretrained(a.base, num_labels=1, dtype=torch.float32, **extra).to(device)
+    config = config_of(a.base, int(p["layers"]))
+    model = AutoModelForSequenceClassification.from_pretrained(a.base, config=config, dtype=torch.float32).to(device)
     train, held = split(read(a.data), p["held_out"], p["seed"])
     per_epoch = math.ceil(len(train) / (p["groups_per_batch"] * p["accumulate"]))
     steps = int(p["max_steps"] or per_epoch * p["epochs"])

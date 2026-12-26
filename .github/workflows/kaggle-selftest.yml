@@ -42,12 +42,12 @@ jobs:
           python - <<'EOF'
           import hashlib, json
           from huggingface_hub import snapshot_download
-          snapshot_download("hf-internal-testing/tiny-random-ModernBertForSequenceClassification", local_dir="pkg",
-                            revision="a426cb610e1dc138c3967fe95f09e76ceee09693", allow_patterns=["*.json", "*.safetensors"], ignore_patterns=["onnx/*"])
+          snapshot_download("hf-internal-testing/tiny-random-ModernBertForMaskedLM", local_dir="pkg",
+                            revision="20efc4a79ac1d8dd781e58239146e9d4cac8495e", allow_patterns=["*.json", "*.safetensors"], ignore_patterns=["onnx/*"])
           rows = [{"query": f"question {i}", "pos": f"answer {i}", "neg": [f"other {i + j}" for j in range(1, 4)], "lang": "hi"} for i in range(200)]
           text = "".join(json.dumps(r) + "\n" for r in rows)
           open("pkg/train.jsonl", "w").write(text)
-          json.dump({"run": "selftest", "params": {"max_steps": 20, "max_length": 64}, "data_sha256": hashlib.sha256(text.encode()).hexdigest()},
+          json.dump({"run": "selftest", "params": {"layers": 2, "max_steps": 20, "max_length": 64}, "data_sha256": hashlib.sha256(text.encode()).hexdigest()},
                     open("build/config.json", "w"))
           EOF
           rm -rf pkg/.cache
